@@ -1,0 +1,666 @@
+
+
+{%- style -%}
+  /* ===== VitaRed Featured Blogs Section ===== */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    background-color: {{ section.settings.section_bg | default: '#ffffff' }} !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .vitared-blog__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-blog__container {
+      padding: 0 5rem;
+    }
+  }
+
+  .vitared-blog__header {
+    text-align: {{ section.settings.header_alignment | default: 'center' }} !important;
+    margin-bottom: 3.5rem !important;
+  }
+
+  .vitared-blog__section-title {
+    font-family: 'Canela', serif !important;
+    font-size: 32px !important;
+    font-weight: 400 !important;
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    margin: 0 0 0.5rem 0 !important;
+    line-height: 1.2 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-blog__section-title {
+      font-size: 48px !important;
+    }
+  }
+
+  .vitared-blog__section-subtitle {
+    font-family: 'Canela', serif !important;
+    font-size: 16px !important;
+    color: #414844 !important;
+    margin: 0 !important;
+    line-height: 1.6 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-blog__section-subtitle {
+      font-size: 18px !important;
+    }
+  }
+
+  /* Grid Layout */
+  .vitared-blog__grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+    justify-content: center !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-blog__grid {
+      grid-template-columns: repeat(2, minmax(0, 450px)) !important;
+      gap: 3rem !important;
+      justify-content: center !important;
+    }
+  }
+
+  /* Blog Card */
+  .vitared-blog__card {
+    display: flex !important;
+    flex-direction: column !important;
+    background-color: {{ section.settings.card_bg | default: '#faf9f7' }} !important;
+    border-radius: 24px !important;
+    overflow: hidden !important;
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1) !important;
+  }
+
+  .vitared-blog__card:hover {
+    transform: translateY(-6px) !important;
+  }
+
+  /* Image Wrap */
+  .vitared-blog__image-wrapper {
+    position: relative !important;
+    aspect-ratio: 16/10 !important;
+    border-radius: 20px 20px 0 0 !important;
+    overflow: hidden !important;
+    margin-bottom: 0 !important;
+  }
+
+  .vitared-blog__image {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    transition: transform 0.7s cubic-bezier(0.2, 0, 0, 1) !important;
+  }
+
+  .vitared-blog__card:hover .vitared-blog__image {
+    transform: scale(1.06) !important;
+  }
+
+  /* Category Tag Badge Overlay */
+  .vitared-blog__badge {
+    position: absolute !important;
+    top: 1rem !important;
+    left: 1rem !important;
+    background-color: rgba(250, 249, 247, 0.9) !important;
+    backdrop-filter: blur(8px) !important;
+    padding: 4px 12px !important;
+    border-radius: 50px !important;
+    font-family: 'Canela', serif !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    border: 1px solid rgba(0, 81, 49, 0.1) !important;
+  }
+
+  /* Info Meta Line */
+  .vitared-blog__meta {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    font-family: 'Canela', serif !important;
+    font-size: 12px !important;
+    color: #6f7a71 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .vitared-blog__content {
+    padding: 1.5rem 2rem 1.5rem !important;
+    background-color: #faf9f7 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-blog__content {
+      padding: 2rem 2.5rem 2rem !important;
+    }
+  }
+
+  .vitared-blog__meta-divider {
+    width: 4px !important;
+    height: 4px !important;
+    background-color: #e5e2dd !important;
+    border-radius: 50% !important;
+    display: inline-block !important;
+  }
+
+  /* Card Headings */
+  .vitared-blog__card-title {
+    font-family: 'Canela', serif !important;
+    font-size: 20px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    margin: 0 0 0.75rem 0 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+
+  /* Excerpt */
+  .vitared-blog__card-excerpt {
+    font-family: 'Canela', serif !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    color: #414844 !important;
+    margin: 0 0 1.25rem 0 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+
+  /* View Action Link/Button styling */
+  .vitared-blog__card-link,
+  .vitared-blog__card-link-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: 'Canela', serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    color: #ffffff !important;
+    background-color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    border-radius: 50px !important;
+    padding: 12px 32px !important;
+    border: none !important;
+    cursor: pointer !important;
+    margin: 1.5rem auto 1.5rem auto !important;
+    transition: all 0.3s ease !important;
+    text-decoration: none !important;
+  }
+
+  .vitared-blog__card-link:hover,
+  .vitared-blog__card-link-btn:hover {
+    opacity: 0.9 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(0, 81, 49, 0.15) !important;
+  }
+
+  /* ===== Full Article View Area ===== */
+  .vitared-blog__full-article {
+    background-color: #faf9f7 !important;
+    border: 1px solid #e5e2dd !important;
+    border-radius: 32px !important;
+    padding: 2.5rem !important;
+    margin-top: 3.5rem !important;
+    transition: all 0.4s ease !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-blog__full-article {
+      padding: 4rem !important;
+      max-width: 900px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  }
+
+  .vitared-blog__close-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-family: 'Canela', serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    color: #6f7a71 !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    margin-bottom: 2rem !important;
+    transition: color 0.3s ease !important;
+  }
+
+  .vitared-blog__close-btn:hover {
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+  }
+
+  .vitared-blog__close-btn span {
+    font-size: 18px !important;
+  }
+
+  .vitared-blog__full-title {
+    font-family: 'Canela', serif !important;
+    font-size: 28px !important;
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    margin-top: 0 !important;
+    margin-bottom: 1rem !important;
+    line-height: 1.2 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-blog__full-title {
+      font-size: 40px !important;
+    }
+  }
+
+  .vitared-blog__full-body {
+    font-family: 'Canela', serif !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    color: #1c1c19 !important;
+    margin-top: 2rem !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-blog__full-body {
+      font-size: 18px !important;
+    }
+  }
+
+  .vitared-blog__full-body p {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .vitared-blog__full-body h4 {
+    font-size: 22px !important;
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    margin-top: 2.5rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .vitared-blog__full-body ul, .vitared-blog__full-body ol {
+    margin-bottom: 1.5rem !important;
+    padding-left: 1.5rem !important;
+  }
+
+  .vitared-blog__full-body li {
+    margin-bottom: 0.5rem !important;
+  }
+
+  .vitared-blog__full-body p em {
+    display: block !important;
+    border-left: 4px solid {{ section.settings.heading_color | default: '#005131' }} !important;
+    padding-left: 1.5rem !important;
+    margin: 2rem 0 !important;
+    font-style: italic !important;
+  }
+{%- endstyle -%}
+
+{%- capture default_article_1 -%}
+  <p><strong>Introduction</strong><br>A healthy lifestyle begins with the food we eat. Fruits and vegetables are essential components of a balanced diet, providing a wide variety of vitamins, minerals, dietary fiber, and naturally occurring plant compounds that support overall nutrition. Health experts around the world recommend eating a colorful variety of fruits and vegetables every day, yet many people find it difficult to meet these recommendations consistently.</p><p>Whether due to busy schedules, travel, or changing lifestyles, eating enough fruits and vegetables isn't always easy. Understanding why they're important is the first step toward making better nutritional choices.</p><h4>Why Variety Is Important</h4><p>No single fruit or vegetable contains every nutrient your body needs. Different colors often represent different naturally occurring nutrients and plant compounds.</p><p>For example:</p><ul><li>Green vegetables like spinach, kale, and broccoli are commonly associated with vitamins and minerals.</li><li>Orange vegetables such as carrots contain naturally occurring carotenoids.</li><li>Red fruits like tomatoes and pomegranates contribute their own unique nutrients.</li><li>Blue and purple fruits including blueberries and acai berries are known for their naturally occurring plant compounds.</li></ul><p>Eating a wide range of colorful produce helps create a more balanced dietary pattern.</p><h4>Nutrients Found in Fruits and Vegetables</h4><p>Fruits and vegetables naturally provide many important nutrients, including:</p><ul><li>Vitamins</li><li>Minerals</li><li>Dietary Fiber</li><li>Naturally Occurring Antioxidants</li><li>Phytonutrients</li></ul><p>These nutrients play different roles within a balanced diet and contribute to overall nutritional intake.</p><h4>Common Challenges</h4><p>Many people struggle to eat enough fruits and vegetables because of:</p><ul><li>Busy work schedules</li><li>Frequent travel</li><li>Limited meal preparation time</li><li>Convenience of processed foods</li><li>Irregular eating habits</li></ul><p>Building healthy habits doesn't require perfection. Small, consistent improvements can make a meaningful difference over time.</p><h4>Simple Ways to Eat More Fruits and Vegetables</h4><ul><li><strong>Start Your Morning with Fruit</strong>: Add berries, bananas, or apples to breakfast.</li><li><strong>Fill Half Your Plate</strong>: Aim to include vegetables with lunch and dinner whenever possible.</li><li><strong>Choose Healthy Snacks</strong>: Keep fresh fruits or sliced vegetables readily available for convenient snacking.</li><li><strong>Add Variety</strong>: Rotate different fruits and vegetables throughout the week instead of eating the same foods every day.</li><li><strong>Plan Ahead</strong>: Preparing meals in advance can make healthy choices easier during busy weeks.</li></ul><h4>Where Supplements Fit In</h4><p>Dietary supplements are designed to complement, not replace, a balanced diet.</p><p>For individuals who have busy lifestyles, supplements may provide an additional way to support daily nutrition when used alongside healthy eating habits. They should always be viewed as one part of an overall wellness routine that includes nutritious meals, regular physical activity, and healthy lifestyle choices.</p><h4>Final Thoughts</h4><p>Healthy nutrition is built through consistency rather than perfection. Including a variety of fruits and vegetables in your daily routine remains one of the most effective ways to support a balanced diet.</p><p>At VITARED, we believe that simple daily habits can help people stay committed to their wellness journey.</p><p><em><strong>Disclaimer</strong><br>This article is intended for educational purposes only and should not be considered medical advice. Dietary supplements are intended to complement a balanced diet and healthy lifestyle.</em></p>
+{%- endcapture -%}
+
+{%- capture default_article_2 -%}
+  <p><strong>Introduction</strong><br>Many people begin their wellness journey with enthusiasm, only to find that maintaining healthy habits becomes challenging after a few weeks. The good news is that long-term wellness isn't built on dramatic changes—it's built on consistent, sustainable routines.</p><p>Rather than trying to change everything at once, focus on creating small habits that fit naturally into your daily life.</p><h4>Start Small</h4><p>One of the biggest mistakes people make is trying to change too much at once. Instead of setting unrealistic goals, begin with one or two simple habits, such as:</p><ul><li>Drinking more water</li><li>Taking a daily walk</li><li>Eating an extra serving of vegetables</li><li>Following a consistent morning routine</li></ul><p>Small habits are easier to maintain and often lead to lasting change.</p><h4>Create a Routine</h4><p>Healthy habits become easier when they're connected to activities you already do.</p><p>For example:</p><ul><li>Take your daily supplement with breakfast.</li><li>Drink a glass of water after brushing your teeth.</li><li>Go for a short walk after dinner.</li><li>Prepare tomorrow's lunch before going to bed.</li></ul><p>Consistency often matters more than intensity.</p><h4>Focus on Progress, Not Perfection</h4><p>Everyone has busy days. Missing a workout or eating an occasional treat doesn't erase your progress. Rather than striving for perfection, aim to return to your routine as soon as possible. Building healthy habits is a long-term journey.</p><h4>Prioritize Balanced Nutrition</h4><p>A balanced diet should include a variety of:</p><ul><li>Fruits</li><li>Vegetables</li><li>Whole grains</li><li>Lean protein sources</li><li>Healthy fats</li></ul><p>Choosing a variety of nutrient-rich foods helps support overall nutrition and complements an active lifestyle.</p><h4>Stay Hydrated</h4><p>Water supports many everyday bodily functions and is an important part of a healthy lifestyle. Simple ways to drink more water include:</p><ul><li>Carrying a reusable bottle</li><li>Drinking water with meals</li><li>Setting reminders throughout the day</li></ul><h4>Make Movement Part of Your Day</h4><p>Regular physical activity doesn't have to mean spending hours in the gym. Walking, cycling, stretching, gardening, or taking the stairs all contribute to a more active lifestyle. Choose activities you enjoy, and you're more likely to stick with them.</p><h4>Get Enough Rest</h4><p>Quality sleep is often overlooked but plays an important role in overall well-being. Helpful habits include:</p><ul><li>Going to bed at the same time each night</li><li>Limiting screen time before bed</li><li>Creating a relaxing nighttime routine</li></ul><h4>Stay Consistent</h4><p>The healthiest routines are the ones you can maintain over time.</p><p>Remember: Small daily actions repeated consistently often lead to meaningful long-term results.</p><h4>How VITARED Fits Into Your Routine</h4><p>At VITARED, we believe wellness should be simple. Our Fruits & Veggies Capsules are designed to fit easily into your daily routine alongside balanced nutrition, regular physical activity, and healthy lifestyle habits. They are intended to complement—not replace—a nutritious diet.</p>
+{%- endcapture -%}
+
+<div class="section-{{ section.id }}-padding">
+  <div class="vitared-blog__container">
+
+    <!-- Section Header -->
+    <div class="vitared-blog__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="vitared-blog__section-title">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subtitle != blank -%}
+        <p class="vitared-blog__section-subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    <!-- Blog Posts Grid -->
+    <div class="vitared-blog__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'blog_post' -%}
+          {%- assign article_content = block.settings.full_content -%}
+          {%- if article_content == blank -%}
+            {%- if forloop.first -%}
+              {%- assign article_content = default_article_1 -%}
+            {%- elsif forloop.index == 2 -%}
+              {%- assign article_content = default_article_2 -%}
+            {%- endif -%}
+          {%- endif -%}
+          
+          <div class="vitared-blog__card" {{ block.shopify_attributes }}>
+            
+            <!-- Image Panel with Tag -->
+            <div class="vitared-blog__image-wrapper">
+              
+              {%- if block.settings.category != blank -%}
+                <span class="vitared-blog__badge">{{ block.settings.category }}</span>
+              {%- endif -%}
+
+              {%- if block.settings.image != blank -%}
+                <img
+                  class="vitared-blog__image"
+                  src="{{ block.settings.image | image_url: width: 800 }}"
+                  alt="{{ block.settings.title | escape }}"
+                  loading="lazy"
+                  width="400"
+                  height="250"
+                >
+              {%- else -%}
+                {%- if block.settings.default_image_url != blank -%}
+                  {% # theme-check-disable RemoteAsset %}
+                  <img
+                    class="vitared-blog__image"
+                    src="{{ block.settings.default_image_url }}"
+                    alt="{{ block.settings.title | escape }}"
+                    loading="lazy"
+                    width="400"
+                    height="250"
+                  >
+                  {% # theme-check-enable RemoteAsset %}
+                {%- else -%}
+                  <div class="vitared-blog__image" style="background-color: #ebe8e3; width:100%; height:100%;"></div>
+                {%- endif -%}
+              {%- endif -%}
+
+            </div>
+
+            <div class="vitared-blog__content">
+              <!-- Meta details line -->
+              <div class="vitared-blog__meta">
+                <span>{{ block.settings.published_date | default: 'July 2026' }}</span>
+                <span class="vitared-blog__meta-divider"></span>
+                <span>{{ block.settings.read_time | default: '5 Min Read' }}</span>
+              </div>
+
+              <!-- Content details -->
+              {%- if block.settings.title != blank -%}
+                <h3 class="vitared-blog__card-title">{{ block.settings.title }}</h3>
+              {%- endif -%}
+
+              {%- if block.settings.excerpt != blank -%}
+                <p class="vitared-blog__card-excerpt">{{ block.settings.excerpt }}</p>
+              {%- endif -%}
+
+              {%- if block.settings.link_text != blank -%}
+                {%- if block.settings.blog_url != blank -%}
+                  <a class="vitared-blog__card-link" href="{{ block.settings.blog_url }}">
+                    <span>{{ block.settings.link_text }}</span>
+                  </a>
+                {%- elsif article_content != blank -%}
+                  <button class="vitared-blog__card-link-btn" onclick="openVitaredArticle('{{ block.id }}')">
+                    <span>{{ block.settings.link_text }}</span>
+                    {% comment %} <span class="material-symbols-outlined vitared-blog__card-link-arrow">arrow_forward</span> {% endcomment %}
+                  </button>
+                {%- endif -%}
+              {%- endif -%}
+            </div>
+
+          </div>
+
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- Full Article Inline Reading Panels -->
+    <div class="vitared-blog__articles-reader">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'blog_post' -%}
+          {%- assign article_content = block.settings.full_content -%}
+          {%- if article_content == blank -%}
+            {%- if forloop.first -%}
+              {%- assign article_content = default_article_1 -%}
+            {%- elsif forloop.index == 2 -%}
+              {%- assign article_content = default_article_2 -%}
+            {%- endif -%}
+          {%- endif -%}
+          
+          {%- if article_content != blank -%}
+            <div id="Article-{{ block.id }}" class="vitared-blog__full-article" style="display: none;">
+              <button class="vitared-blog__close-btn" onclick="closeVitaredArticle('{{ block.id }}')">
+                {% comment %} <span class="material-symbols-outlined">arrow_back</span> {% endcomment %}
+                <span>Back to Articles</span>
+              </button>
+              <div class="vitared-blog__full-content-wrapper">
+                <h2 class="vitared-blog__full-title">{{ block.settings.title }}</h2>
+                <div class="vitared-blog__meta" style="margin-bottom: 1.5rem;">
+                  <span>{{ block.settings.published_date }}</span>
+                  <span class="vitared-blog__meta-divider"></span>
+                  <span>{{ block.settings.read_time }}</span>
+                </div>
+                <div class="vitared-blog__full-body">
+                  {{ article_content }}
+                </div>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function openVitaredArticle(blockId) {
+    // Hide all full articles first
+    document.querySelectorAll('.vitared-blog__full-article').forEach(function(article) {
+      article.style.display = 'none';
+    });
+    
+    // Display targeted article
+    const targetArticle = document.getElementById('Article-' + blockId);
+    if (targetArticle) {
+      targetArticle.style.display = 'block';
+      // Smooth scroll down to full article details
+      targetArticle.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function closeVitaredArticle(blockId) {
+    const targetArticle = document.getElementById('Article-' + blockId);
+    if (targetArticle) {
+      targetArticle.style.display = 'none';
+      // Smooth scroll back to section header
+      const sectionHeader = document.querySelector('.section-{{ section.id }}-padding');
+      if (sectionHeader) {
+        sectionHeader.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "VitaRed Featured Blogs",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Wellness Journal",
+      "label": "Section Heading"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Clinical insights, nutritional science, and wellness rituals.",
+      "label": "Section Subtitle"
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "center",
+      "label": "Header Alignment"
+    },
+    {
+      "type": "header",
+      "content": "Style Customization"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card Background",
+      "default": "transparent"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64,
+      "label": "Bottom Padding"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "blog_post",
+      "name": "Blog Post",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Featured Image"
+        },
+        {
+          "type": "text",
+          "id": "default_image_url",
+          "label": "Default Image URL (Fallback)"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "default": "Nutrition",
+          "label": "Category / Tag"
+        },
+        {
+          "type": "text",
+          "id": "published_date",
+          "default": "July 2026",
+          "label": "Published Date"
+        },
+        {
+          "type": "text",
+          "id": "read_time",
+          "default": "5 Min Read",
+          "label": "Reading Time"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "default": "Blog Post Title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "excerpt",
+          "default": "Brief summary of the article that will show in the grid card.",
+          "label": "Short Summary / Excerpt"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "default": "Read Article",
+          "label": "Link Text"
+        },
+        {
+          "type": "url",
+          "id": "blog_url",
+          "label": "Article Link (optional direct page)"
+        },
+        {
+          "type": "liquid",
+          "id": "full_content",
+          "label": "Full Article HTML/CSS Content",
+          "info": "Paste the complete article HTML and CSS here, including style tags. Leave blank to use the default article content."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Featured Blogs",
+      "blocks": [
+        {
+          "type": "blog_post",
+          "settings": {
+            "category": "Nutrition",
+            "published_date": "July 2026",
+            "read_time": "5 Min Read",
+            "title": "Why Fruits and Vegetables Matter in Your Daily Nutrition",
+            "excerpt": "A healthy lifestyle begins with the food we eat. Fruits and vegetables are essential components of a balanced diet, providing vitamins, minerals, and naturally occurring plant compounds.",
+            "default_image_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuDz77t1J210rP4PHqHtBNzvCjN9aJ2eVShlxKYw7OHLLyIn_DYRDAU4QWprIVVSohxYbDmPmTH6TnPSE4o0sZzaBNcP1Uqbhz-zQ2CEpaCFRG1dtfnAKwxxt5deiq4o7y7N3OhBitAirD7u6PtoY3v8NeuQRXvJGSlUi2wNFI9gg3NfowZzJQS4B8DEBWcXPqwN5nbHT_e5osUHBrzz5hqFm4WAnkaALnOlNiWB5leZxZGGsXkaRvmvjohFzY9PFfXWSp71RVofjJH0"
+          }
+        },
+        {
+          "type": "blog_post",
+          "settings": {
+            "category": "Healthy Lifestyle",
+            "published_date": "July 2026",
+            "read_time": "6 Min Read",
+            "title": "How to Build Healthy Habits That Actually Last",
+            "excerpt": "Many people begin their wellness journey with enthusiasm, only to find that maintaining healthy habits becomes challenging after a few weeks. Long-term wellness is built on consistent, sustainable routines.",
+            "default_image_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuBD041i67I8hdCbY_inv6AKdEB7swURLP_FSxZq4a5FXNa2N0dqxs1Zy1o8Wx6oQeEOZMlFxgBPBu2VFVaoEymM3WBUzeyscW17r4oO31Pbd9YOCByPaHHAlAoSrhDZbajfq4ItJJcippzwjwM9zrheZq--l5MmS-rbQjWiYvNLemRC1HNi4RewKIRnpJCsMljMd7QuF_YUSn-WtE4igRRQxFJTuzs1hDSBY5cU-OSYg9pdvXwn_iO4cK7Hc6Z7x5ylXaLm0uVOdNPZ"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

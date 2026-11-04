@@ -1,0 +1,2193 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "disabled": true,
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {
+            "text_color": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "section_TdDJPQ": {
+      "type": "section",
+      "blocks": {
+        "text_47Unc8": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<h2>Frequently asked questions</h2>",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "2rem",
+            "line_height": "tight",
+            "letter_spacing": "tight",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_NPTiUe": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<h4>Everything You Need to Know About VITARED</h4>",
+            "width": "fit-content",
+            "max_width": "narrow",
+            "alignment": "left",
+            "type_preset": "h4",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_zdm3Vj": {
+          "type": "text",
+          "name": "t:names.text",
+          "settings": {
+            "text": "<p>We're here to make your shopping experience simple and transparent. Browse our frequently asked questions to learn more about our products, orders, shipping, and policies.</p>",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "1.25rem",
+            "line_height": "tight",
+            "letter_spacing": "tight",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "accordion_JMWiFp": {
+          "type": "accordion",
+          "name": "t:names.accordion",
+          "settings": {
+            "icon": "caret",
+            "dividers": true,
+            "divider_color": "",
+            "type_preset": "h4",
+            "background_color": "",
+            "text_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "accordion_row_pXXNYC": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "What is VITARED Fruits & Veggies Capsules?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 12
+              },
+              "blocks": {
+                "text_nEXhXH": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>VITARED Fruits & Veggies Capsules is a premium plant-based dietary supplement made with a carefully selected blend of fruit and vegetable ingredients. It is designed to complement a balanced diet and support your daily wellness routine.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_nEXhXH"
+              ]
+            },
+            "accordion_row_htCmXY": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "What ingredients are included?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 12
+              },
+              "blocks": {
+                "text_PEhn4B": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Our formula contains a blend of premium fruits and vegetables, including:</p><ul><li>Apple</li><li>Beet</li><li>Broccoli</li><li>Carrot</li><li>Spinach</li><li>Kale</li><li>Tomato</li><li>Blueberry</li><li>Cranberry</li><li>Pomegranate</li><li>Acai Berry</li><li>Goji Berry</li></ul><p>For a complete ingredient list, please visit our Ingredients page.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_PEhn4B"
+              ]
+            },
+            "accordion_row_BwPhQt": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "How many capsules are in each bottle?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 12
+              },
+              "blocks": {
+                "text_HMAiat": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p>Each bottle contains 60 capsules, providing 30 servings.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_HMAiat"
+              ]
+            },
+            "accordion_row_6wcpdd": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "What is the serving size?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_qatYJd": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p>The recommended serving size is 2 capsules daily.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_qatYJd"
+              ]
+            },
+            "accordion_row_TAwHPb": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "How should I take VITARED?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_kmqzqY": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p>Take 2 capsules once daily with water, preferably with a meal, or as directed by your healthcare professional.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_kmqzqY"
+              ]
+            },
+            "accordion_row_BBFGw8": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "Can VITARED replace fruits and vegetables?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_dbi3JX": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>No. VITARED is designed to complement a balanced diet and healthy lifestyle, not replace whole fruits, vegetables, or other nutritious foods.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_dbi3JX"
+              ]
+            },
+            "accordion_row_LRJ9jm": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "Is VITARED plant-based?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_KypGGT": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Yes. Our formula uses plant-based ingredients and vegetable capsules.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_KypGGT"
+              ]
+            },
+            "accordion_row_MNFJWG": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "Is VITARED Non-GMO?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_KtBiRf": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Yes.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_KtBiRf"
+              ]
+            },
+            "accordion_row_Uqn6TU": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "Is it Gluten Free?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_eqirCg": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Yes</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_eqirCg"
+              ]
+            },
+            "accordion_row_NRjUnn": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "Is it Dairy Free?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_aJGzWe": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Yes<br/></p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_aJGzWe"
+              ]
+            }
+          },
+          "block_order": [
+            "accordion_row_pXXNYC",
+            "accordion_row_htCmXY",
+            "accordion_row_BwPhQt",
+            "accordion_row_6wcpdd",
+            "accordion_row_TAwHPb",
+            "accordion_row_BBFGw8",
+            "accordion_row_LRJ9jm",
+            "accordion_row_MNFJWG",
+            "accordion_row_Uqn6TU",
+            "accordion_row_NRjUnn"
+          ]
+        }
+      },
+      "block_order": [
+        "text_47Unc8",
+        "text_NPTiUe",
+        "text_zdm3Vj",
+        "accordion_JMWiFp"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "h2 {font-family: \"Canela\", serif !important; font-size: 36px !important;}",
+        "h3 {font-family: \"Canela\", serif !important; font-size: 28px !important;}",
+        "p,span,li {font-family: \"Canela\", serif !important; font-size: 18px !important; line-height: 1.7 !important;}",
+        ".details__header {font-family: \"Canela\", serif !important; font-size: 22px !important;}"
+      ],
+      "name": "t:names.faq_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 30,
+        "section_width": "page-width",
+        "section_height": "medium",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "solid",
+        "border_width": 0,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 21
+      }
+    },
+    "section_E3y4C8": {
+      "type": "section",
+      "blocks": {
+        "text_LdzDxp": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<h3><strong>Orders & Shipping</strong></h3>",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center",
+            "type_preset": "h4",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.625rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_NQxfwb": {
+          "type": "text",
+          "name": "t:names.text",
+          "settings": {
+            "text": "",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "1.5rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "accordion_cNk3RV": {
+          "type": "accordion",
+          "name": "t:names.accordion",
+          "settings": {
+            "icon": "caret",
+            "dividers": true,
+            "divider_color": "",
+            "type_preset": "h4",
+            "background_color": "",
+            "text_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "accordion_row_btBmj9": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "How long does order processing take?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 12
+              },
+              "blocks": {
+                "text_kgg66m": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Orders are typically processed within 1–2 business days after payment confirmation.<br/><br/></p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_kgg66m"
+              ]
+            },
+            "accordion_row_nzM4Kk": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "How long does shipping take?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 12
+              },
+              "blocks": {
+                "text_WLQAAh": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Delivery times depend on your location. Estimated shipping times are displayed during checkout and in your shipping confirmation email.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_WLQAAh"
+              ]
+            },
+            "accordion_row_GRRhWa": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "Will I receive tracking information?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 12
+              },
+              "blocks": {
+                "text_mwByiM": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p>Yes. Once your order has been shipped, you'll receive a tracking number via email.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_mwByiM"
+              ]
+            },
+            "accordion_row_iifpNC": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "Do you offer international shipping?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_Twtkzh": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p>Shipping availability depends on your destination. Please contact our support team for the latest information.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_Twtkzh"
+              ]
+            }
+          },
+          "block_order": [
+            "accordion_row_btBmj9",
+            "accordion_row_nzM4Kk",
+            "accordion_row_GRRhWa",
+            "accordion_row_iifpNC"
+          ]
+        }
+      },
+      "block_order": [
+        "text_LdzDxp",
+        "text_NQxfwb",
+        "accordion_cNk3RV"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "h2 {font-size: 50px;}"
+      ],
+      "name": "t:names.faq_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 30,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "solid",
+        "border_width": 0,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 21
+      }
+    },
+    "section_FF3xeC": {
+      "type": "section",
+      "blocks": {
+        "text_kre3QW": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<h3><strong>Returns & Refunds</strong></h3>",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center",
+            "type_preset": "h4",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.625rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_KpdYAY": {
+          "type": "text",
+          "name": "t:names.text",
+          "settings": {
+            "text": "",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "1.5rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "accordion_Dyb88h": {
+          "type": "accordion",
+          "name": "t:names.accordion",
+          "settings": {
+            "icon": "caret",
+            "dividers": true,
+            "divider_color": "",
+            "type_preset": "h4",
+            "background_color": "",
+            "text_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "accordion_row_LWH3Y9": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "What is your return policy?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 12
+              },
+              "blocks": {
+                "text_CFgGn8": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>We accept eligible returns within 30 days of delivery. Products must meet the conditions outlined in our Return & Refund Policy.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_CFgGn8"
+              ]
+            },
+            "accordion_row_mmWfda": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "How do I request a refund?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 12
+              },
+              "blocks": {
+                "text_47GMyj": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Contact our customer support team with your order number, and we'll guide you through the return and refund process.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_47GMyj"
+              ]
+            },
+            "accordion_row_JbqpP8": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "What if my order arrives damaged?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 12
+              },
+              "blocks": {
+                "text_wDjALe": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p>If your package arrives damaged, please contact us within 48 hours of delivery and include photos of the product and packaging.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_wDjALe"
+              ]
+            }
+          },
+          "block_order": [
+            "accordion_row_LWH3Y9",
+            "accordion_row_mmWfda",
+            "accordion_row_JbqpP8"
+          ]
+        }
+      },
+      "block_order": [
+        "text_kre3QW",
+        "text_KpdYAY",
+        "accordion_Dyb88h"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "h2 {font-size: 50px;}"
+      ],
+      "name": "t:names.faq_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 13,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "solid",
+        "border_width": 0,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 21
+      }
+    },
+    "section_FNp8bL": {
+      "type": "section",
+      "blocks": {
+        "text_tq98eh": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<h3><strong>Payments</strong></h3>",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center",
+            "type_preset": "h4",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.625rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_Mg3AeR": {
+          "type": "text",
+          "name": "t:names.text",
+          "settings": {
+            "text": "",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "1.5rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "accordion_qcmTtn": {
+          "type": "accordion",
+          "name": "t:names.accordion",
+          "settings": {
+            "icon": "caret",
+            "dividers": true,
+            "divider_color": "",
+            "type_preset": "h4",
+            "background_color": "",
+            "text_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "accordion_row_dkgpJw": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "What payment methods do you accept?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 12
+              },
+              "blocks": {
+                "text_Ck9FY3": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>We accept secure payments through major credit and debit cards, as well as other payment methods available during checkout.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_Ck9FY3"
+              ]
+            },
+            "accordion_row_irLB7F": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Is my payment information secure?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 12
+              },
+              "blocks": {
+                "text_fwqkWp": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Yes. We use secure encryption technology to protect your payment and personal information during checkout.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_fwqkWp"
+              ]
+            }
+          },
+          "block_order": [
+            "accordion_row_dkgpJw",
+            "accordion_row_irLB7F"
+          ]
+        }
+      },
+      "block_order": [
+        "text_tq98eh",
+        "text_Mg3AeR",
+        "accordion_qcmTtn"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "h2 {font-size: 50px;}"
+      ],
+      "name": "t:names.faq_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 30,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "solid",
+        "border_width": 0,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 21
+      }
+    },
+    "section_bNzYTX": {
+      "type": "section",
+      "blocks": {
+        "text_LLkHVV": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<h3><strong>Safety & Usage</strong></h3>",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center",
+            "type_preset": "h4",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.625rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_MAKNM6": {
+          "type": "text",
+          "name": "t:names.text",
+          "settings": {
+            "text": "",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "1.5rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "accordion_bt8Nt7": {
+          "type": "accordion",
+          "name": "t:names.accordion",
+          "settings": {
+            "icon": "caret",
+            "dividers": true,
+            "divider_color": "",
+            "type_preset": "h4",
+            "background_color": "",
+            "text_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "accordion_row_Fj4Wy7": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Who can use VITARED?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 12
+              },
+              "blocks": {
+                "text_FEKJbf": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>VITARED is intended for healthy adults looking to complement their daily nutrition.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_FEKJbf"
+              ]
+            },
+            "accordion_row_84dw3w": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Can I take VITARED if I'm pregnant or nursing?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 12
+              },
+              "blocks": {
+                "text_yVytAF": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>If you are pregnant, nursing, taking medication, or have a medical condition, consult your healthcare professional before using any dietary supplement.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_yVytAF"
+              ]
+            },
+            "accordion_row_QaETan": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "Can I take more than the recommended serving?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_WnnxYC": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>No. Do not exceed the recommended serving size unless advised by your healthcare professional.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_WnnxYC"
+              ]
+            },
+            "accordion_row_pzikBx": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "How should I store the product?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_MKWyjh": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Store the bottle in a cool, dry place away from direct sunlight. Keep out of reach of children.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_MKWyjh"
+              ]
+            }
+          },
+          "block_order": [
+            "accordion_row_Fj4Wy7",
+            "accordion_row_84dw3w",
+            "accordion_row_QaETan",
+            "accordion_row_pzikBx"
+          ]
+        }
+      },
+      "block_order": [
+        "text_LLkHVV",
+        "text_MAKNM6",
+        "accordion_bt8Nt7"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "h2 {font-size: 50px;}"
+      ],
+      "name": "t:names.faq_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 30,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "solid",
+        "border_width": 0,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 21
+      }
+    },
+    "section_xjgNK9": {
+      "type": "section",
+      "blocks": {
+        "text_QpzVdH": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<h1><strong>About VITARED</strong></h1>",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center",
+            "type_preset": "h4",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.625rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_cEGTax": {
+          "type": "text",
+          "name": "t:names.text",
+          "settings": {
+            "text": "",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "1.5rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "accordion_cNNGiX": {
+          "type": "accordion",
+          "name": "t:names.accordion",
+          "settings": {
+            "icon": "caret",
+            "dividers": true,
+            "divider_color": "",
+            "type_preset": "h4",
+            "background_color": "",
+            "text_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "accordion_row_ghKMPK": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Where is VITARED manufactured?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 12
+              },
+              "blocks": {
+                "text_H36BMd": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>VITARED is manufactured in facilities that follow strict quality standards to ensure product consistency and quality.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_H36BMd"
+              ]
+            },
+            "accordion_row_wfrwHq": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Why should I choose VITARED?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 12
+              },
+              "blocks": {
+                "text_83r47Q": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>We focus on:</p><ul><li>Premium plant-based ingredients</li><li>Carefully selected fruit and vegetable blend</li><li>Clean-label formulation</li><li>Transparent ingredient information</li><li>Quality-focused manufacturing</li><li>Convenient daily nutrition</li></ul>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_83r47Q"
+              ]
+            }
+          },
+          "block_order": [
+            "accordion_row_ghKMPK",
+            "accordion_row_wfrwHq"
+          ]
+        }
+      },
+      "block_order": [
+        "text_QpzVdH",
+        "text_cEGTax",
+        "accordion_cNNGiX"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "h2 {font-size: 50px;}"
+      ],
+      "name": "t:names.faq_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 30,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "solid",
+        "border_width": 0,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 21
+      }
+    },
+    "vitared_story_fzNfxH": {
+      "type": "vitared-story",
+      "name": "VitaRed Story",
+      "settings": {
+        "heading": "Frequently Asked Questions&nbsp;",
+        "heading_alignment": "center",
+        "text": "<p>Everything You Need to Know About Centum Vita?<br/>We're here to make your shopping experience simple and transparent. Explore our frequently asked questions to learn more about our products, ingredients, orders, shipping, and policies.</p>",
+        "color_scheme": "scheme-1",
+        "bg_color": "",
+        "text_color": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "vitared_faq_Af8XCz": {
+      "type": "vitared-faq",
+      "blocks": {
+        "faq_item_GqKMyd": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What products does Centum Vita offer?",
+            "answer": "<p>Centum Vita offers thoughtfully formulated products designed to support different aspects of everyday wellness, including:</p><ul><li><strong>VitaRed:</strong> Fruits and vegetables capsules to complement your daily nutrition.</li><li><strong>VitaFocus:</strong> Capsules formulated to support brain and focus wellness.</li><li><strong>VitaHair:</strong> A topical serum designed for hair and scalp care.</li></ul>"
+          }
+        },
+        "faq_item_FDiDxR": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is VitaRed Fruits & Veggies Capsules?",
+            "answer": "<p>VitaRed is a dietary supplement made with a carefully selected blend of fruit and vegetable ingredients. It is designed to complement a balanced diet and support your daily wellness routine.</p>"
+          }
+        },
+        "faq_item_3TM7hV": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What ingredients are included in VitaRed?",
+            "answer": "<p>VitaRed contains a blend of fruit and vegetable ingredients, including:</p><ul><li>Apple</li><li>Beet</li><li>Broccoli</li><li>Carrot</li><li>Spinach</li><li>Kale</li><li>Tomato</li><li>Blueberry</li><li>Cranberry</li><li>Pomegranate</li><li>Acai Berry</li><li>Goji Berry</li></ul><p>For the complete ingredient list, please visit our VitaRed product page.</p>"
+          }
+        },
+        "faq_item_zFX9NW": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How many capsules are in each bottle of VitaRed?",
+            "answer": "<p>Each bottle contains 60 capsules, providing 30 servings.</p>"
+          }
+        },
+        "faq_item_YWhLmG": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is the recommended serving size for VitaRed?",
+            "answer": "<p>The recommended serving size is 2 capsules daily. Please follow the directions on the product label.</p>"
+          }
+        },
+        "faq_item_ffdpiX": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How should I take VitaRed?",
+            "answer": "<p>Take 2 capsules daily with water, preferably with a meal, or as directed by your healthcare professional.</p>"
+          }
+        },
+        "faq_item_UeCQfN": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can VitaRed replace fruits and vegetables?",
+            "answer": "<p>No. VitaRed is intended to complement a balanced diet and healthy lifestyle, not replace whole fruits, vegetables, or other nutritious foods.</p>"
+          }
+        },
+        "faq_item_mt8fet": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is VitaRed plant-based?",
+            "answer": "<p>VitaRed uses plant-based ingredients and vegetable capsules, as specified in its formulation.</p>"
+          }
+        },
+        "faq_item_MtUHrf": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is VitaRed Non-GMO, gluten-free, dairy-free, and soy-free?",
+            "answer": "<p>Please refer to the product label for the latest ingredient and allergen information. Only make these claims if they are verified for the current formulation.</p>"
+          }
+        },
+        "faq_item_HtFR4w": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is VitaFocus?",
+            "answer": "<p>VitaFocus is a dietary supplement formulated to support brain and focus wellness. For its ingredients, serving size, and directions for use, please refer to the product label.</p>"
+          }
+        },
+        "faq_item_Gp8zGq": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is VitaHair?",
+            "answer": "<p>VitaHair is a topical hair and scalp serum designed to complement your hair-care routine. Apply it according to the directions provided on the product packaging.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_GqKMyd",
+        "faq_item_FDiDxR",
+        "faq_item_3TM7hV",
+        "faq_item_zFX9NW",
+        "faq_item_YWhLmG",
+        "faq_item_ffdpiX",
+        "faq_item_UeCQfN",
+        "faq_item_mt8fet",
+        "faq_item_MtUHrf",
+        "faq_item_HtFR4w",
+        "faq_item_Gp8zGq"
+      ],
+      "name": "VitaRed FAQ Accordion",
+      "settings": {
+        "heading": "Product",
+        "heading_alignment": "left",
+        "section_bg": "#f6f3ee",
+        "card_bg": "#ffffff",
+        "card_border": "#e5e2dd",
+        "heading_color": "#005131",
+        "text_color": "#414844",
+        "padding_top": 36,
+        "padding_bottom": 64
+      }
+    },
+    "vitared_faq_Ertxnw": {
+      "type": "vitared-faq",
+      "blocks": {
+        "faq_item_ax4AEF": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does order processing take?",
+            "answer": "<p>Orders are typically processed within 1–2 business days after payment confirmation. Orders placed on weekends or public holidays are processed on the next business day.</p>"
+          }
+        },
+        "faq_item_mBFRYz": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Delivery times depend on your location and the shipping method selected. Estimated delivery times are displayed during checkout.</p>"
+          }
+        },
+        "faq_item_TcR4Y9": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will I receive tracking information?",
+            "answer": "<p>Yes. Once your order has been shipped, you'll receive tracking information by email, where available.</p>"
+          }
+        },
+        "faq_item_fc44Xq": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you offer international shipping?",
+            "answer": "<p>International shipping availability depends on the destination. Please contact our support team for information about shipping to your location.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_ax4AEF",
+        "faq_item_mBFRYz",
+        "faq_item_TcR4Y9",
+        "faq_item_fc44Xq"
+      ],
+      "name": "VitaRed FAQ Accordion",
+      "settings": {
+        "heading": "Orders & Shipping&nbsp;",
+        "heading_alignment": "left",
+        "section_bg": "#f6f3ee",
+        "card_bg": "#ffffff",
+        "card_border": "#e5e2dd",
+        "heading_color": "#005131",
+        "text_color": "#414844",
+        "padding_top": 0,
+        "padding_bottom": 64
+      }
+    },
+    "vitared_faq_rMHzC9": {
+      "type": "vitared-faq",
+      "blocks": {
+        "faq_item_3GnPjP": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>We accept eligible returns within 30 days of delivery. Products must meet the conditions outlined in our Return & Refund Policy.</p>"
+          }
+        },
+        "faq_item_YHtYXG": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I request a refund?",
+            "answer": "<p>Contact our customer support team with your order number and reason for the return. If your request is approved, we'll provide instructions for returning the product.</p>"
+          }
+        },
+        "faq_item_7Y8B8V": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if my order arrives damaged or contains the wrong product?",
+            "answer": "<p>Please contact us within 48 hours of delivery. Include your order number, photos of the product and packaging, and a brief description of the issue so we can help resolve it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_3GnPjP",
+        "faq_item_YHtYXG",
+        "faq_item_7Y8B8V"
+      ],
+      "name": "VitaRed FAQ Accordion",
+      "settings": {
+        "heading": "Returns & Refunds&nbsp;",
+        "heading_alignment": "left",
+        "section_bg": "#f6f3ee",
+        "card_bg": "#ffffff",
+        "card_border": "#e5e2dd",
+        "heading_color": "#005131",
+        "text_color": "#414844",
+        "padding_top": 0,
+        "padding_bottom": 64
+      }
+    },
+    "vitared_faq_gptRgp": {
+      "type": "vitared-faq",
+      "blocks": {
+        "faq_item_LhEpf6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What payment methods do you accept?",
+            "answer": "<p>We accept the payment methods available during checkout, which may include major credit and debit cards and other supported payment options.</p>"
+          }
+        },
+        "faq_item_UULJUb": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is my payment information secure?",
+            "answer": "<p>Payments are processed through the secure payment services available at checkout. Please refer to our Privacy Policy for more information about how we handle your personal information.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_LhEpf6",
+        "faq_item_UULJUb"
+      ],
+      "name": "VitaRed FAQ Accordion",
+      "settings": {
+        "heading": "Payments&nbsp;",
+        "heading_alignment": "left",
+        "section_bg": "#f6f3ee",
+        "card_bg": "#ffffff",
+        "card_border": "#e5e2dd",
+        "heading_color": "#005131",
+        "text_color": "#414844",
+        "padding_top": 0,
+        "padding_bottom": 64
+      }
+    },
+    "vitared_faq_hQTNXa": {
+      "type": "vitared-faq",
+      "blocks": {
+        "faq_item_JiCziy": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Who can use Centum Vita products?",
+            "answer": "<p>Our products are intended for adults, subject to the directions and precautions on each product label. Please review the label before use.</p>"
+          }
+        },
+        "faq_item_fPiw3e": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I use these products if I'm pregnant or nursing?",
+            "answer": "<p>If you are pregnant, nursing, taking medication, or have an existing medical condition, consult a qualified healthcare professional before using dietary supplements.</p>"
+          }
+        },
+        "faq_item_XmHY3C": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I take more than the recommended serving of supplements?",
+            "answer": "<p>No. Follow the recommended serving size on the product label and do not exceed it unless advised by a qualified healthcare professional.</p>"
+          }
+        },
+        "faq_item_R4RiJ4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How should I store Centum Vita products?",
+            "answer": "<p>Store products according to the instructions on their packaging. Keep them in a safe place, away from excessive heat, moisture, and direct sunlight, and out of reach of children.</p>"
+          }
+        },
+        "faq_item_WQejbc": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What should I do if I experience irritation from VitaHair?",
+            "answer": "<p>Discontinue use if irritation occurs. If irritation persists or becomes severe, consult a healthcare professional.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_JiCziy",
+        "faq_item_fPiw3e",
+        "faq_item_XmHY3C",
+        "faq_item_R4RiJ4",
+        "faq_item_WQejbc"
+      ],
+      "name": "VitaRed FAQ Accordion",
+      "settings": {
+        "heading": "Safety & Usage&nbsp;",
+        "heading_alignment": "left",
+        "section_bg": "#f6f3ee",
+        "card_bg": "#ffffff",
+        "card_border": "#e5e2dd",
+        "heading_color": "#005131",
+        "text_color": "#414844",
+        "padding_top": 0,
+        "padding_bottom": 64
+      }
+    },
+    "vitared_faq_cFmP7b": {
+      "type": "vitared-faq",
+      "blocks": {
+        "faq_item_AX8LyW": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Where are Centum Vita products manufactured?",
+            "answer": "<p>Please refer to the individual product packaging for manufacturing details. We aim to maintain consistent quality through careful ingredient selection and manufacturing practices.</p>"
+          }
+        },
+        "faq_item_G97KgL": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Why choose Centum Vita?",
+            "answer": "<p>At Centum Vita, we focus on:</p><ul><li>Thoughtfully selected ingredients.</li><li>Quality-focused formulations.</li><li>Clear product information.</li><li>Responsible product communication.</li><li>Convenient products for everyday wellness.</li></ul><p>Our goal is to help customers make informed choices about their wellness routines.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_AX8LyW",
+        "faq_item_G97KgL"
+      ],
+      "name": "VitaRed FAQ Accordion",
+      "settings": {
+        "heading": "&nbsp;About Centum Vita&nbsp;",
+        "heading_alignment": "center",
+        "section_bg": "#f6f3ee",
+        "card_bg": "#ffffff",
+        "card_border": "#e5e2dd",
+        "heading_color": "#005131",
+        "text_color": "#414844",
+        "padding_top": 0,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "main",
+    "section_TdDJPQ",
+    "section_E3y4C8",
+    "section_FF3xeC",
+    "section_FNp8bL",
+    "section_bNzYTX",
+    "section_xjgNK9",
+    "vitared_story_fzNfxH",
+    "vitared_faq_Af8XCz",
+    "vitared_faq_Ertxnw",
+    "vitared_faq_rMHzC9",
+    "vitared_faq_gptRgp",
+    "vitared_faq_hQTNXa",
+    "vitared_faq_cFmP7b"
+  ]
+}

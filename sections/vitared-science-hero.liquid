@@ -1,0 +1,263 @@
+
+{%- style -%}
+  /* ===== VitaRed Science Hero Section ===== */
+
+  .section-{{ section.id }}-padding {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .vitared-science-hero {
+    position: relative;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 96px;
+    overflow: hidden;
+  }
+
+  /* Background Layer */
+  .vitared-science-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .vitared-science-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(250, 249, 247, 0.2), rgba(250, 249, 247, 1));
+    z-index: 1;
+  }
+
+  .vitared-science-hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+    filter: grayscale(20%);
+  }
+
+  /* Content Layer */
+  .vitared-science-hero__content {
+    position: relative;
+    z-index: 20;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    text-align: center;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-science-hero__content {
+      padding: 0 40px;
+    }
+  }
+
+  /* Tag / Badge */
+  .vitared-science-hero__tag {
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 50px;
+    background-color: {{ section.settings.tag_bg_color | default: '#e0e3e5' }};
+    color: {{ section.settings.tag_text_color | default: '#191c1e' }};
+    font-family: 'Canela', serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  /* Heading */
+  .vitared-science-hero__heading {
+    font-family: 'Canela', serif !important;
+    font-size: 36px !important;
+    font-weight: 400 !important;
+    line-height: 1.15 !important;
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    max-width: 900px;
+    margin: 0 auto 24px !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-science-hero__heading {
+      font-size: 64px !important;
+      letter-spacing: -0.02em !important;
+    }
+  }
+
+  /* Subtitle */
+  .vitared-science-hero__subtitle {
+    font-family: 'Canela', serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    color: {{ section.settings.subtitle_color | default: '#414844' }} !important;
+    max-width: 640px;
+    margin: 0 auto 40px !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-science-hero__subtitle {
+      font-size: 20px !important;
+    }
+  }
+
+
+  .vitared-science-hero__scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    cursor: pointer;
+    animation: vitaredBounce 2s infinite;
+  }
+
+  .vitared-science-hero__scroll svg {
+    width: 28px;
+    height: 28px;
+    color: {{ section.settings.heading_color | default: '#005131' }};
+  }
+
+  @keyframes vitaredBounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-10px); }
+    60% { transform: translateX(-50%) translateY(-5px); }
+  }
+{%- endstyle -%}
+
+<div class="section-{{ section.id }}-padding">
+  <div class="vitared-science-hero">
+
+    <!-- Background Image -->
+    <div class="vitared-science-hero__bg">
+      <div class="vitared-science-hero__overlay"></div>
+      {%- if section.settings.bg_image != blank -%}
+        <img
+          class="vitared-science-hero__image"
+          src="{{ section.settings.bg_image | image_url: width: 1920 }}"
+          alt="{{ section.settings.heading | escape }}"
+          loading="eager"
+          width="1920"
+          height="1080"
+        >
+      {%- else -%}
+        {% # theme-check-disable RemoteAsset %}
+        <img
+          class="vitared-science-hero__image"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuB32ynzE-YfXjcrrip56gTAJNsQaBzXfFJ39fa7S-eGSl39SMhD6aihpdEzA63ZgYaiPYGolGG0kEi9Fe4if_8WWrt5Nbm0JaecM16Am-kIddEiSZ9BSSg6cBdvbfoMKHLFKdlTzc9o_Lc2z6qAuOWqcG4TbIOaOb43kcoaG0dxHVHw6WQc_tL6TX6P9rpJ0HoSBYsViyUWkoq1-X5HF_e55-z59J--tj60EmkHjDDBF6-GD9T5Ohf-Ke8fOE3t1RkAlOJvaAnfZx9c"
+          alt="A macro photography shot of microscopic crystalline structures and plant cell membranes in soft focus."
+          loading="eager"
+          width="1920"
+          height="1080"
+        >
+        {% # theme-check-enable RemoteAsset %}
+      {%- endif -%}
+    </div>
+
+    <!-- Content -->
+    <div class="vitared-science-hero__content">
+
+      {%- if section.settings.tag != blank -%}
+        <span class="vitared-science-hero__tag">{{ section.settings.tag }}</span>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h1 class="vitared-science-hero__heading">{{ section.settings.heading }}</h1>
+      {%- endif -%}
+
+      {%- if section.settings.subtitle != blank -%}
+        <p class="vitared-science-hero__subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+
+    </div>
+
+    <!-- Scroll Down Indicator -->
+    {%- if section.settings.show_scroll_indicator -%}
+      <div class="vitared-science-hero__scroll" onclick="const s = this.closest('.shopify-section') || this.closest('.vitared-science-hero'); const n = s ? s.nextElementSibling : null; if (n) { n.scrollIntoView({ behavior: 'smooth' }); } else { window.scrollTo({ top: window.innerHeight, behavior: 'smooth' }); }">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "VitaRed Science Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "default": "Purity Redefined",
+      "label": "Tag Text"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Rooted in Nature. Guided by Science.",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "default": "At VITARED, we believe that informed choices lead to healthier lifestyles. Our approach combines carefully selected plant-based ingredients with a commitment to quality, transparency, and responsible formulation.\n\nOur goal is to provide a convenient supplement that complements a balanced diet—not to replace the benefits of eating whole fruits and vegetables.",
+      "label": "Subtitle"
+    },
+
+    {
+      "type": "header",
+      "content": "Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_scroll_indicator",
+      "default": true,
+      "label": "Show Scroll Indicator"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "default": "#414844"
+    },
+    {
+      "type": "color",
+      "id": "tag_bg_color",
+      "label": "Tag Background",
+      "default": "#e0e3e5"
+    },
+    {
+      "type": "color",
+      "id": "tag_text_color",
+      "label": "Tag Text Color",
+      "default": "#191c1e"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Science Hero"
+    }
+  ]
+}
+{% endschema %}

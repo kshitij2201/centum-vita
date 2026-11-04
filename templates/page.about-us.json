@@ -1,0 +1,249 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {
+            "text_color": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "image_text_HcxQmn": {
+      "type": "image-text",
+      "blocks": {
+        "heading_3XeCVe": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>About Centum Vita&nbsp;</strong>",
+            "heading_size": "h1"
+          }
+        },
+        "text_e9ECNb": {
+          "type": "text",
+          "settings": {
+            "text": "<p>At <strong>Centum Vita</strong>, we believe everyday wellness starts with thoughtful choices.<br/><br/>Our purpose is to create thoughtfully formulated wellness products that fit naturally into modern lifestyles—making it easier for people to support their nutritional, cognitive, and personal-care routines with products developed around <strong>quality, convenience, and carefully selected ingredients.</strong><br/><br/>Our growing portfolio includes <strong>VitaRed, VitaFocus, and VitaHair</strong>, each created with a specific area of everyday wellness in mind.</p><p>From plant-based fruit and vegetable nutrition to brain and focus support and targeted scalp and hair care, our products are designed to complement the routines of people who want to make wellness a consistent part of everyday life.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_3XeCVe",
+        "text_e9ECNb"
+      ],
+      "name": "Image with Text (Custom)",
+      "settings": {
+        "image": "shopify://shop_images/Centum_Vita_Natural_Supplement_about_us.png",
+        "height": "medium",
+        "image_fit": "contain",
+        "desktop_image_width": "large",
+        "layout": "image_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "color_scheme": "scheme-1",
+        "bg_color": "",
+        "text_color": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "vitared_story_d9aLp6": {
+      "type": "vitared-story",
+      "name": "VitaRed Story",
+      "settings": {
+        "heading": "<strong>Our Story</strong>",
+        "heading_alignment": "left",
+        "text": "<p><strong>Built Around Everyday Wellness</strong><br/>Modern life can make it difficult to maintain consistent wellness routines.</p><p>Busy schedules, demanding workdays, travel, and changing lifestyles can all make it challenging to give ourselves the attention and care we need.</p><p>Centum Vita was created with a simple idea: <strong>wellness products should be practical, thoughtfully formulated, and easy to incorporate into everyday life.</strong></p><p>What began with a focus on plant-based nutrition has grown into a broader wellness portfolio designed to support different aspects of everyday life.</p>",
+        "color_scheme": "scheme-1",
+        "bg_color": "",
+        "text_color": "",
+        "padding_top": 0,
+        "padding_bottom": 28
+      }
+    },
+    "vitared_image_4w8VU3": {
+      "type": "vitared-image",
+      "blocks": {
+        "image_block_gXH9Nr": {
+          "type": "image_block",
+          "settings": {
+            "image": "shopify://shop_images/Vibrant_Natural_Wellness_Product_Display.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_block_gXH9Nr"
+      ],
+      "name": "VitaRed Image",
+      "settings": {
+        "image_fit": "contain",
+        "height": "medium",
+        "full_width": false,
+        "color_scheme": "scheme-1",
+        "bg_color": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "vitared_mission_vision_nj4Eei": {
+      "type": "vitared-mission-vision",
+      "name": "VitaRed Mission & Vision",
+      "settings": {
+        "mission_heading": "Our Mission",
+        "mission_text": "<p>Our mission is to develop convenient, thoughtfully formulated wellness products that help people build simple and consistent daily routines.</p><p>We focus on:</p><ul><li>Thoughtful ingredient selection</li><li>Practical, easy-to-use formats</li><li>Clear and transparent product information</li><li>Consistent quality</li><li>Responsible manufacturing</li><li>Continuous product development<br/></li></ul><p>We believe wellness doesn't have to be complicated. Sometimes, meaningful routines begin with simple choices made consistently.</p>",
+        "vision_heading": "Our Vision",
+        "vision_text": "<p>Our vision is to build <strong>Centum Vita</strong> into a trusted wellness company with a diverse portfolio of thoughtfully developed products.</p><p>As we grow, we aim to continue exploring new ways to support everyday wellness while maintaining the principles that guide us—<strong>quality, transparency, innovation, and customer focus.</strong></p>",
+        "color_scheme": "scheme-1",
+        "bg_color": "",
+        "text_color": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "recognition_media_7MV3C6": {
+      "type": "recognition-media",
+      "blocks": {
+        "media_item_KMP7dk": {
+          "type": "media_item",
+          "settings": {
+            "heading": "<strong>Quality First</strong>",
+            "quote": "We believe quality should be considered at every stage—from ingredient selection and formulation to manufacturing and packaging.&nbsp;"
+          }
+        },
+        "media_item_nrGpXF": {
+          "type": "media_item",
+          "disabled": true,
+          "settings": {
+            "heading": "<strong>&nbsp;Customer Focus&nbsp;</strong>",
+            "quote": "&nbsp;Our customers are at the heart of our approach. We strive to create products that are convenient, understandable, and easy to incorporate into everyday routines.&nbsp;"
+          }
+        },
+        "media_item_6BAwRM": {
+          "type": "media_item",
+          "settings": {
+            "heading": "<strong>&nbsp;Innovation&nbsp;</strong>",
+            "quote": "Wellness continues to evolve. We are committed to learning, improving, and developing products that reflect changing consumer needs and modern lifestyles.&nbsp;"
+          }
+        },
+        "media_item_m7bPfU": {
+          "type": "media_item",
+          "disabled": true,
+          "settings": {
+            "heading": "<strong>&nbsp;Thoughtful Formulation&nbsp;</strong>",
+            "quote": "&nbsp;Every product should have a clear purpose. We focus on combining carefully selected ingredients in practical formats designed around specific wellness needs.&nbsp;"
+          }
+        },
+        "media_item_LeAW99": {
+          "type": "media_item",
+          "settings": {
+            "heading": "<strong>&nbsp;Transparency&nbsp;</strong>",
+            "quote": "We believe customers deserve clear, honest information about the products they choose. We value transparency, clear labeling, and responsible communication.&nbsp;"
+          }
+        }
+      },
+      "block_order": [
+        "media_item_KMP7dk",
+        "media_item_nrGpXF",
+        "media_item_6BAwRM",
+        "media_item_m7bPfU",
+        "media_item_LeAW99"
+      ],
+      "name": "Recognition and Media",
+      "settings": {
+        "title": "<strong>Our Core Values</strong>",
+        "color_scheme": "scheme-1",
+        "bg_color": "",
+        "text_color": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "vitared_story_khGYeq": {
+      "type": "vitared-story",
+      "disabled": true,
+      "name": "VitaRed Story",
+      "settings": {
+        "heading": "<strong>&nbsp;Join the Centum Vita Journey&nbsp;</strong>",
+        "heading_alignment": "left",
+        "text": "<p>At <strong>Centum Vita</strong>, we believe that everyday wellness is built through simple, consistent choices.</p><p>From nutrition and daily wellness to brain and focus support and hair and scalp care, our products are created to support different aspects of modern life.</p><p>Whether you're taking your first step toward a healthier routine or looking for thoughtful products to complement the habits you already have, <strong>Centum Vita is here to be part of your journey.</strong></p><p><strong>Explore our products. Discover what fits your routine. And take your next step toward everyday wellness.</strong></p><p><strong>Together, let's live well, every day.</strong></p>",
+        "color_scheme": "scheme-1",
+        "bg_color": "",
+        "text_color": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "vitared_info_banner_AMCyWK": {
+      "type": "vitared-info-banner",
+      "disabled": true,
+      "name": "VitaRed Info Banner",
+      "settings": {
+        "bg_color": "#005131",
+        "text_color": "#ffffff",
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_text_HcxQmn",
+    "vitared_story_d9aLp6",
+    "vitared_image_4w8VU3",
+    "vitared_mission_vision_nj4Eei",
+    "recognition_media_7MV3C6",
+    "vitared_story_khGYeq",
+    "vitared_info_banner_AMCyWK"
+  ]
+}

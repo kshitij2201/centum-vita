@@ -1,0 +1,548 @@
+
+{%- style -%}
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+  }
+
+  /* Scoped Variables and Color Schemes */
+  #shopify-section-{{ section.id }} {
+    --color-primary: {{ section.settings.primary_color | default: '#003820' }};
+    --color-secondary: {{ section.settings.secondary_color | default: '#006d43' }};
+    --color-text-muted: {{ section.settings.text_muted_color | default: '#404942' }};
+  }
+
+  /* Custom Section Background */
+  {%- if section.settings.bg_color != blank -%}
+    #shopify-section-{{ section.id }} {
+      background-color: {{ section.settings.bg_color }} !important;
+    }
+  {%- endif -%}
+
+  /* Outer Hero Container */
+  .vitared-organic-hero-{{ section.id }} {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    overflow: visible;
+  }
+
+  /* Grid Layout and Container Spacing */
+  .vitared-organic-hero__container-{{ section.id }} {
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+    padding-left: 24px;
+    padding-right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-organic-hero__container-{{ section.id }} {
+      padding-left: 80px;
+      padding-right: 80px;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-organic-hero__container-{{ section.id }} {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 64px;
+      align-items: center;
+    }
+  }
+
+  /* Left Column: Content Wrapper */
+  .vitared-organic-hero__content-{{ section.id }} {
+    z-index: 20;
+    position: relative;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-organic-hero__content-{{ section.id }} {
+      grid-column: span 5;
+    }
+  }
+
+  /* Right Column: Image and Note Area */
+  .vitared-organic-hero__image-col-{{ section.id }} {
+    position: relative;
+    height: 500px;
+    margin-top: 32px;
+    overflow: visible;
+    padding-bottom: 64px;
+    width: 100%;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-organic-hero__image-col-{{ section.id }} {
+      height: 600px;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-organic-hero__image-col-{{ section.id }} {
+      grid-column: span 7;
+      height: 900px;
+      margin-top: 0;
+      padding-bottom: 128px;
+    }
+  }
+
+  /* Image Outer Frame & Zoom Effects */
+  .vitared-organic-hero__image-wrap-{{ section.id }} {
+    position: absolute;
+    inset: 0;
+    background-color: #f0ede9;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  }
+
+  .vitared-organic-hero__image-wrap-{{ section.id }} img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    transform: scale(1.05);
+    transition: transform 5s ease-out !important;
+  }
+
+  .vitared-organic-hero__image-wrap-{{ section.id }}:hover img {
+    transform: scale(1.0) !important;
+  }
+
+  /* Note Card Overlay (Desktop Only) */
+  .vitared-organic-hero__note-{{ section.id }} {
+    position: absolute;
+    bottom: -32px;
+    right: 32px;
+    background: rgba(252, 249, 244, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    max-width: 280px;
+    z-index: 30;
+    display: none;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-organic-hero__note-{{ section.id }} {
+      display: block;
+    }
+  }
+
+  /* Scoped Font Overrides referencing vitared-accessibility-statement */
+  #shopify-section-{{ section.id }} .font-h1 {
+    font-family: 'Canela', serif !important;
+    font-size: 48px !important;
+    line-height: 1.0 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--color-primary) !important;
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-weight: bold !important;
+  }
+
+  #shopify-section-{{ section.id }} .font-h1 span.italic {
+    font-family: 'Canela', serif !important;
+    font-style: italic;
+    font-weight: 300;
+    opacity: 0.85;
+  }
+
+  #shopify-section-{{ section.id }} .font-body-lg {
+    font-family: 'Canela', serif !important;
+    font-size: 18px !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-muted) !important;
+    max-width: 480px;
+    margin-top: 0;
+    margin-bottom: 40px;
+  }
+
+  #shopify-section-{{ section.id }} .font-body-lg strong,
+  #shopify-section-{{ section.id }} .font-body-lg span.highlight {
+    font-family: 'Canela', serif !important;
+    color: var(--color-primary) !important;
+    font-weight: bold !important;
+  }
+
+  #shopify-section-{{ section.id }} .font-label-caps {
+    font-family: 'Canela', serif !important;
+    font-size: 14px !important;
+    letter-spacing: 0.1em !important;
+    font-weight: bold !important;
+    line-height: 1.2 !important;
+    color: var(--color-secondary) !important;
+    display: block;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  #shopify-section-{{ section.id }} .vitared-organic-hero__note-title {
+    font-family: 'Canela', serif !important;
+    font-size: 12px !important;
+    color: var(--color-secondary) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+
+  #shopify-section-{{ section.id }} .vitared-organic-hero__note-text {
+    font-family: 'Canela', serif !important;
+    font-size: 18px !important;
+    font-style: italic;
+    line-height: 1.7 !important;
+    color: var(--color-primary) !important;
+    margin: 0;
+  }
+
+  @media screen and (min-width: 1024px) {
+    #shopify-section-{{ section.id }} .font-h1 {
+      font-size: 100px !important;
+      line-height: 0.9 !important;
+    }
+    #shopify-section-{{ section.id }} .font-body-lg {
+      font-size: 18px !important;
+      line-height: 1.7 !important;
+    }
+  }
+
+  /* CTA Button Styles (Pure CSS hover animations matching markup) */
+  .vitared-organic-hero__button-wrap {
+    display: block;
+    margin-top: 24px;
+  }
+
+  .vitared-organic-hero__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+
+  .vitared-organic-hero__button-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 56, 32, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    background-color: transparent;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease, color 0.4s ease;
+  }
+
+  .vitared-organic-hero__button-circle svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--color-primary);
+    stroke-width: 1.5;
+    fill: none;
+    transition: stroke 0.4s ease, transform 0.4s ease;
+  }
+
+  .vitared-organic-hero__button-text {
+    font-family: 'Canela', serif !important;
+    font-size: 14px !important;
+    letter-spacing: 0.2em !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    transition: transform 0.4s ease;
+  }
+
+  /* Button Hover State */
+  .vitared-organic-hero__button:hover .vitared-organic-hero__button-circle {
+    transform: scale(1.1);
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  .vitared-organic-hero__button:hover .vitared-organic-hero__button-circle svg {
+    stroke: #ffffff !important;
+  }
+
+  /* Reveal Animations Setup */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-on-scroll.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+{%- endstyle -%}
+
+<section class="section-{{ section.id }}-padding vitared-organic-hero-{{ section.id }}">
+  <div class="vitared-organic-hero__container-{{ section.id }}">
+    
+    <!-- Left Column: Content -->
+    <div class="vitared-organic-hero__content-{{ section.id }}">
+      <div class="reveal-on-scroll active">
+        
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="font-label-caps">
+            {{ section.settings.eyebrow }}
+          </span>
+        {%- endif -%}
+        
+        {%- if section.settings.title != blank -%}
+          <h1 class="font-h1 reveal-on-scroll active" style="transition-delay: 200ms;">
+            {{ section.settings.title }}
+            {%- if section.settings.title_italic != blank -%}
+              <br><span class="italic">{{ section.settings.title_italic }}</span>
+            {%- endif -%}
+          </h1>
+        {%- endif -%}
+        
+        {%- if section.settings.description != blank -%}
+          <div class="font-body-lg reveal-on-scroll active rte" style="transition-delay: 400ms;">
+            {{ section.settings.description }}
+          </div>
+        {%- endif -%}
+        
+        {%- if section.settings.button_label != blank -%}
+          <div class="vitared-organic-hero__button-wrap reveal-on-scroll active" style="transition-delay: 600ms;">
+            <a class="vitared-organic-hero__button" href="{{ section.settings.button_link | default: '#curation' }}">
+              <span class="vitared-organic-hero__button-circle">
+                {%- if section.settings.button_icon == 'arrow_forward' -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="vitared-organic-hero__button-icon">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                {%- else -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="vitared-organic-hero__button-icon">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                {%- endif -%}
+              </span>
+              <span class="font-button vitared-organic-hero__button-text">{{ section.settings.button_label }}</span>
+            </a>
+          </div>
+        {%- endif -%}
+        
+      </div>
+    </div>
+    
+    <!-- Right Column: Image and Note Card -->
+    <div class="vitared-organic-hero__image-col-{{ section.id }}">
+      <div class="vitared-organic-hero__image-wrap-{{ section.id }} reveal-on-scroll active" style="transition-delay: 300ms;">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 1600 | image_tag: 
+            class: 'w-full h-full object-cover',
+            loading: 'eager',
+            alt: section.settings.image.alt | default: section.settings.title
+          }}
+        {%- else -%}
+          {% # theme-check-disable RemoteAsset %}
+          <img 
+            alt="Cinematic shot of dark green medicinal herbs and minimalist amber glass bottles on basalt stone." 
+            class="w-full h-full object-cover" 
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGmB_NhoXidX1fwAhx51BuJp6ECU2Z4vs-vBAUwPSeAQ2DIVt8PEgQlYKhrt9kGgAXye-CXrUduxVY0oN1SjWND1hu-v0PuW23cGNF2Z81hM2FJ0vIjXEAWkf43-acGklYhv49bvrXtil-VZOR9S76dE0NNjZn6nPf-WPzGCkJVbJ3fZqCoIT3C9CXSLiHpitG_DMW6F3SOiCMQwdyVxDeYs115l8Q3KcaHzxJ7oNWNhMqne6rAyg_TtSL7lsbZ7x_dTZkea59nDLy"
+            width="800"
+            height="900"
+          >
+          {% # theme-check-enable RemoteAsset %}
+        {%- endif -%}
+      </div>
+      
+      {%- if section.settings.show_note and section.settings.note_text != blank -%}
+        <div class="vitared-organic-hero__note-{{ section.id }} reveal-on-scroll active" style="transition-delay: 800ms;">
+          <p class="vitared-organic-hero__note-title">{{ section.settings.note_title | default: 'Note 01' }}</p>
+          <p class="vitared-organic-hero__note-text">"{{ section.settings.note_text }}"</p>
+        </div>
+      {%- endif -%}
+    </div>
+    
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Organic Vitality Hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "default": "Bio-Available / Essential Wellness",
+      "label": "Eyebrow / Sub-tagline"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Organic",
+      "label": "Main Heading"
+    },
+    {
+      "type": "text",
+      "id": "title_italic",
+      "default": "Vitality",
+      "label": "Italic Accent Title"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "default": "<p>A curated alchemy of rare botanicals and ancestral wisdom, centered on the daily power of the <strong>Fruit & Veggie Wellness Capsule</strong>.</p>",
+      "label": "Description"
+    },
+    {
+      "type": "header",
+      "content": "Action Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "The Collection",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "button_icon",
+      "default": "expand_more",
+      "label": "Material Symbol Icon Name",
+      "info": "Choose an icon name from Google Material Icons (e.g. expand_more, arrow_forward)"
+    },
+    {
+      "type": "header",
+      "content": "Visuals"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "header",
+      "content": "Note Card Overlay"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "default": true,
+      "label": "Show Note Card (Desktop Only)"
+    },
+    {
+      "type": "text",
+      "id": "note_title",
+      "default": "Note 01",
+      "label": "Note Card Title"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "note_text",
+      "default": "The Fruit & Veggie Capsule is the foundation of the modern ritual. A bridge to optimal health.",
+      "label": "Note Card Text"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Primary Accent Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "label": "Secondary Accent Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "text_muted_color",
+      "label": "Muted Text Color",
+      "default": "#1c1c19"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Top Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Bottom Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Top Padding (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32,
+      "label": "Bottom Padding (Mobile)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Organic Vitality Hero"
+    }
+  ]
+}
+{% endschema %}

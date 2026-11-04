@@ -1,0 +1,3387 @@
+{% comment %} {% comment %} {%- style -%}
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Section Color Overrides */
+  {%- if section.settings.bg_color != blank -%}
+    .section-{{ section.id }}-padding {
+      background-color: {{ section.settings.bg_color }} !important;
+    }
+  {%- endif -%}
+
+  {%- if section.settings.text_color != blank -%}
+    .section-{{ section.id }}-padding,
+    .section-{{ section.id }}-padding .image-with-text__heading,
+    .section-{{ section.id }}-padding .image-with-text__text {
+      color: {{ section.settings.text_color }} !important;
+    }
+  {%- endif -%}
+
+  /* Embedded component-image-with-text.css */
+  .image-with-text__grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    width: 100% !important;
+    row-gap: 3rem !important;
+  }
+
+  .image-with-text__media-item,
+  .image-with-text__text-item {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    min-width: 0 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__grid {
+      flex-wrap: nowrap !important;
+      column-gap: 6rem !important;
+    }
+    .image-with-text__media-item,
+    .image-with-text__text-item {
+      width: calc(50% - 3rem) !important;
+      max-width: calc(50% - 3rem) !important;
+      flex: 0 0 calc(50% - 3rem) !important;
+    }
+  }
+
+  .image-with-text .grid {
+    margin-bottom: 0;
+  }
+
+  .image-with-text .grid__item {
+    position: relative;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__grid--reverse {
+      flex-direction: row-reverse !important;
+    }
+  }
+
+  .image-with-text__media {
+    min-height: 100%;
+    overflow: visible;
+  }
+
+  .image-with-text__media--small {
+    height: 19.4rem;
+  }
+
+  .image-with-text__media--medium {
+    height: 29.6rem;
+  }
+
+  .image-with-text__media--large {
+    height: 43.5rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__media--small {
+      height: 31.4rem;
+    }
+
+    .image-with-text__media--medium {
+      height: 46rem;
+    }
+
+    .image-with-text__media--large {
+      height: 69.5rem;
+    }
+  }
+
+  .image-with-text__media--placeholder {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .image-with-text__media--placeholder:after {
+    content: '';
+    position: absolute;
+    background: rgba(var(--color-foreground), 0.04);
+  }
+
+  .image-with-text__media--placeholder.image-with-text__media--adapt {
+    height: 20rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__media--placeholder.image-with-text__media--adapt {
+      height: 30rem;
+    }
+  }
+
+  .image-with-text__media--placeholder > svg {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+
+  .image-with-text__media--placeholder:is(.animate--ambient, .animate--zoom-in) > .svg-wrapper {
+    top: 0;
+    left: 0;
+    transform: translate(0);
+  }
+
+  .image-with-text__content {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    align-self: center;
+    padding: 4rem calc(4rem / var(--font-body-scale)) 5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .image-with-text .grid__item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+
+  .image-with-text:not(.image-with-text--overlap) .image-with-text__media-item:after {
+    border-radius: var(--media-radius);
+    box-shadow: var(--media-shadow-horizontal-offset) var(--media-shadow-vertical-offset) var(--media-shadow-blur-radius)
+      rgba(var(--color-shadow), var(--media-shadow-opacity));
+  }
+
+  .image-with-text:not(.image-with-text--overlap) .image-with-text__text-item:after {
+    border-radius: var(--text-boxes-radius);
+    box-shadow: var(--text-boxes-shadow-horizontal-offset) var(--text-boxes-shadow-vertical-offset)
+      var(--text-boxes-shadow-blur-radius) rgba(var(--color-shadow), var(--text-boxes-shadow-opacity));
+  }
+
+  .image-with-text .image-with-text__media-item > * {
+    border-radius: var(--media-radius);
+    overflow: hidden;
+    box-shadow: var(--media-shadow-horizontal-offset) var(--media-shadow-vertical-offset) var(--media-shadow-blur-radius)
+      rgba(var(--color-shadow), var(--media-shadow-opacity));
+  }
+
+  .image-with-text .global-media-settings {
+    overflow: hidden !important;
+  }
+
+  .image-with-text .image-with-text__text-item > * {
+    border-radius: var(--text-boxes-radius);
+    overflow: hidden;
+    box-shadow: var(--text-boxes-shadow-horizontal-offset) var(--text-boxes-shadow-vertical-offset)
+      var(--text-boxes-shadow-blur-radius) rgba(var(--color-shadow), var(--text-boxes-shadow-opacity));
+  }
+
+  .image-with-text:not(.image-with-text--overlap) .image-with-text__media-item > *,
+  .image-with-text:not(.image-with-text--overlap) .image-with-text__text-item > * {
+    box-shadow: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .image-with-text__media-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .grid__item .image-with-text__media,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .image-with-text__media img,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .image-with-text__media .placeholder-svg {
+      border-bottom-right-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .image-with-text__text-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .grid__item .image-with-text__content {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+
+    .image-with-text.collapse-borders:not(.image-with-text--overlap) .image-with-text__content {
+      border-top: 0;
+    }
+  }
+
+  .image-with-text__content--mobile-right > * {
+    align-self: flex-end;
+    text-align: right;
+  }
+
+  .image-with-text__content--mobile-center > * {
+    align-self: center;
+    text-align: center;
+  }
+
+  .image-with-text--overlap .image-with-text__content {
+    width: 90%;
+    margin: -3rem auto 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__grid--reverse .image-with-text__content {
+      margin-left: auto;
+    }
+
+    .image-with-text__content--bottom {
+      justify-content: flex-end;
+      align-self: flex-end;
+    }
+
+    .image-with-text__content--top {
+      justify-content: flex-start;
+      align-self: flex-start;
+    }
+
+    .image-with-text__content--desktop-right > * {
+      align-self: flex-end;
+      text-align: right;
+    }
+
+    .image-with-text__content--desktop-left > * {
+      align-self: flex-start;
+      text-align: left;
+    }
+
+    .image-with-text__content--desktop-center > * {
+      align-self: center;
+      text-align: center;
+    }
+
+    .image-with-text--overlap .image-with-text__text-item {
+      display: flex;
+      padding: 3rem 0;
+    }
+
+    .image-with-text--overlap .image-with-text__content {
+      height: auto;
+      width: calc(100% + 4rem);
+      min-width: calc(100% + 4rem);
+      margin-top: 0;
+      margin-left: -4rem;
+    }
+
+    .image-with-text--overlap .image-with-text__grid--reverse .image-with-text__content {
+      margin-left: 0;
+      margin-right: -4rem;
+    }
+
+    .image-with-text--overlap .image-with-text__grid--reverse .image-with-text__text-item {
+      justify-content: flex-end;
+    }
+
+    .image-with-text--overlap .image-with-text__media-item--top {
+      align-self: flex-start;
+    }
+
+    .image-with-text--overlap .image-with-text__media-item--middle {
+      align-self: center;
+    }
+
+    .image-with-text--overlap .image-with-text__media-item--bottom {
+      align-self: flex-end;
+    }
+
+    .image-with-text__media-item--small,
+    .image-with-text__media-item--large + .image-with-text__text-item {
+      flex-grow: 0;
+    }
+
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__media-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__media,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__media
+      img,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__media
+      .placeholder-svg,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__text-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__content,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__content:after {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__text-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__content,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__content:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__media-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__media,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__media
+      img,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__media
+      .placeholder-svg {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    .image-with-text.collapse-borders:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__content {
+      border-left: 0;
+    }
+
+    .image-with-text.collapse-borders:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__content {
+      border-right: 0;
+    }
+  }
+
+  .image-with-text:not(.collapse-corners, .image-with-text--overlap) .image-with-text__media-item {
+    z-index: 2;
+  }
+
+  /* Needed for gradient continuity with or without animation so that transparent PNG images come up as we would expect */
+  .image-with-text.image-with-text--overlap .backround-transparent,
+  .image-with-text:not(.image-with-text--overlap) .background-transparent {
+    background: transparent;
+  }
+
+  /* Needed for gradient continuity with or without animation, the transform scopes the gradient to its container which happens already when animation are turned on */
+  .image-with-text .gradient {
+    transform: perspective(0);
+  }
+
+  .image-with-text__content {
+    border-radius: var(--text-boxes-radius);
+    box-shadow: var(--text-boxes-shadow-horizontal-offset) var(--text-boxes-shadow-vertical-offset)
+      var(--text-boxes-shadow-blur-radius) rgba(var(--color-shadow), var(--text-boxes-shadow-opacity));
+    word-break: break-word;
+  }
+
+  @media screen and (min-width: 990px) {
+    .image-with-text__content {
+      padding: 6rem 7rem 7rem;
+    }
+  }
+
+  .image-with-text__content > * + * {
+    margin-top: 2rem;
+  }
+
+  .image-with-text__content > .image-with-text__text:empty ~ a {
+    margin-top: 2rem;
+  }
+
+  .image-with-text__content > :first-child:is(.image-with-text__heading),
+  .image-with-text__text--caption + .image-with-text__heading,
+  .image-with-text__text--caption:first-child {
+    margin-top: 0;
+  }
+
+  .image-with-text__content :last-child:is(.image-with-text__heading),
+  .image-with-text__text--caption {
+    margin-bottom: 0;
+  }
+
+  .image-with-text__content .button + .image-with-text__text {
+    margin-top: 2rem;
+  }
+
+  .image-with-text__content .image-with-text__text + .button {
+    margin-top: 3rem;
+  }
+
+  .image-with-text__heading {
+    margin-bottom: 0;
+  }
+
+  .image-with-text__text p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .collapse-padding .image-with-text__grid .image-with-text__content {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .collapse-padding
+      .image-with-text__grid:not(.image-with-text__grid--reverse)
+      .image-with-text__content:not(.image-with-text__content--desktop-center) {
+      padding-right: 0;
+    }
+
+    .collapse-padding
+      .image-with-text__grid--reverse
+      .image-with-text__content:not(.image-with-text__content--desktop-center) {
+      padding-left: 0;
+    }
+  }
+
+  /* check for flexbox gap in older Safari versions */
+  @supports not (inset: 10px) {
+    .image-with-text .grid {
+      margin-left: 0;
+    }
+  }
+
+  .multirow__inner {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--grid-mobile-vertical-spacing);
+  }
+
+  @media screen and (min-width: 750px) {
+    .multirow__inner {
+      row-gap: var(--grid-desktop-vertical-spacing);
+    }
+  }
+{%- endstyle -%}
+
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  {% # theme-check-disable ValidScopedCSSClass %}
+  <div class="page-width">
+  {% # theme-check-enable ValidScopedCSSClass %}
+    <div class="image-with-text image-with-text--no-overlap isolate scroll-trigger animate--slide-in">
+      <div class="image-with-text__grid grid grid--gapless grid--1-col grid--2-col-tablet{% if section.settings.layout == 'text_first' %} image-with-text__grid--reverse{% endif %}">
+        
+        <div class="image-with-text__media-item image-with-text__media-item--{{ section.settings.desktop_image_width }} image-with-text__media-item--{{ section.settings.desktop_content_position }} grid__item">
+          <div class="image-with-text__media image-with-text__media--{{ section.settings.height }} global-media-settings background-transparent media"
+            {% if section.settings.height == 'adapt' and section.settings.image != blank %}
+              style="padding-bottom: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;"
+            {% endif %}
+          >
+            {%- if section.settings.image != blank -%}
+              {{
+                section.settings.image
+                | image_url: width: 1500
+                | image_tag:
+                  loading: 'lazy',
+                  sizes: '(min-width: 1300px) 600px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)',
+                  widths: '165, 360, 535, 750, 1070, 1500',
+                  class: 'image-with-text__image'
+              }}
+            {%- else -%}
+              {{ 'detailed-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="image-with-text__text-item grid__item">
+          <div id="ImageWithText--{{ section.id }}" class="image-with-text__content image-with-text__content--{{ section.settings.desktop_content_position }} image-with-text__content--desktop-{{ section.settings.desktop_content_alignment }} image-with-text__content--mobile-left image-with-text__content--{{ section.settings.height }} content-container background-transparent">
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when 'heading' -%}
+                  <h2 class="image-with-text__heading inline-richtext {{ block.settings.heading_size }}" {{ block.shopify_attributes }}>
+                    {{ block.settings.heading }}
+                  </h2>
+                {%- when 'text' -%}
+                  <div class="image-with-text__text rte body" {{ block.shopify_attributes }}>
+                    {{ block.settings.text }}
+                  </div>
+                {%- when 'button' -%}
+                  {%- if block.settings.button_label != blank -%}
+                    <a
+                      {% if block.settings.button_link == blank %}
+                        role="link" aria-disabled="true"
+                      {% else %}
+                        href="{{ block.settings.button_link }}"
+                      {% endif %}
+                      class="button button--primary"
+                      {{ block.shopify_attributes }}
+                    >
+                      {{ block.settings.button_label | escape }}
+                    </a>
+                  {%- endif -%}
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Image with Text (Custom)",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "adapt",
+      "label": "Image height"
+    },
+    {
+      "type": "select",
+      "id": "desktop_image_width",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium",
+      "label": "Desktop image width"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "options": [
+        {
+          "value": "image_first",
+          "label": "Image first"
+        },
+        {
+          "value": "text_first",
+          "label": "Image second"
+        }
+      ],
+      "default": "image_first",
+      "label": "Desktop layout"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_position",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "middle",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "middle",
+      "label": "Desktop content position"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left",
+      "label": "Desktop content alignment"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "scheme-1",
+          "label": "Scheme 1"
+        },
+        {
+          "value": "scheme-2",
+          "label": "Scheme 2"
+        },
+        {
+          "value": "scheme-3",
+          "label": "Scheme 3"
+        },
+        {
+          "value": "scheme-4",
+          "label": "Scheme 4"
+        },
+        {
+          "value": "scheme-5",
+          "label": "Scheme 5"
+        }
+      ],
+      "default": "scheme-1",
+      "label": "Color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Custom Section Colors (Overrides Scheme)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Bottom Padding"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "About Mysoul",
+          "label": "Heading"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "h2",
+              "label": "Small"
+            },
+            {
+              "value": "h1",
+              "label": "Medium"
+            },
+            {
+              "value": "h0",
+              "label": "Large"
+            }
+          ],
+          "default": "h1",
+          "label": "Heading size"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>MySoul as a registered brand of RN Enterprises offers a diverse range of products for corporate gifting for all kind of occasions.</p>",
+          "label": "Content"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "default": "Button label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with Text (Custom)",
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %} {% endcomment %}
+{% comment %} {%- style -%}
+  /* Page width layout container padding (side margins) */
+  .page-width {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 2rem !important;
+  }
+  @media screen and (min-width: 750px) {
+    .page-width {
+      padding: 0 5rem !important;
+    }
+  }
+
+  /* Image fit setting override */
+  .image-with-text__media img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: {{ section.settings.image_fit }} !important;
+    object-position: center !important;
+  }
+
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Section Color Overrides */
+  {%- if section.settings.bg_color != blank -%}
+    .section-{{ section.id }}-padding {
+      background-color: {{ section.settings.bg_color }} !important;
+    }
+  {%- endif -%}
+
+  {%- if section.settings.text_color != blank -%}
+    .section-{{ section.id }}-padding,
+    .section-{{ section.id }}-padding .image-with-text__heading,
+    .section-{{ section.id }}-padding .image-with-text__text {
+      color: {{ section.settings.text_color }} !important;
+    }
+  {%- endif -%}
+
+  /* Embedded component-image-with-text.css */
+  .image-with-text__grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    width: 100% !important;
+    row-gap: 3rem !important;
+  }
+
+  .image-with-text__media-item,
+  .image-with-text__text-item {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    min-width: 0 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__grid {
+      flex-wrap: nowrap !important;
+      column-gap: 5rem !important;
+    }
+    .image-with-text__media-item,
+    .image-with-text__text-item {
+      width: calc(50% - 2.5rem) !important;
+      max-width: calc(50% - 2.5rem) !important;
+      flex: 0 0 calc(50% - 2.5rem) !important;
+    }
+  }
+
+  /* Padding and shadow overrides to match mockup spacing */
+  .image-with-text__content {
+    padding: 2rem 0 !important;
+    box-shadow: none !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__content {
+      padding: 3rem 0 !important;
+    }
+  }
+
+  .image-with-text .grid {
+    margin-bottom: 0;
+  }
+
+  .image-with-text .grid__item {
+    position: relative;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__grid--reverse {
+      flex-direction: row-reverse !important;
+    }
+  }
+
+  .image-with-text__media {
+    min-height: 100%;
+    overflow: visible;
+  }
+
+  .image-with-text__media--small {
+    height: 19.4rem;
+  }
+
+  .image-with-text__media--medium {
+    height: 29.6rem;
+  }
+
+  .image-with-text__media--large {
+    height: 43.5rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__media--small {
+      height: 31.4rem;
+    }
+
+    .image-with-text__media--medium {
+      height: 46rem;
+    }
+
+    .image-with-text__media--large {
+      height: 69.5rem;
+    }
+  }
+
+  .image-with-text__media--placeholder {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .image-with-text__media--placeholder:after {
+    content: '';
+    position: absolute;
+    background: rgba(var(--color-foreground), 0.04);
+  }
+
+  .image-with-text__media--placeholder.image-with-text__media--adapt {
+    height: 20rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__media--placeholder.image-with-text__media--adapt {
+      height: 30rem;
+    }
+  }
+
+  .image-with-text__media--placeholder > svg {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+
+  .image-with-text__media--placeholder:is(.animate--ambient, .animate--zoom-in) > .svg-wrapper {
+    top: 0;
+    left: 0;
+    transform: translate(0);
+  }
+
+  .image-with-text__content {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    align-self: center;
+    padding: 4rem calc(4rem / var(--font-body-scale)) 5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .image-with-text .grid__item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+
+  .image-with-text:not(.image-with-text--overlap) .image-with-text__media-item:after {
+    border-radius: var(--media-radius);
+    box-shadow: var(--media-shadow-horizontal-offset) var(--media-shadow-vertical-offset) var(--media-shadow-blur-radius)
+      rgba(var(--color-shadow), var(--media-shadow-opacity));
+  }
+
+  .image-with-text:not(.image-with-text--overlap) .image-with-text__text-item:after {
+    border-radius: var(--text-boxes-radius);
+    box-shadow: var(--text-boxes-shadow-horizontal-offset) var(--text-boxes-shadow-vertical-offset)
+      var(--text-boxes-shadow-blur-radius) rgba(var(--color-shadow), var(--text-boxes-shadow-opacity));
+  }
+
+  .image-with-text .image-with-text__media-item > * {
+    border-radius: var(--media-radius);
+    overflow: hidden;
+    box-shadow: var(--media-shadow-horizontal-offset) var(--media-shadow-vertical-offset) var(--media-shadow-blur-radius)
+      rgba(var(--color-shadow), var(--media-shadow-opacity));
+  }
+
+  .image-with-text .global-media-settings {
+    overflow: hidden !important;
+  }
+
+  .image-with-text .image-with-text__text-item > * {
+    border-radius: var(--text-boxes-radius);
+    overflow: hidden;
+    box-shadow: var(--text-boxes-shadow-horizontal-offset) var(--text-boxes-shadow-vertical-offset)
+      var(--text-boxes-shadow-blur-radius) rgba(var(--color-shadow), var(--text-boxes-shadow-opacity));
+  }
+
+  .image-with-text:not(.image-with-text--overlap) .image-with-text__media-item > *,
+  .image-with-text:not(.image-with-text--overlap) .image-with-text__text-item > * {
+    box-shadow: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .image-with-text__media-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .grid__item .image-with-text__media,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .image-with-text__media img,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .image-with-text__media .placeholder-svg {
+      border-bottom-right-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .image-with-text__text-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .grid__item .image-with-text__content {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+
+    .image-with-text.collapse-borders:not(.image-with-text--overlap) .image-with-text__content {
+      border-top: 0;
+    }
+  }
+
+  .image-with-text__content--mobile-right > * {
+    align-self: flex-end;
+    text-align: right;
+  }
+
+  .image-with-text__content--mobile-center > * {
+    align-self: center;
+    text-align: center;
+  }
+
+  .image-with-text--overlap .image-with-text__content {
+    width: 90%;
+    margin: -3rem auto 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__grid--reverse .image-with-text__content {
+      margin-left: auto;
+    }
+
+    .image-with-text__content--bottom {
+      justify-content: flex-end;
+      align-self: flex-end;
+    }
+
+    .image-with-text__content--top {
+      justify-content: flex-start;
+      align-self: flex-start;
+    }
+
+    .image-with-text__content--desktop-right > * {
+      align-self: flex-end;
+      text-align: right;
+    }
+
+    .image-with-text__content--desktop-left > * {
+      align-self: flex-start;
+      text-align: left;
+    }
+
+    .image-with-text__content--desktop-center > * {
+      align-self: center;
+      text-align: center;
+    }
+
+    .image-with-text--overlap .image-with-text__text-item {
+      display: flex;
+      padding: 3rem 0;
+    }
+
+    .image-with-text--overlap .image-with-text__content {
+      height: auto;
+      width: calc(100% + 4rem);
+      min-width: calc(100% + 4rem);
+      margin-top: 0;
+      margin-left: -4rem;
+    }
+
+    .image-with-text--overlap .image-with-text__grid--reverse .image-with-text__content {
+      margin-left: 0;
+      margin-right: -4rem;
+    }
+
+    .image-with-text--overlap .image-with-text__grid--reverse .image-with-text__text-item {
+      justify-content: flex-end;
+    }
+
+    .image-with-text--overlap .image-with-text__media-item--top {
+      align-self: flex-start;
+    }
+
+    .image-with-text--overlap .image-with-text__media-item--middle {
+      align-self: center;
+    }
+
+    .image-with-text--overlap .image-with-text__media-item--bottom {
+      align-self: flex-end;
+    }
+
+    .image-with-text__media-item--small,
+    .image-with-text__media-item--large + .image-with-text__text-item {
+      flex-grow: 0;
+    }
+
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__media-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__media,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__media
+      img,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__media
+      .placeholder-svg,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__text-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__content,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__content:after {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__text-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__content,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__content:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__media-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__media,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__media
+      img,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__media
+      .placeholder-svg {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    .image-with-text.collapse-borders:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__content {
+      border-left: 0;
+    }
+
+    .image-with-text.collapse-borders:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__content {
+      border-right: 0;
+    }
+  }
+
+  .image-with-text:not(.collapse-corners, .image-with-text--overlap) .image-with-text__media-item {
+    z-index: 2;
+  }
+
+  /* Needed for gradient continuity with or without animation so that transparent PNG images come up as we would expect */
+  .image-with-text.image-with-text--overlap .backround-transparent,
+  .image-with-text:not(.image-with-text--overlap) .background-transparent {
+    background: transparent;
+  }
+
+  /* Needed for gradient continuity with or without animation, the transform scopes the gradient to its container which happens already when animation are turned on */
+  .image-with-text .gradient {
+    transform: perspective(0);
+  }
+
+  .image-with-text__content {
+    border-radius: var(--text-boxes-radius);
+    box-shadow: var(--text-boxes-shadow-horizontal-offset) var(--text-boxes-shadow-vertical-offset)
+      var(--text-boxes-shadow-blur-radius) rgba(var(--color-shadow), var(--text-boxes-shadow-opacity));
+    word-break: break-word;
+  }
+
+  @media screen and (min-width: 990px) {
+    .image-with-text__content {
+      padding: 6rem 7rem 7rem;
+    }
+  }
+
+  .image-with-text__content > * + * {
+    margin-top: 2rem;
+  }
+
+  .image-with-text__content > .image-with-text__text:empty ~ a {
+    margin-top: 2rem;
+  }
+
+  .image-with-text__content > :first-child:is(.image-with-text__heading),
+  .image-with-text__text--caption + .image-with-text__heading,
+  .image-with-text__text--caption:first-child {
+    margin-top: 0;
+  }
+
+  .image-with-text__content :last-child:is(.image-with-text__heading),
+  .image-with-text__text--caption {
+    margin-bottom: 0;
+  }
+
+  .image-with-text__content .button + .image-with-text__text {
+    margin-top: 2rem;
+  }
+
+  .image-with-text__content .image-with-text__text + .button {
+    margin-top: 3rem;
+  }
+
+  .image-with-text__heading {
+    margin-bottom: 0;
+  }
+
+  .image-with-text__text p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .collapse-padding .image-with-text__grid .image-with-text__content {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .collapse-padding
+      .image-with-text__grid:not(.image-with-text__grid--reverse)
+      .image-with-text__content:not(.image-with-text__content--desktop-center) {
+      padding-right: 0;
+    }
+
+    .collapse-padding
+      .image-with-text__grid--reverse
+      .image-with-text__content:not(.image-with-text__content--desktop-center) {
+      padding-left: 0;
+    }
+  }
+
+  /* check for flexbox gap in older Safari versions */
+  @supports not (inset: 10px) {
+    .image-with-text .grid {
+      margin-left: 0;
+    }
+  }
+
+  .multirow__inner {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--grid-mobile-vertical-spacing);
+  }
+
+  @media screen and (min-width: 750px) {
+    .multirow__inner {
+      row-gap: var(--grid-desktop-vertical-spacing);
+    }
+  }
+{%- endstyle -%}
+
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  {% # theme-check-disable ValidScopedCSSClass %}
+  <div class="page-width">
+  {% # theme-check-enable ValidScopedCSSClass %}
+    <div class="image-with-text image-with-text--no-overlap isolate scroll-trigger animate--slide-in">
+      <div class="image-with-text__grid grid grid--gapless grid--1-col grid--2-col-tablet{% if section.settings.layout == 'text_first' %} image-with-text__grid--reverse{% endif %}">
+        
+        <div class="image-with-text__media-item image-with-text__media-item--{{ section.settings.desktop_image_width }} image-with-text__media-item--{{ section.settings.desktop_content_position }} grid__item">
+          <div class="image-with-text__media image-with-text__media--{{ section.settings.height }} global-media-settings background-transparent media"
+            {% if section.settings.height == 'adapt' and section.settings.image != blank %}
+              style="padding-bottom: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;"
+            {% endif %}
+          >
+            {%- if section.settings.image != blank -%}
+              {{
+                section.settings.image
+                | image_url: width: 1500
+                | image_tag:
+                  loading: 'lazy',
+                  sizes: '(min-width: 1300px) 600px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)',
+                  widths: '165, 360, 535, 750, 1070, 1500',
+                  class: 'image-with-text__image'
+              }}
+            {%- else -%}
+              {{ 'detailed-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="image-with-text__text-item grid__item">
+          <div id="ImageWithText--{{ section.id }}" class="image-with-text__content image-with-text__content--{{ section.settings.desktop_content_position }} image-with-text__content--desktop-{{ section.settings.desktop_content_alignment }} image-with-text__content--mobile-left image-with-text__content--{{ section.settings.height }} content-container background-transparent">
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when 'heading' -%}
+                  <h2 class="image-with-text__heading inline-richtext {{ block.settings.heading_size }}" {{ block.shopify_attributes }}>
+                    {{ block.settings.heading }}
+                  </h2>
+                {%- when 'text' -%}
+                  <div class="image-with-text__text rte body" {{ block.shopify_attributes }}>
+                    {{ block.settings.text }}
+                  </div>
+                {%- when 'button' -%}
+                  {%- if block.settings.button_label != blank -%}
+                    <a
+                      {% if block.settings.button_link == blank %}
+                        role="link" aria-disabled="true"
+                      {% else %}
+                        href="{{ block.settings.button_link }}"
+                      {% endif %}
+                      class="button button--primary"
+                      {{ block.shopify_attributes }}
+                    >
+                      {{ block.settings.button_label | escape }}
+                    </a>
+                  {%- endif -%}
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Image with Text (Custom)",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "adapt",
+      "label": "Image height"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "fill",
+          "label": "Fill"
+        }
+      ],
+      "default": "cover",
+      "label": "Media fit"
+    },
+    {
+      "type": "select",
+      "id": "desktop_image_width",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium",
+      "label": "Desktop image width"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "options": [
+        {
+          "value": "image_first",
+          "label": "Image first"
+        },
+        {
+          "value": "text_first",
+          "label": "Image second"
+        }
+      ],
+      "default": "image_first",
+      "label": "Desktop layout"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_position",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "middle",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "middle",
+      "label": "Desktop content position"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left",
+      "label": "Desktop content alignment"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "scheme-1",
+          "label": "Scheme 1"
+        },
+        {
+          "value": "scheme-2",
+          "label": "Scheme 2"
+        },
+        {
+          "value": "scheme-3",
+          "label": "Scheme 3"
+        },
+        {
+          "value": "scheme-4",
+          "label": "Scheme 4"
+        },
+        {
+          "value": "scheme-5",
+          "label": "Scheme 5"
+        }
+      ],
+      "default": "scheme-1",
+      "label": "Color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Custom Section Colors (Overrides Scheme)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Bottom Padding"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "About Mysoul",
+          "label": "Heading"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "h2",
+              "label": "Small"
+            },
+            {
+              "value": "h1",
+              "label": "Medium"
+            },
+            {
+              "value": "h0",
+              "label": "Large"
+            }
+          ],
+          "default": "h1",
+          "label": "Heading size"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>MySoul as a registered brand of RN Enterprises offers a diverse range of products for corporate gifting for all kind of occasions.</p>",
+          "label": "Content"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "default": "Button label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with Text (Custom)",
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %} {% endcomment %}
+{%- style -%}
+  /* Page width layout container padding (side margins) */
+  .page-width {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 2rem !important;
+  }
+  @media screen and (min-width: 750px) {
+    .page-width {
+      padding: 0 5rem !important;
+    }
+  }
+
+  /* Image fit setting override */
+  .image-with-text__media img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: {{ section.settings.image_fit }} !important;
+    object-position: center !important;
+  }
+
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Section Color Overrides */
+  {%- if section.settings.bg_color != blank -%}
+    .section-{{ section.id }}-padding {
+      background-color: {{ section.settings.bg_color }} !important;
+    }
+  {%- endif -%}
+  {%- if section.settings.text_color != blank -%}
+    .section-{{ section.id }}-padding,
+    .section-{{ section.id }}-padding .image-with-text__heading,
+    .section-{{ section.id }}-padding .image-with-text__text {
+      color: {{ section.settings.text_color }} !important;
+    }
+  {%- endif -%}
+
+  /* Scoped font styles matching the request */
+  #shopify-section-{{ section.id }} .image-with-text__heading,
+  .section-{{ section.id }}-padding .image-with-text__heading {
+    font-family: 'Canela', serif !important;
+    font-size: 42px !important;
+    margin-bottom: 0px !important;
+  }
+
+  #shopify-section-{{ section.id }} .image-with-text__text,
+  .section-{{ section.id }}-padding .image-with-text__text {
+    font-size: 24px !important;
+    text-align: justify !important;
+    line-height: 1.5 !important;
+  }
+
+  #shopify-section-{{ section.id }} .image-with-text__media img,
+  .section-{{ section.id }}-padding .image-with-text__media img {
+    border-radius: 16px !important;
+  }
+
+  /* Embedded component-image-with-text.css */
+  .image-with-text__grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    width: 100% !important;
+    row-gap: 3rem !important;
+  }
+
+  .image-with-text__media-item,
+  .image-with-text__text-item {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    min-width: 0 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__grid {
+      flex-wrap: nowrap !important;
+      column-gap: 5rem !important;
+    }
+    .image-with-text__media-item,
+    .image-with-text__text-item {
+      width: calc(50% - 2.5rem) !important;
+      max-width: calc(50% - 2.5rem) !important;
+      flex: 0 0 calc(50% - 2.5rem) !important;
+    }
+  }
+
+  /* Padding and shadow overrides to match mockup spacing */
+  .image-with-text__content {
+    padding: 2rem 0 !important;
+    box-shadow: none !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__content {
+      padding: 3rem 0 !important;
+    }
+  }
+
+  .image-with-text .grid {
+    margin-bottom: 0;
+  }
+
+  .image-with-text .grid__item {
+    position: relative;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__grid--reverse {
+      flex-direction: row-reverse !important;
+    }
+  }
+
+  .image-with-text__media {
+    min-height: 100%;
+    overflow: visible;
+  }
+
+  .image-with-text__media--small {
+    height: 19.4rem;
+  }
+
+  .image-with-text__media--medium {
+    height: 29.6rem;
+  }
+
+  .image-with-text__media--large {
+    height: 43.5rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__media--small {
+      height: 31.4rem;
+    }
+
+    .image-with-text__media--medium {
+      height: 46rem;
+    }
+
+    .image-with-text__media--large {
+      height: 69.5rem;
+    }
+  }
+
+  .image-with-text__media--placeholder {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .image-with-text__media--placeholder:after {
+    content: '';
+    position: absolute;
+    background: rgba(var(--color-foreground), 0.04);
+  }
+
+  .image-with-text__media--placeholder.image-with-text__media--adapt {
+    height: 20rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__media--placeholder.image-with-text__media--adapt {
+      height: 30rem;
+    }
+  }
+
+  .image-with-text__media--placeholder > svg {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+
+  .image-with-text__media--placeholder:is(.animate--ambient, .animate--zoom-in) > .svg-wrapper {
+    top: 0;
+    left: 0;
+    transform: translate(0);
+  }
+
+  .image-with-text__content {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    align-self: center;
+    padding: 4rem calc(4rem / var(--font-body-scale)) 5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .image-with-text .grid__item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+
+  .image-with-text:not(.image-with-text--overlap) .image-with-text__media-item:after {
+    border-radius: var(--media-radius);
+    box-shadow: var(--media-shadow-horizontal-offset) var(--media-shadow-vertical-offset) var(--media-shadow-blur-radius)
+      rgba(var(--color-shadow), var(--media-shadow-opacity));
+  }
+
+  .image-with-text:not(.image-with-text--overlap) .image-with-text__text-item:after {
+    border-radius: var(--text-boxes-radius);
+    box-shadow: var(--text-boxes-shadow-horizontal-offset) var(--text-boxes-shadow-vertical-offset)
+      var(--text-boxes-shadow-blur-radius) rgba(var(--color-shadow), var(--text-boxes-shadow-opacity));
+  }
+
+  .image-with-text .image-with-text__media-item > * {
+    border-radius: var(--media-radius);
+    overflow: hidden;
+    box-shadow: var(--media-shadow-horizontal-offset) var(--media-shadow-vertical-offset) var(--media-shadow-blur-radius)
+      rgba(var(--color-shadow), var(--media-shadow-opacity));
+  }
+
+  .image-with-text .global-media-settings {
+    overflow: hidden !important;
+  }
+
+  .image-with-text .image-with-text__text-item > * {
+    border-radius: var(--text-boxes-radius);
+    overflow: hidden;
+    box-shadow: var(--text-boxes-shadow-horizontal-offset) var(--text-boxes-shadow-vertical-offset)
+      var(--text-boxes-shadow-blur-radius) rgba(var(--color-shadow), var(--text-boxes-shadow-opacity));
+  }
+
+  .image-with-text:not(.image-with-text--overlap) .image-with-text__media-item > *,
+  .image-with-text:not(.image-with-text--overlap) .image-with-text__text-item > * {
+    box-shadow: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .image-with-text__media-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .grid__item .image-with-text__media,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .image-with-text__media img,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .image-with-text__media .placeholder-svg {
+      border-bottom-right-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .image-with-text__text-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .grid__item .image-with-text__content {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+
+    .image-with-text.collapse-borders:not(.image-with-text--overlap) .image-with-text__content {
+      border-top: 0;
+    }
+  }
+
+  .image-with-text__content--mobile-right > * {
+    align-self: flex-end;
+    text-align: right;
+  }
+
+  .image-with-text__content--mobile-center > * {
+    align-self: center;
+    text-align: center;
+  }
+
+  .image-with-text--overlap .image-with-text__content {
+    width: 90%;
+    margin: -3rem auto 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__grid--reverse .image-with-text__content {
+      margin-left: auto;
+    }
+
+    .image-with-text__content--bottom {
+      justify-content: flex-end;
+      align-self: flex-end;
+    }
+
+    .image-with-text__content--top {
+      justify-content: flex-start;
+      align-self: flex-start;
+    }
+
+    .image-with-text__content--desktop-right > * {
+      align-self: flex-end;
+      text-align: right;
+    }
+
+    .image-with-text__content--desktop-left > * {
+      align-self: flex-start;
+      text-align: left;
+    }
+
+    .image-with-text__content--desktop-center > * {
+      align-self: center;
+      text-align: center;
+    }
+
+    .image-with-text--overlap .image-with-text__text-item {
+      display: flex;
+      padding: 3rem 0;
+    }
+
+    .image-with-text--overlap .image-with-text__content {
+      height: auto;
+      width: calc(100% + 4rem);
+      min-width: calc(100% + 4rem);
+      margin-top: 0;
+      margin-left: -4rem;
+    }
+
+    .image-with-text--overlap .image-with-text__grid--reverse .image-with-text__content {
+      margin-left: 0;
+      margin-right: -4rem;
+    }
+
+    .image-with-text--overlap .image-with-text__grid--reverse .image-with-text__text-item {
+      justify-content: flex-end;
+    }
+
+    .image-with-text--overlap .image-with-text__media-item--top {
+      align-self: flex-start;
+    }
+
+    .image-with-text--overlap .image-with-text__media-item--middle {
+      align-self: center;
+    }
+
+    .image-with-text--overlap .image-with-text__media-item--bottom {
+      align-self: flex-end;
+    }
+
+    .image-with-text__media-item--small,
+    .image-with-text__media-item--large + .image-with-text__text-item {
+      flex-grow: 0;
+    }
+
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__media-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__media,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__media
+      img,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__media
+      .placeholder-svg,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__text-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__content,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__content:after {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__text-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__content,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__content:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__media-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__media,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__media
+      img,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__media
+      .placeholder-svg {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    .image-with-text.collapse-borders:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__content {
+      border-left: 0;
+    }
+
+    .image-with-text.collapse-borders:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__content {
+      border-right: 0;
+    }
+  }
+
+  .image-with-text:not(.collapse-corners, .image-with-text--overlap) .image-with-text__media-item {
+    z-index: 2;
+  }
+
+  /* Needed for gradient continuity with or without animation so that transparent PNG images come up as we would expect */
+  .image-with-text.image-with-text--overlap .backround-transparent,
+  .image-with-text:not(.image-with-text--overlap) .background-transparent {
+    background: transparent;
+  }
+
+  /* Needed for gradient continuity with or without animation, the transform scopes the gradient to its container which happens already when animation are turned on */
+  .image-with-text .gradient {
+    transform: perspective(0);
+  }
+
+  .image-with-text__content {
+    border-radius: var(--text-boxes-radius);
+    box-shadow: var(--text-boxes-shadow-horizontal-offset) var(--text-boxes-shadow-vertical-offset)
+      var(--text-boxes-shadow-blur-radius) rgba(var(--color-shadow), var(--text-boxes-shadow-opacity));
+    word-break: break-word;
+  }
+
+  @media screen and (min-width: 990px) {
+    .image-with-text__content {
+      padding: 6rem 7rem 7rem;
+    }
+  }
+
+  .image-with-text__content > * + * {
+    margin-top: 2rem;
+  }
+
+  .image-with-text__content > .image-with-text__text:empty ~ a {
+    margin-top: 2rem;
+  }
+
+  .image-with-text__content > :first-child:is(.image-with-text__heading),
+  .image-with-text__text--caption + .image-with-text__heading,
+  .image-with-text__text--caption:first-child {
+    margin-top: 0;
+  }
+
+  .image-with-text__content :last-child:is(.image-with-text__heading),
+  .image-with-text__text--caption {
+    margin-bottom: 0;
+  }
+
+  .image-with-text__content .button + .image-with-text__text {
+    margin-top: 2rem;
+  }
+
+  .image-with-text__content .image-with-text__text + .button {
+    margin-top: 3rem;
+  }
+
+  .image-with-text__heading {
+    margin-bottom: 0;
+  }
+
+  .image-with-text__text p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .collapse-padding .image-with-text__grid .image-with-text__content {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .collapse-padding
+      .image-with-text__grid:not(.image-with-text__grid--reverse)
+      .image-with-text__content:not(.image-with-text__content--desktop-center) {
+      padding-right: 0;
+    }
+
+    .collapse-padding
+      .image-with-text__grid--reverse
+      .image-with-text__content:not(.image-with-text__content--desktop-center) {
+      padding-left: 0;
+    }
+  }
+
+  /* check for flexbox gap in older Safari versions */
+  @supports not (inset: 10px) {
+    .image-with-text .grid {
+      margin-left: 0;
+    }
+  }
+
+  .multirow__inner {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--grid-mobile-vertical-spacing);
+  }
+
+  @media screen and (min-width: 750px) {
+    .multirow__inner {
+      row-gap: var(--grid-desktop-vertical-spacing);
+    }
+  }
+{%- endstyle -%}
+
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  {% # theme-check-disable ValidScopedCSSClass %}
+  <div class="page-width">
+  {% # theme-check-enable ValidScopedCSSClass %}
+    <div class="image-with-text image-with-text--no-overlap isolate scroll-trigger animate--slide-in">
+      <div class="image-with-text__grid grid grid--gapless grid--1-col grid--2-col-tablet{% if section.settings.layout == 'text_first' %} image-with-text__grid--reverse{% endif %}">
+        
+        <div class="image-with-text__media-item image-with-text__media-item--{{ section.settings.desktop_image_width }} image-with-text__media-item--{{ section.settings.desktop_content_position }} grid__item">
+          <div class="image-with-text__media image-with-text__media--{{ section.settings.height }} global-media-settings background-transparent media"
+            {% if section.settings.height == 'adapt' and section.settings.image != blank %}
+              style="padding-bottom: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;"
+            {% endif %}
+          >
+            {%- if section.settings.image != blank -%}
+              {{
+                section.settings.image
+                | image_url: width: 1500
+                | image_tag:
+                  loading: 'lazy',
+                  sizes: '(min-width: 1300px) 600px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)',
+                  widths: '165, 360, 535, 750, 1070, 1500',
+                  class: 'image-with-text__image'
+              }}
+            {%- else -%}
+              {{ 'detailed-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="image-with-text__text-item grid__item">
+          <div id="ImageWithText--{{ section.id }}" class="image-with-text__content image-with-text__content--{{ section.settings.desktop_content_position }} image-with-text__content--desktop-{{ section.settings.desktop_content_alignment }} image-with-text__content--mobile-left image-with-text__content--{{ section.settings.height }} content-container background-transparent">
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when 'heading' -%}
+                  <h2 class="image-with-text__heading inline-richtext {{ block.settings.heading_size }}" {{ block.shopify_attributes }}>
+                    {{ block.settings.heading }}
+                  </h2>
+                {%- when 'text' -%}
+                  <div class="image-with-text__text rte body" {{ block.shopify_attributes }}>
+                    {{ block.settings.text }}
+                  </div>
+                {%- when 'button' -%}
+                  {%- if block.settings.button_label != blank -%}
+                    <a
+                      {% if block.settings.button_link == blank %}
+                        role="link" aria-disabled="true"
+                      {% else %}
+                        href="{{ block.settings.button_link }}"
+                      {% endif %}
+                      class="button button--primary"
+                      {{ block.shopify_attributes }}
+                    >
+                      {{ block.settings.button_label | escape }}
+                    </a>
+                  {%- endif -%}
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Image with Text (Custom)",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "adapt",
+      "label": "Image height"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "fill",
+          "label": "Fill"
+        }
+      ],
+      "default": "cover",
+      "label": "Media fit"
+    },
+    {
+      "type": "select",
+      "id": "desktop_image_width",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium",
+      "label": "Desktop image width"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "options": [
+        {
+          "value": "image_first",
+          "label": "Image first"
+        },
+        {
+          "value": "text_first",
+          "label": "Image second"
+        }
+      ],
+      "default": "image_first",
+      "label": "Desktop layout"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_position",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "middle",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "middle",
+      "label": "Desktop content position"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left",
+      "label": "Desktop content alignment"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "scheme-1",
+          "label": "Scheme 1"
+        },
+        {
+          "value": "scheme-2",
+          "label": "Scheme 2"
+        },
+        {
+          "value": "scheme-3",
+          "label": "Scheme 3"
+        },
+        {
+          "value": "scheme-4",
+          "label": "Scheme 4"
+        },
+        {
+          "value": "scheme-5",
+          "label": "Scheme 5"
+        }
+      ],
+      "default": "scheme-1",
+      "label": "Color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Custom Section Colors (Overrides Scheme)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Bottom Padding"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "About Mysoul",
+          "label": "Heading"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "h2",
+              "label": "Small"
+            },
+            {
+              "value": "h1",
+              "label": "Medium"
+            },
+            {
+              "value": "h0",
+              "label": "Large"
+            }
+          ],
+          "default": "h1",
+          "label": "Heading size"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>MySoul as a registered brand of RN Enterprises offers a diverse range of products for corporate gifting for all kind of occasions.</p>",
+          "label": "Content"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "default": "Button label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with Text (Custom)",
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %} {% endcomment %}
+
+
+{%- style -%}
+  /* Page width layout container padding (side margins) */
+  .page-width {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 2rem !important;
+  }
+  @media screen and (min-width: 750px) {
+    .page-width {
+      padding: 0 5rem !important;
+    }
+  }
+
+  /* Image fit setting override */
+  .image-with-text__media img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: {{ section.settings.image_fit }} !important;
+    object-position: center !important;
+  }
+
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Section Color Overrides */
+  {%- if section.settings.bg_color != blank -%}
+    .section-{{ section.id }}-padding {
+      background-color: {{ section.settings.bg_color }} !important;
+    }
+  {%- endif -%}
+  {%- if section.settings.text_color != blank -%}
+    .section-{{ section.id }}-padding,
+    .section-{{ section.id }}-padding .image-with-text__heading,
+    .section-{{ section.id }}-padding .image-with-text__text {
+      color: {{ section.settings.text_color }} !important;
+    }
+  {%- endif -%}
+
+  /* Scoped font styles matching the request */
+  #shopify-section-{{ section.id }} .image-with-text__heading,
+  .section-{{ section.id }}-padding .image-with-text__heading {
+    font-family: 'Canela', serif !important;
+    font-size: 42px !important;
+    margin-bottom: 0px !important;
+  }
+
+  #shopify-section-{{ section.id }} .image-with-text__text,
+  .section-{{ section.id }}-padding .image-with-text__text {
+    font-family: 'Canela', serif !important;
+    font-size: 24px !important;
+    text-align: left !important;
+    line-height: 1.5 !important;
+  }
+
+  #shopify-section-{{ section.id }} .image-with-text__media img,
+  .section-{{ section.id }}-padding .image-with-text__media img {
+    border-radius: 16px !important;
+  }
+
+  /* Embedded component-image-with-text.css */
+  .image-with-text__grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  .image-with-text__media-item,
+  .image-with-text__text-item {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    min-width: 0 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__grid {
+      flex-wrap: nowrap !important;
+      column-gap: 5rem !important;
+    }
+    .image-with-text__media-item,
+    .image-with-text__text-item {
+      width: calc(50% - 2.5rem) !important;
+      max-width: calc(50% - 2.5rem) !important;
+      flex: 0 0 calc(50% - 2.5rem) !important;
+    }
+  }
+
+  /* Padding and shadow overrides to match mockup spacing */
+  .image-with-text__content {
+    padding: 2rem 0 !important;
+    box-shadow: none !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__content {
+      padding: 3rem 0 !important;
+    }
+  }
+
+  .image-with-text .grid {
+    margin-bottom: 0;
+  }
+
+  .image-with-text .grid__item {
+    position: relative;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__grid--reverse {
+      flex-direction: row-reverse !important;
+    }
+  }
+
+  .image-with-text__media {
+    min-height: 100%;
+    overflow: visible;
+  }
+
+  .image-with-text__media--small {
+    height: 19.4rem;
+  }
+
+  .image-with-text__media--medium {
+    height: 25.6rem;
+  }
+
+  .image-with-text__media--large {
+    height: 43.5rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__media--small {
+      height: 31.4rem;
+    }
+
+    .image-with-text__media--medium {
+      height: 46rem;
+    }
+
+    .image-with-text__media--large {
+      height: 69.5rem;
+    }
+  }
+
+  .image-with-text__media--placeholder {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .image-with-text__media--placeholder:after {
+    content: '';
+    position: absolute;
+    background: rgba(var(--color-foreground), 0.04);
+  }
+
+  .image-with-text__media--placeholder.image-with-text__media--adapt {
+    height: 20rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__media--placeholder.image-with-text__media--adapt {
+      height: 30rem;
+    }
+  }
+
+  .image-with-text__media--placeholder > svg {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+
+  .image-with-text__media--placeholder:is(.animate--ambient, .animate--zoom-in) > .svg-wrapper {
+    top: 0;
+    left: 0;
+    transform: translate(0);
+  }
+
+  .image-with-text__content {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    align-self: center;
+    padding: 4rem calc(4rem / var(--font-body-scale)) 5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .image-with-text .grid__item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+
+  .image-with-text:not(.image-with-text--overlap) .image-with-text__media-item:after {
+    border-radius: var(--media-radius);
+    box-shadow: var(--media-shadow-horizontal-offset) var(--media-shadow-vertical-offset) var(--media-shadow-blur-radius)
+      rgba(var(--color-shadow), var(--media-shadow-opacity));
+  }
+
+  .image-with-text:not(.image-with-text--overlap) .image-with-text__text-item:after {
+    border-radius: var(--text-boxes-radius);
+    box-shadow: var(--text-boxes-shadow-horizontal-offset) var(--text-boxes-shadow-vertical-offset)
+      var(--text-boxes-shadow-blur-radius) rgba(var(--color-shadow), var(--text-boxes-shadow-opacity));
+  }
+
+  .image-with-text .image-with-text__media-item > * {
+    border-radius: var(--media-radius);
+    overflow: hidden;
+    box-shadow: var(--media-shadow-horizontal-offset) var(--media-shadow-vertical-offset) var(--media-shadow-blur-radius)
+      rgba(var(--color-shadow), var(--media-shadow-opacity));
+  }
+
+  .image-with-text .global-media-settings {
+    overflow: hidden !important;
+  }
+
+  .image-with-text .image-with-text__text-item > * {
+    border-radius: var(--text-boxes-radius);
+    overflow: hidden;
+    box-shadow: var(--text-boxes-shadow-horizontal-offset) var(--text-boxes-shadow-vertical-offset)
+      var(--text-boxes-shadow-blur-radius) rgba(var(--color-shadow), var(--text-boxes-shadow-opacity));
+  }
+
+  .image-with-text:not(.image-with-text--overlap) .image-with-text__media-item > *,
+  .image-with-text:not(.image-with-text--overlap) .image-with-text__text-item > * {
+    box-shadow: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .image-with-text__media-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .grid__item .image-with-text__media,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .image-with-text__media img,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .image-with-text__media .placeholder-svg {
+      border-bottom-right-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .image-with-text__text-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap) .grid__item .image-with-text__content {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+
+    .image-with-text.collapse-borders:not(.image-with-text--overlap) .image-with-text__content {
+      border-top: 0;
+    }
+  }
+
+  .image-with-text__content--mobile-right > * {
+    align-self: flex-end;
+    text-align: right;
+  }
+
+  .image-with-text__content--mobile-center > * {
+    align-self: center;
+    text-align: center;
+  }
+
+  .image-with-text--overlap .image-with-text__content {
+    width: 90%;
+    margin: -3rem auto 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-with-text__grid--reverse .image-with-text__content {
+      margin-left: auto;
+    }
+
+    .image-with-text__content--bottom {
+      justify-content: flex-end;
+      align-self: flex-end;
+    }
+
+    .image-with-text__content--top {
+      justify-content: flex-start;
+      align-self: flex-start;
+    }
+
+    .image-with-text__content--desktop-right > * {
+      align-self: flex-end;
+      text-align: right;
+    }
+
+    .image-with-text__content--desktop-left > * {
+      align-self: flex-start;
+      text-align: left;
+    }
+
+    .image-with-text__content--desktop-center > * {
+      align-self: center;
+      text-align: center;
+    }
+
+    .image-with-text--overlap .image-with-text__text-item {
+      display: flex;
+      padding: 3rem 0;
+    }
+
+    .image-with-text--overlap .image-with-text__content {
+      height: auto;
+      width: calc(100% + 4rem);
+      min-width: calc(100% + 4rem);
+      margin-top: 0;
+      margin-left: -4rem;
+    }
+
+    .image-with-text--overlap .image-with-text__grid--reverse .image-with-text__content {
+      margin-left: 0;
+      margin-right: -4rem;
+    }
+
+    .image-with-text--overlap .image-with-text__grid--reverse .image-with-text__text-item {
+      justify-content: flex-end;
+    }
+
+    .image-with-text--overlap .image-with-text__media-item--top {
+      align-self: flex-start;
+    }
+
+    .image-with-text--overlap .image-with-text__media-item--middle {
+      align-self: center;
+    }
+
+    .image-with-text--overlap .image-with-text__media-item--bottom {
+      align-self: flex-end;
+    }
+
+    .image-with-text__media-item--small,
+    .image-with-text__media-item--large + .image-with-text__text-item {
+      flex-grow: 0;
+    }
+
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__media-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__media,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__media
+      img,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__media
+      .placeholder-svg,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__text-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__content,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__content:after {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__text-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__content,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__content:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__media-item:after,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__media,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__media
+      img,
+    .image-with-text.collapse-corners:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__media
+      .placeholder-svg {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    .image-with-text.collapse-borders:not(.image-with-text--overlap)
+      .grid:not(.image-with-text__grid--reverse)
+      .image-with-text__content {
+      border-left: 0;
+    }
+
+    .image-with-text.collapse-borders:not(.image-with-text--overlap)
+      .image-with-text__grid--reverse
+      .image-with-text__content {
+      border-right: 0;
+    }
+  }
+
+  .image-with-text:not(.collapse-corners, .image-with-text--overlap) .image-with-text__media-item {
+    z-index: 2;
+  }
+
+  /* Needed for gradient continuity with or without animation so that transparent PNG images come up as we would expect */
+  .image-with-text.image-with-text--overlap .backround-transparent,
+  .image-with-text:not(.image-with-text--overlap) .background-transparent {
+    background: transparent;
+  }
+
+  /* Needed for gradient continuity with or without animation, the transform scopes the gradient to its container which happens already when animation are turned on */
+  .image-with-text .gradient {
+    transform: perspective(0);
+  }
+
+  .image-with-text__content {
+    border-radius: var(--text-boxes-radius);
+    box-shadow: var(--text-boxes-shadow-horizontal-offset) var(--text-boxes-shadow-vertical-offset)
+      var(--text-boxes-shadow-blur-radius) rgba(var(--color-shadow), var(--text-boxes-shadow-opacity));
+    word-break: break-word;
+  }
+
+  @media screen and (min-width: 990px) {
+    .image-with-text__content {
+      padding: 6rem 7rem 7rem;
+    }
+  }
+
+  .image-with-text__content > * + * {
+    margin-top: 2rem;
+  }
+
+  .image-with-text__content > .image-with-text__text:empty ~ a {
+    margin-top: 2rem;
+  }
+
+  .image-with-text__content > :first-child:is(.image-with-text__heading),
+  .image-with-text__text--caption + .image-with-text__heading,
+  .image-with-text__text--caption:first-child {
+    margin-top: 0;
+  }
+
+  .image-with-text__content :last-child:is(.image-with-text__heading),
+  .image-with-text__text--caption {
+    margin-bottom: 0;
+  }
+
+  .image-with-text__content .button + .image-with-text__text {
+    margin-top: 2rem;
+  }
+
+  .image-with-text__content .image-with-text__text + .button {
+    margin-top: 3rem;
+  }
+
+  .image-with-text__heading {
+    margin-bottom: 0;
+  }
+
+  .image-with-text__text p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .collapse-padding .image-with-text__grid .image-with-text__content {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .collapse-padding
+      .image-with-text__grid:not(.image-with-text__grid--reverse)
+      .image-with-text__content:not(.image-with-text__content--desktop-center) {
+      padding-right: 0;
+    }
+
+    .collapse-padding
+      .image-with-text__grid--reverse
+      .image-with-text__content:not(.image-with-text__content--desktop-center) {
+      padding-left: 0;
+    }
+  }
+
+  /* check for flexbox gap in older Safari versions */
+  @supports not (inset: 10px) {
+    .image-with-text .grid {
+      margin-left: 0;
+    }
+  }
+
+  .multirow__inner {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--grid-mobile-vertical-spacing);
+  }
+
+  @media screen and (min-width: 750px) {
+    .multirow__inner {
+      row-gap: var(--grid-desktop-vertical-spacing);
+    }
+  }
+{%- endstyle -%}
+
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  {% # theme-check-disable ValidScopedCSSClass %}
+  <div class="page-width">
+  {% # theme-check-enable ValidScopedCSSClass %}
+    <div class="image-with-text image-with-text--no-overlap isolate scroll-trigger animate--slide-in">
+      <div class="image-with-text__grid grid grid--gapless grid--1-col grid--2-col-tablet{% if section.settings.layout == 'text_first' %} image-with-text__grid--reverse{% endif %}">
+        
+        <div class="image-with-text__media-item image-with-text__media-item--{{ section.settings.desktop_image_width }} image-with-text__media-item--{{ section.settings.desktop_content_position }} grid__item">
+          <div class="image-with-text__media image-with-text__media--{{ section.settings.height }} global-media-settings background-transparent media"
+            {% if section.settings.height == 'adapt' and section.settings.image != blank %}
+              style="padding-bottom: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;"
+            {% endif %}
+          >
+            {%- if section.settings.image != blank -%}
+              {{
+                section.settings.image
+                | image_url: width: 1500
+                | image_tag:
+                  loading: 'lazy',
+                  sizes: '(min-width: 1300px) 600px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)',
+                  widths: '165, 360, 535, 750, 1070, 1500',
+                  class: 'image-with-text__image'
+              }}
+            {%- else -%}
+              {{ 'detailed-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="image-with-text__text-item grid__item">
+          <div id="ImageWithText--{{ section.id }}" class="image-with-text__content image-with-text__content--{{ section.settings.desktop_content_position }} image-with-text__content--desktop-{{ section.settings.desktop_content_alignment }} image-with-text__content--mobile-left image-with-text__content--{{ section.settings.height }} content-container background-transparent">
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when 'heading' -%}
+                  <h2 class="image-with-text__heading inline-richtext {{ block.settings.heading_size }}" {{ block.shopify_attributes }}>
+                    {{ block.settings.heading }}
+                  </h2>
+                {%- when 'text' -%}
+                  <div class="image-with-text__text rte body" {{ block.shopify_attributes }}>
+                    {{ block.settings.text }}
+                  </div>
+                {%- when 'button' -%}
+                  {%- if block.settings.button_label != blank -%}
+                    <a
+                      {% if block.settings.button_link == blank %}
+                        role="link" aria-disabled="true"
+                      {% else %}
+                        href="{{ block.settings.button_link }}"
+                      {% endif %}
+                      class="button button--primary"
+                      {{ block.shopify_attributes }}
+                    >
+                      {{ block.settings.button_label | escape }}
+                    </a>
+                  {%- endif -%}
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Image with Text (Custom)",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "adapt",
+      "label": "Image height"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "fill",
+          "label": "Fill"
+        }
+      ],
+      "default": "cover",
+      "label": "Media fit"
+    },
+    {
+      "type": "select",
+      "id": "desktop_image_width",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium",
+      "label": "Desktop image width"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "options": [
+        {
+          "value": "image_first",
+          "label": "Image first"
+        },
+        {
+          "value": "text_first",
+          "label": "Image second"
+        }
+      ],
+      "default": "image_first",
+      "label": "Desktop layout"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_position",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "middle",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "middle",
+      "label": "Desktop content position"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left",
+      "label": "Desktop content alignment"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "scheme-1",
+          "label": "Scheme 1"
+        },
+        {
+          "value": "scheme-2",
+          "label": "Scheme 2"
+        },
+        {
+          "value": "scheme-3",
+          "label": "Scheme 3"
+        },
+        {
+          "value": "scheme-4",
+          "label": "Scheme 4"
+        },
+        {
+          "value": "scheme-5",
+          "label": "Scheme 5"
+        }
+      ],
+      "default": "scheme-1",
+      "label": "Color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Custom Section Colors (Overrides Scheme)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Bottom Padding"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "About Mysoul",
+          "label": "Heading"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "h2",
+              "label": "Small"
+            },
+            {
+              "value": "h1",
+              "label": "Medium"
+            },
+            {
+              "value": "h0",
+              "label": "Large"
+            }
+          ],
+          "default": "h1",
+          "label": "Heading size"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>MySoul as a registered brand of RN Enterprises offers a diverse range of products for corporate gifting for all kind of occasions.</p>",
+          "label": "Content"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "default": "Button label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with Text (Custom)",
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

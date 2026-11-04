@@ -1,0 +1,1377 @@
+{% comment %} {%- style -%}
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+  }
+
+  /* Scoped Colors */
+  #shopify-section-{{ section.id }} {
+    --color-primary: {{ section.settings.primary_color | default: '#005131' }};
+    --color-text: {{ section.settings.text_color | default: '#1c1c19' }};
+    background-color: {{ section.settings.bg_color | default: '#FAF7F2' }};
+  }
+
+  /* Inner Layout Frame */
+  .vitared-reviews-{{ section.id }} {
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-reviews-{{ section.id }} {
+      padding-left: 80px;
+      padding-right: 80px;
+    }
+  }
+
+  /* Heading typography - locked green */
+  #shopify-section-{{ section.id }} .font-h2,
+  #shopify-section-{{ section.id }} h2 {
+    font-family: 'Canela', serif !important;
+    font-size: 36px !important;
+    line-height: 1.15 !important;
+    color: #005131 !important;
+    font-weight: bold !important;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 48px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    #shopify-section-{{ section.id }} .font-h2,
+    #shopify-section-{{ section.id }} h2 {
+      font-size: 64px !important;
+      line-height: 1.05 !important;
+      letter-spacing: -0.01em !important;
+    }
+  }
+
+  /* Grid Layout for Cards */
+  .vitared-reviews__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    width: 100%;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-reviews__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-reviews__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Card Styles matching testominal.html */
+  .vitared-reviews__card {
+    background-color: #ffffff;
+    padding: 32px;
+    border-radius: 14px;
+    border: 1px solid #E2DDD6;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  }
+
+  .vitared-reviews__card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Star Icons Layout */
+  .vitared-reviews__stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+
+  .vitared-reviews__star-icon {
+    width: 18px;
+    height: 18px;
+    fill: #ffb300;
+  }
+
+  /* Content Text Paragraph style */
+  .vitared-reviews__content {
+    font-family: 'Canela', serif !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    font-style: italic;
+    color: var(--color-text) !important;
+    margin-top: 0;
+    margin-bottom: 32px;
+    flex-grow: 1;
+    text-align: left;
+  }
+
+  /* Author Block Frame */
+  .vitared-reviews__author-wrap {
+    border-top: 1px solid rgba(226, 221, 214, 0.5);
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* Circle initials avatar fallback */
+  .vitared-reviews__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #005131;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Canela', serif !important;
+    font-weight: bold;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .vitared-reviews__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .vitared-reviews__author-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+  }
+
+  .vitared-reviews__author-name {
+    font-family: 'Canela', serif !important;
+    font-weight: bold;
+    font-size: 16px !important;
+    color: var(--color-text);
+  }
+
+  .vitared-reviews__author-sub {
+    font-family: 'Canela', serif !important;
+    font-size: 12px !important;
+    color: var(--color-text);
+    opacity: 0.6;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+{%- endstyle -%}
+
+<section class="section-{{ section.id }}-padding">
+  <div class="vitared-reviews-{{ section.id }}">
+    
+    {%- if section.settings.heading != blank -%}
+      <h2 class="font-h2">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="vitared-reviews__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'review' -%}
+          <div class="vitared-reviews__card" {{ block.shopify_attributes }}>
+            <div>
+              <!-- Stars Rating Row -->
+              <div class="vitared-reviews__stars">
+                {%- assign star_count = block.settings.rating | default: 5 -%}
+                {%- for i in (1..star_count) -%}
+                  <svg class="vitared-reviews__star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                  </svg>
+                {%- endfor -%}
+              </div>
+
+              <!-- Review Quote -->
+              {%- if block.settings.text != blank -%}
+                <p class="vitared-reviews__content">
+                  "{{ block.settings.text }}"
+                </p>
+              {%- endif -%}
+            </div>
+
+            <!-- Author Card footer -->
+            <div class="vitared-reviews__author-wrap">
+              <div class="vitared-reviews__avatar">
+                {%- if block.settings.avatar != blank -%}
+                  {{ block.settings.avatar | image_url: width: 96 | image_tag: loading: 'lazy' }}
+                {%- else -%}
+                  <!-- Initials fallback from author name -->
+                  {{ block.settings.author | slice: 0, 1 | upcase }}
+                {%- endif -%}
+              </div>
+              
+              <div class="vitared-reviews__author-details">
+                <div class="vitared-reviews__author-name">
+                  {{ block.settings.author | default: 'Anonymous' }}
+                </div>
+                {%- if block.settings.sub_label != blank -%}
+                  <div class="vitared-reviews__author-sub">
+                    {{ block.settings.sub_label }}
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VitaRed Reviews",
+  "max_blocks": 9,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "What Customers Are Saying",
+      "label": "Heading"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FAF7F2"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Stars & Heading Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#1c1c19"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 96,
+      "label": "Top Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 96,
+      "label": "Bottom Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Top Padding (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Bottom Padding (Mobile)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Customer Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star Rating",
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review Text"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name"
+        },
+        {
+          "type": "text",
+          "id": "sub_label",
+          "label": "Author Location / Badge",
+          "default": "Verified Buyer"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Author Avatar Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Customer Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "Simple, convenient, and easy to fit into my routine.",
+            "author": "Sarah M.",
+            "sub_label": "Verified Buyer"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "The clean ingredient profile was exactly what I was looking for.",
+            "author": "Daniel R.",
+            "sub_label": "Verified Buyer"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "Premium packaging and excellent quality.",
+            "author": "Jessica L.",
+            "sub_label": "Verified Buyer"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %} {% endcomment %}
+{% comment %} {%- style -%}
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+  }
+
+  /* Scoped Colors */
+  #shopify-section-{{ section.id }} {
+    --color-primary: {{ section.settings.primary_color | default: '#005131' }};
+    --color-text: {{ section.settings.text_color | default: '#1c1c19' }};
+    background-color: {{ section.settings.bg_color | default: '#FAF7F2' }};
+  }
+
+  /* Inner Layout Frame */
+  .vitared-reviews-{{ section.id }} {
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-reviews-{{ section.id }} {
+      padding-left: 80px;
+      padding-right: 80px;
+    }
+  }
+
+  /* Heading typography - locked green */
+  #shopify-section-{{ section.id }} .font-h2,
+  #shopify-section-{{ section.id }} h2 {
+    font-family: 'Canela', serif !important;
+    font-size: 36px !important;
+    line-height: 1.15 !important;
+    color: #005131 !important;
+    font-weight: bold !important;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 48px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    #shopify-section-{{ section.id }} .font-h2,
+    #shopify-section-{{ section.id }} h2 {
+      font-size: 64px !important;
+      line-height: 1.05 !important;
+      letter-spacing: -0.01em !important;
+    }
+  }
+
+  /* Mobile: horizontal scroll carousel */
+  .vitared-reviews__grid {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 16px;
+    width: 100%;
+    /* Hide scrollbar but keep scroll */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .vitared-reviews__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vitared-reviews__grid .vitared-reviews__card {
+    flex: 0 0 82vw;
+    max-width: 320px;
+    scroll-snap-align: start;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-reviews__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      overflow-x: visible;
+      padding-bottom: 0;
+    }
+
+    .vitared-reviews__grid .vitared-reviews__card {
+      flex: unset;
+      max-width: unset;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-reviews__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Card Styles matching testominal.html */
+  .vitared-reviews__card {
+    background-color: #ffffff;
+    padding: 32px;
+    border-radius: 14px;
+    border: 1px solid #E2DDD6;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  }
+
+  .vitared-reviews__card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Star Icons Layout */
+  .vitared-reviews__stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+
+  .vitared-reviews__star-icon {
+    width: 18px;
+    height: 18px;
+    fill: #ffb300;
+  }
+
+  /* Content Text Paragraph style */
+  .vitared-reviews__content {
+    font-family: 'Canela', serif !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    font-style: italic;
+    color: var(--color-text) !important;
+    margin-top: 0;
+    margin-bottom: 32px;
+    flex-grow: 1;
+    text-align: left;
+  }
+
+  /* Author Block Frame */
+  .vitared-reviews__author-wrap {
+    border-top: 1px solid rgba(226, 221, 214, 0.5);
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* Circle initials avatar fallback */
+  .vitared-reviews__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #005131;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Canela', serif !important;
+    font-weight: bold;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .vitared-reviews__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .vitared-reviews__author-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+  }
+
+  .vitared-reviews__author-name {
+    font-family: 'Canela', serif !important;
+    font-weight: bold;
+    font-size: 16px !important;
+    color: var(--color-text);
+  }
+
+  .vitared-reviews__author-sub {
+    font-family: 'Canela', serif !important;
+    font-size: 12px !important;
+    color: var(--color-text);
+    opacity: 0.6;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Mobile Pagination Dots */
+  .vitared-reviews__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .vitared-reviews__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(0, 81, 49, 0.2);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .vitared-reviews__dot.is-active {
+    background-color: #005131;
+    transform: scale(1.2);
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-reviews__dots {
+      display: none;
+    }
+  }
+{%- endstyle -%}
+
+<section class="section-{{ section.id }}-padding">
+  <div class="vitared-reviews-{{ section.id }}">
+    
+    {%- if section.settings.heading != blank -%}
+      <h2 class="font-h2">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="vitared-reviews__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'review' -%}
+          <div class="vitared-reviews__card" {{ block.shopify_attributes }}>
+            <div>
+              <!-- Stars Rating Row -->
+              <div class="vitared-reviews__stars">
+                {%- assign star_count = block.settings.rating | default: 5 -%}
+                {%- for i in (1..star_count) -%}
+                  <svg class="vitared-reviews__star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                  </svg>
+                {%- endfor -%}
+              </div>
+
+              <!-- Review Quote -->
+              {%- if block.settings.text != blank -%}
+                <p class="vitared-reviews__content">
+                  "{{ block.settings.text }}"
+                </p>
+              {%- endif -%}
+            </div>
+
+            <!-- Author Card footer -->
+            <div class="vitared-reviews__author-wrap">
+              <div class="vitared-reviews__avatar">
+                {%- if block.settings.avatar != blank -%}
+                  {{ block.settings.avatar | image_url: width: 96 | image_tag: loading: 'lazy' }}
+                {%- else -%}
+                  <!-- Initials fallback from author name -->
+                  {{ block.settings.author | slice: 0, 1 | upcase }}
+                {%- endif -%}
+              </div>
+              
+              <div class="vitared-reviews__author-details">
+                <div class="vitared-reviews__author-name">
+                  {{ block.settings.author | default: 'Anonymous' }}
+                </div>
+                {%- if block.settings.sub_label != blank -%}
+                  <div class="vitared-reviews__author-sub">
+                    {{ block.settings.sub_label }}
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- Mobile Dots Pagination -->
+    {%- if section.blocks.size > 1 -%}
+      <div class="vitared-reviews__dots" id="vitared-reviews-dots-{{ section.id }}">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'review' -%}
+            <div class="vitared-reviews__dot{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}"></div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var sectionId = '{{ section.id }}';
+    var grid = document.querySelector('.vitared-reviews-{{ section.id }} .vitared-reviews__grid');
+    var dots = document.querySelectorAll('#vitared-reviews-dots-' + sectionId + ' .vitared-reviews__dot');
+    
+    if (!grid || dots.length === 0) return;
+
+    var isScrolling;
+    
+    grid.addEventListener('scroll', function() {
+      // Throttle DOM updates
+      window.clearTimeout(isScrolling);
+      isScrolling = setTimeout(function() {
+        var scrollLeft = grid.scrollLeft;
+        var cardWidth = grid.clientWidth * 0.82; // 82vw approx width
+        
+        // Calculate which card is mostly in view
+        var activeIndex = Math.round(scrollLeft / cardWidth);
+        
+        // Ensure index is in bounds
+        if (activeIndex >= dots.length) activeIndex = dots.length - 1;
+        if (activeIndex < 0) activeIndex = 0;
+        
+        dots.forEach(function(dot, index) {
+          if (index === activeIndex) {
+            dot.classList.add('is-active');
+          } else {
+            dot.classList.remove('is-active');
+          }
+        });
+      }, 50); // 50ms delay for smooth scrolling performance
+    }, { passive: true });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "VitaRed Reviews",
+  "max_blocks": 9,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "What Customers Are Saying",
+      "label": "Heading"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FAF7F2"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Stars & Heading Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#1c1c19"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 96,
+      "label": "Top Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 96,
+      "label": "Bottom Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Top Padding (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Bottom Padding (Mobile)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Customer Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star Rating",
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review Text"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name"
+        },
+        {
+          "type": "text",
+          "id": "sub_label",
+          "label": "Author Location / Badge",
+          "default": "Verified Buyer"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Author Avatar Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Customer Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "Simple, convenient, and easy to fit into my routine.",
+            "author": "Sarah M.",
+            "sub_label": "Verified Buyer"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "The clean ingredient profile was exactly what I was looking for.",
+            "author": "Daniel R.",
+            "sub_label": "Verified Buyer"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "Premium packaging and excellent quality.",
+            "author": "Jessica L.",
+            "sub_label": "Verified Buyer"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %} {% endcomment %}
+{%- style -%}
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+  }
+
+  /* Scoped Colors */
+  #shopify-section-{{ section.id }} {
+    --color-primary: {{ section.settings.primary_color | default: '#005131' }};
+    --color-text: {{ section.settings.text_color | default: '#1c1c19' }};
+    background-color: {{ section.settings.bg_color | default: '#FAF7F2' }};
+  }
+
+  /* Inner Layout Frame */
+  .vitared-reviews-{{ section.id }} {
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-reviews-{{ section.id }} {
+      padding-left: 80px;
+      padding-right: 80px;
+    }
+  }
+
+  /* Header Container */
+  .vitared-reviews__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 48px;
+    gap: 24px;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-reviews__header {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 64px;
+    }
+  }
+
+  /* Heading typography */
+  #shopify-section-{{ section.id }} .font-h2 {
+    font-family: 'Canela', serif !important;
+    font-size: 36px !important;
+    line-height: 1.15 !important;
+    color: #005131 !important;
+    font-weight: bold !important;
+    margin: 0 0 8px 0;
+  }
+
+  @media screen and (min-width: 1024px) {
+    #shopify-section-{{ section.id }} .font-h2 {
+      font-size: 64px !important;
+      line-height: 1.05 !important;
+      letter-spacing: -0.01em !important;
+    }
+  }
+
+  .vitared-reviews__aggregate {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .vitared-reviews__aggregate-text {
+    font-family: 'Canela', serif !important;
+    font-weight: bold;
+    font-size: 16px;
+    color: var(--color-text);
+  }
+
+  .vitared-reviews__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 32px;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    border-radius: 9999px;
+    font-family: 'Canela', serif !important;
+    font-weight: bold;
+    font-size: 16px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .vitared-reviews__btn:hover {
+    background-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  /* Mobile: horizontal scroll carousel */
+  .vitared-reviews__grid {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 16px;
+    width: 100%;
+    /* Hide scrollbar but keep scroll */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .vitared-reviews__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vitared-reviews__grid .vitared-reviews__card {
+    flex: 0 0 82vw;
+    max-width: 320px;
+    scroll-snap-align: start;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-reviews__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      overflow-x: visible;
+      padding-bottom: 0;
+    }
+
+    .vitared-reviews__grid .vitared-reviews__card {
+      flex: unset;
+      max-width: unset;
+    }
+  }
+
+  /* Card Styles */
+  .vitared-reviews__card {
+    background-color: #ffffff;
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid rgba(226, 221, 214, 0.5);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+
+  .vitared-reviews__card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .vitared-reviews__author-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+  }
+
+  .vitared-reviews__author-name {
+    font-family: 'Canela', serif !important;
+    font-weight: bold;
+    font-size: 16px !important;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .vitared-reviews__author-sub {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 12px !important;
+    color: var(--color-text);
+    opacity: 0.7;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Star Icons Layout */
+  .vitared-reviews__stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .vitared-reviews__star-icon {
+    width: 20px;
+    height: 20px;
+    fill: #ffb300;
+  }
+
+  .vitared-reviews__card-header .vitared-reviews__stars {
+    transform: scale(0.75);
+    transform-origin: top right;
+  }
+
+  /* Content Text Paragraph style */
+  .vitared-reviews__content {
+    font-family: 'Canela', serif !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    font-style: italic;
+    color: var(--color-text) !important;
+    opacity: 0.8;
+    margin: 0;
+    text-align: left;
+  }
+
+  /* Mobile Pagination Dots */
+  .vitared-reviews__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .vitared-reviews__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(0, 81, 49, 0.2);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .vitared-reviews__dot.is-active {
+    background-color: var(--color-primary);
+    transform: scale(1.2);
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-reviews__dots {
+      display: none;
+    }
+  }
+{%- endstyle -%}
+
+<section class="section-{{ section.id }}-padding">
+  <div class="vitared-reviews-{{ section.id }}">
+    
+    <div class="vitared-reviews__header">
+      <div class="vitared-reviews__header-left">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="font-h2">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        
+        <div class="vitared-reviews__aggregate">
+          <div class="vitared-reviews__stars">
+            {%- for i in (1..5) -%}
+              <svg class="vitared-reviews__star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+              </svg>
+            {%- endfor -%}
+          </div>
+          {%- if section.settings.aggregate_text != blank -%}
+            <span class="vitared-reviews__aggregate-text">{{ section.settings.aggregate_text }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <div class="vitared-reviews__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'review' -%}
+          <div class="vitared-reviews__card" {{ block.shopify_attributes }}>
+            <div class="vitared-reviews__card-header">
+              <div class="vitared-reviews__author-info">
+                <h4 class="vitared-reviews__author-name">{{ block.settings.author | default: 'Anonymous' }}</h4>
+                {%- if block.settings.sub_label != blank -%}
+                  <span class="vitared-reviews__author-sub">{{ block.settings.sub_label }}</span>
+                {%- endif -%}
+              </div>
+              <div class="vitared-reviews__stars">
+                {%- assign star_count = block.settings.rating | default: 5 -%}
+                {%- for i in (1..star_count) -%}
+                  <svg class="vitared-reviews__star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                  </svg>
+                {%- endfor -%}
+              </div>
+            </div>
+            {%- if block.settings.text != blank -%}
+              <p class="vitared-reviews__content">
+                "{{ block.settings.text }}"
+              </p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- Mobile Dots Pagination -->
+    {%- if section.blocks.size > 1 -%}
+      <div class="vitared-reviews__dots" id="vitared-reviews-dots-{{ section.id }}">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'review' -%}
+            <div class="vitared-reviews__dot{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}"></div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var sectionId = '{{ section.id }}';
+    var grid = document.querySelector('.vitared-reviews-{{ section.id }} .vitared-reviews__grid');
+    var dots = document.querySelectorAll('#vitared-reviews-dots-' + sectionId + ' .vitared-reviews__dot');
+    
+    if (!grid || dots.length === 0) return;
+
+    var isScrolling;
+    
+    grid.addEventListener('scroll', function() {
+      window.clearTimeout(isScrolling);
+      isScrolling = setTimeout(function() {
+        var scrollLeft = grid.scrollLeft;
+        var cardWidth = grid.clientWidth * 0.82;
+        var activeIndex = Math.round(scrollLeft / cardWidth);
+        
+        if (activeIndex >= dots.length) activeIndex = dots.length - 1;
+        if (activeIndex < 0) activeIndex = 0;
+        
+        dots.forEach(function(dot, index) {
+          if (index === activeIndex) {
+            dot.classList.add('is-active');
+          } else {
+            dot.classList.remove('is-active');
+          }
+        });
+      }, 50);
+    }, { passive: true });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "VitaRed Customer Reviews",
+  "max_blocks": 9,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Reviews",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "aggregate_text",
+      "default": "4.9/5 (1,240 Reviews)",
+      "label": "Aggregate Rating Text"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FAF7F2"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Stars & Heading Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#1c1c19"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 96,
+      "label": "Top Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 96,
+      "label": "Bottom Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Top Padding (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Bottom Padding (Mobile)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Customer Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name"
+        },
+        {
+          "type": "text",
+          "id": "sub_label",
+          "label": "Author Location / Badge",
+          "default": "Verified Buyer"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star Rating",
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Customer Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "author": "Sarah J.",
+            "sub_label": "Verified Buyer",
+            "rating": 5,
+            "text": "As a software developer, my brain is my tool. I noticed a distinct reduction in the mid-afternoon slump within just a week. The clarity is smooth, not jittery like coffee."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author": "Marcus T.",
+            "sub_label": "Verified Buyer",
+            "rating": 5,
+            "text": "I was skeptical about Lion's Mane, but the research is solid and the results are even better. My memory for daily tasks has improved significantly. Truly a ritual I won't miss."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

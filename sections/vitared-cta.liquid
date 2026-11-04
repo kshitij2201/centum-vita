@@ -1,0 +1,929 @@
+{% comment %} {% comment %} {%- style -%}
+  /* Page width layout container padding (side margins) */
+  .page-width {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 2rem !important;
+  }
+  @media screen and (min-width: 750px) {
+    .page-width {
+      padding: 0 5rem !important;
+    }
+  }
+
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Section Color Overrides */
+  {%- if section.settings.bg_color != blank -%}
+    .section-{{ section.id }}-padding {
+      background-color: {{ section.settings.bg_color }} !important;
+    }
+  {%- endif -%}
+
+  {%- if section.settings.text_color != blank -%}
+    .section-{{ section.id }}-padding,
+    .section-{{ section.id }}-padding .vitared-cta__heading,
+    .section-{{ section.id }}-padding .vitared-cta__text {
+      color: {{ section.settings.text_color }} !important;
+    }
+  {%- endif -%}
+
+  /* CTA Container Card */
+  .vitared-cta__card {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 4rem 2rem !important;
+    border-radius: 16px !important;
+    background: {{ section.settings.card_bg_color | default: 'rgba(var(--color-foreground), 0.03)' }} !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-cta__card {
+      padding: 6rem 4rem !important;
+    }
+  }
+
+  .vitared-cta__heading {
+    font-family: 'Canela', serif !important;
+    font-size: 42px !important;
+    margin-top: 0;
+    margin-bottom: 2rem !important;
+    line-height: 1.2 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-cta__heading {
+      font-size: 48px !important;
+    }
+  }
+
+  .vitared-cta__text {
+    font-size: 24px !important;
+    line-height: 1.5 !important;
+    margin-top: 0;
+    margin-bottom: 3.5rem !important;
+  }
+
+  .vitared-cta__buttons {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 2rem !important;
+  }
+
+  .vitared-cta__button {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.1rem !important;
+    text-transform: uppercase !important;
+    padding: 1.5rem 3rem !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    display: inline-block !important;
+    transition: all 0.3s ease !important;
+    min-width: 200px !important;
+    text-align: center !important;
+  }
+
+  .vitared-cta__button--primary {
+    background-color: {{ section.settings.btn_primary_bg | default: 'rgba(var(--color-foreground), 1)' }} !important;
+    color: {{ section.settings.btn_primary_text | default: 'rgba(var(--color-background), 1)' }} !important;
+  }
+
+  .vitared-cta__button--primary:hover {
+    opacity: 0.9 !important;
+    transform: translateY(-2px) !important;
+  }
+
+  .vitared-cta__button--secondary {
+    background-color: transparent !important;
+    color: {{ section.settings.btn_secondary_text | default: 'rgba(var(--color-foreground), 1)' }} !important;
+    border: 2px solid {{ section.settings.btn_secondary_border | default: 'rgba(var(--color-foreground), 1)' }} !important;
+  }
+
+  .vitared-cta__button--secondary:hover {
+    background-color: {{ section.settings.btn_secondary_border | default: 'rgba(var(--color-foreground), 1)' }} !important;
+    color: {{ section.settings.btn_secondary_hover_text | default: 'rgba(var(--color-background), 1)' }} !important;
+    transform: translateY(-2px) !important;
+  }
+{%- endstyle -%}
+
+{% # theme-check-disable ValidScopedCSSClass %}
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    <div class="vitared-cta__card">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="vitared-cta__heading">
+          {{ section.settings.heading }}
+        </h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="vitared-cta__text">
+          {{ section.settings.text }}
+        </div>
+      {%- endif -%}
+      <div class="vitared-cta__buttons">
+        {%- if section.settings.btn_primary_label != blank -%}
+          <a href="{{ section.settings.btn_primary_link | default: '#' }}" class="vitared-cta__button vitared-cta__button--primary">
+            {{ section.settings.btn_primary_label }}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.btn_secondary_label != blank -%}
+          <a href="{{ section.settings.btn_secondary_link | default: '#' }}" class="vitared-cta__button vitared-cta__button--secondary">
+            {{ section.settings.btn_secondary_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+{% # theme-check-enable ValidScopedCSSClass %}
+
+{% schema %}
+{
+  "name": "VitaRed CTA",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Ready to Start Your Wellness Journey?",
+      "label": "Heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "default": "Discover the convenience of plant-based daily nutrition with VITARED Fruits & Veggies Capsules.",
+      "label": "Subtitle / Text"
+    },
+    {
+      "type": "header",
+      "content": "Primary Button"
+    },
+    {
+      "type": "text",
+      "id": "btn_primary_label",
+      "default": "Shop Now",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "btn_primary_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Button"
+    },
+    {
+      "type": "text",
+      "id": "btn_secondary_label",
+      "default": "Explore Our Product",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "btn_secondary_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "scheme-1",
+          "label": "Scheme 1"
+        },
+        {
+          "value": "scheme-2",
+          "label": "Scheme 2"
+        },
+        {
+          "value": "scheme-3",
+          "label": "Scheme 3"
+        },
+        {
+          "value": "scheme-4",
+          "label": "Scheme 4"
+        },
+        {
+          "value": "scheme-5",
+          "label": "Scheme 5"
+        }
+      ],
+      "default": "scheme-1",
+      "label": "Color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Custom CTA Colors (Overrides Scheme)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "rgba(0, 0, 0, 0.03)"
+    },
+    {
+      "type": "color",
+      "id": "btn_primary_bg",
+      "label": "Primary Button Background"
+    },
+    {
+      "type": "color",
+      "id": "btn_primary_text",
+      "label": "Primary Button Text"
+    },
+    {
+      "type": "color",
+      "id": "btn_secondary_border",
+      "label": "Secondary Button Border"
+    },
+    {
+      "type": "color",
+      "id": "btn_secondary_text",
+      "label": "Secondary Button Text"
+    },
+    {
+      "type": "color",
+      "id": "btn_secondary_hover_text",
+      "label": "Secondary Button Hover Text"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Bottom Padding"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed CTA"
+    }
+  ]
+}
+{% endschema %} {% endcomment %}
+{%- style -%}
+  /* Page width layout container padding (side margins) */
+  .page-width {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 2rem !important;
+  }
+  @media screen and (min-width: 750px) {
+    .page-width {
+      padding: 0 5rem !important;
+    }
+  }
+
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Section Color Overrides */
+  {%- if section.settings.bg_color != blank -%}
+    .section-{{ section.id }}-padding {
+      background-color: {{ section.settings.bg_color }} !important;
+    }
+  {%- endif -%}
+
+  {%- if section.settings.text_color != blank -%}
+    .section-{{ section.id }}-padding,
+    .section-{{ section.id }}-padding .vitared-cta__heading,
+    .section-{{ section.id }}-padding .vitared-cta__text {
+      color: {{ section.settings.text_color }} !important;
+    }
+  {%- endif -%}
+
+  /* CTA Container Card */
+  .vitared-cta__card {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 3rem 1.5rem !important;
+    border-radius: 16px !important;
+    background: {{ section.settings.card_bg_color | default: '#f9f9f9' }} !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-cta__card {
+      padding: 6rem 4rem !important;
+    }
+  }
+
+  .vitared-cta__heading {
+    font-family: 'Canela', serif !important;
+    font-size: 36px !important;
+    margin-top: 0;
+    margin-bottom: 1.5rem !important;
+    line-height: 1.2 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-cta__heading {
+      font-size: 48px !important;
+      margin-bottom: 2rem !important;
+    }
+  }
+
+  .vitared-cta__text {
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+    margin-top: 0;
+    margin-bottom: 2rem !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-cta__text {
+      font-size: 24px !important;
+      margin-bottom: 3.5rem !important;
+    }
+  }
+
+  .vitared-cta__buttons {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 1.5rem !important;
+  }
+
+  .vitared-cta__button {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.1rem !important;
+    text-transform: uppercase !important;
+    padding: 1.5rem 3rem !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    display: inline-block !important;
+    transition: all 0.3s ease !important;
+    min-width: 200px !important;
+    text-align: center !important;
+  }
+
+  .vitared-cta__button--primary {
+    background-color: {{ section.settings.btn_primary_bg | default: '#121212' }} !important;
+    color: {{ section.settings.btn_primary_text | default: '#ffffff' }} !important;
+  }
+
+  .vitared-cta__button--primary:hover {
+    opacity: 0.9 !important;
+    transform: translateY(-2px) !important;
+  }
+
+  .vitared-cta__button--secondary {
+    background-color: transparent !important;
+    color: {{ section.settings.btn_secondary_text | default: '#121212' }} !important;
+    border: 2px solid {{ section.settings.btn_secondary_border | default: '#121212' }} !important;
+  }
+
+  .vitared-cta__button--secondary:hover {
+    background-color: {{ section.settings.btn_secondary_border | default: '#121212' }} !important;
+    color: {{ section.settings.btn_secondary_hover_text | default: '#ffffff' }} !important;
+    transform: translateY(-2px) !important;
+  }
+{%- endstyle -%}
+
+{% # theme-check-disable ValidScopedCSSClass %}
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    <div class="vitared-cta__card">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="vitared-cta__heading">
+          {{ section.settings.heading }}
+        </h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="vitared-cta__text">
+          {{ section.settings.text }}
+        </div>
+      {%- endif -%}
+      <div class="vitared-cta__buttons">
+        {%- if section.settings.btn_primary_label != blank -%}
+          <a href="{{ section.settings.btn_primary_link | default: '#' }}" class="vitared-cta__button vitared-cta__button--primary">
+            {{ section.settings.btn_primary_label }}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.btn_secondary_label != blank -%}
+          <a href="{{ section.settings.btn_secondary_link | default: '#' }}" class="vitared-cta__button vitared-cta__button--secondary">
+            {{ section.settings.btn_secondary_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+{% # theme-check-enable ValidScopedCSSClass %}
+
+{% schema %}
+{
+  "name": "VitaRed CTA",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Ready to Start Your Wellness Journey?",
+      "label": "Heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "default": "Discover the convenience of plant-based daily nutrition with VITARED Fruits & Veggies Capsules.",
+      "label": "Subtitle / Text"
+    },
+    {
+      "type": "header",
+      "content": "Primary Button"
+    },
+    {
+      "type": "text",
+      "id": "btn_primary_label",
+      "default": "Shop Now",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "btn_primary_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Button"
+    },
+    {
+      "type": "text",
+      "id": "btn_secondary_label",
+      "default": "Explore Our Product",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "btn_secondary_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "scheme-1",
+          "label": "Scheme 1"
+        },
+        {
+          "value": "scheme-2",
+          "label": "Scheme 2"
+        },
+        {
+          "value": "scheme-3",
+          "label": "Scheme 3"
+        },
+        {
+          "value": "scheme-4",
+          "label": "Scheme 4"
+        },
+        {
+          "value": "scheme-5",
+          "label": "Scheme 5"
+        }
+      ],
+      "default": "scheme-1",
+      "label": "Color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Custom CTA Colors (Overrides Scheme)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "rgba(0, 0, 0, 0.03)"
+    },
+    {
+      "type": "color",
+      "id": "btn_primary_bg",
+      "label": "Primary Button Background"
+    },
+    {
+      "type": "color",
+      "id": "btn_primary_text",
+      "label": "Primary Button Text"
+    },
+    {
+      "type": "color",
+      "id": "btn_secondary_border",
+      "label": "Secondary Button Border"
+    },
+    {
+      "type": "color",
+      "id": "btn_secondary_text",
+      "label": "Secondary Button Text"
+    },
+    {
+      "type": "color",
+      "id": "btn_secondary_hover_text",
+      "label": "Secondary Button Hover Text"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Bottom Padding"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed CTA"
+    }
+  ]
+}
+{% endschema %} {% endcomment %}
+{%- style -%}
+  /* Page width layout container padding (side margins) */
+  .page-width {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 2rem !important;
+  }
+  @media screen and (min-width: 750px) {
+    .page-width {
+      padding: 0 5rem !important;
+    }
+  }
+
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Section Color Overrides */
+  {%- if section.settings.bg_color != blank -%}
+    .section-{{ section.id }}-padding {
+      background-color: {{ section.settings.bg_color }} !important;
+    }
+  {%- endif -%}
+
+  {%- if section.settings.text_color != blank -%}
+    .section-{{ section.id }}-padding,
+    .section-{{ section.id }}-padding .vitared-cta__heading,
+    .section-{{ section.id }}-padding .vitared-cta__text {
+      color: {{ section.settings.text_color }} !important;
+    }
+  {%- endif -%}
+
+  /* CTA Container Card */
+  .vitared-cta__card {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 3rem 1.5rem !important;
+    border-radius: 16px !important;
+    background: {{ section.settings.card_bg_color | default: '#f9f9f9' }} !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-cta__card {
+      padding: 6rem 4rem !important;
+    }
+  }
+
+  .vitared-cta__heading {
+    font-family: 'Canela', serif !important;
+    font-size: 36px !important;
+    margin-top: 0;
+    margin-bottom: 1.5rem !important;
+    line-height: 1.2 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-cta__heading {
+      font-size: 48px !important;
+      margin-bottom: 2rem !important;
+    }
+  }
+
+  .vitared-cta__text {
+    font-family: 'Canela', serif !important;
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+    margin-top: 0;
+    margin-bottom: 2rem !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-cta__text {
+      font-size: 24px !important;
+      margin-bottom: 3.5rem !important;
+    }
+  }
+
+  .vitared-cta__buttons {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 1.5rem !important;
+  }
+
+  .vitared-cta__button {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.1rem !important;
+    text-transform: uppercase !important;
+    padding: 1.5rem 3rem !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    display: inline-block !important;
+    transition: all 0.3s ease !important;
+    min-width: 200px !important;
+    text-align: center !important;
+  }
+
+  .vitared-cta__button--primary {
+    background-color: {{ section.settings.btn_primary_bg | default: '#121212' }} !important;
+    color: {{ section.settings.btn_primary_text | default: '#ffffff' }} !important;
+  }
+
+  .vitared-cta__button--primary:hover {
+    opacity: 0.9 !important;
+    transform: translateY(-2px) !important;
+  }
+
+  .vitared-cta__button--secondary {
+    background-color: transparent !important;
+    color: {{ section.settings.btn_secondary_text | default: '#121212' }} !important;
+    border: 2px solid {{ section.settings.btn_secondary_border | default: '#121212' }} !important;
+  }
+
+  .vitared-cta__button--secondary:hover {
+    background-color: {{ section.settings.btn_secondary_border | default: '#121212' }} !important;
+    color: {{ section.settings.btn_secondary_hover_text | default: '#ffffff' }} !important;
+    transform: translateY(-2px) !important;
+  }
+{%- endstyle -%}
+
+{% # theme-check-disable ValidScopedCSSClass %}
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    <div class="vitared-cta__card">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="vitared-cta__heading">
+          {{ section.settings.heading }}
+        </h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="vitared-cta__text">
+          {{ section.settings.text }}
+        </div>
+      {%- endif -%}
+      <div class="vitared-cta__buttons">
+        {%- if section.settings.btn_primary_label != blank -%}
+          <a href="{{ section.settings.btn_primary_link | default: '#' }}" class="vitared-cta__button vitared-cta__button--primary">
+            {{ section.settings.btn_primary_label }}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.btn_secondary_label != blank -%}
+          <a href="{{ section.settings.btn_secondary_link | default: '#' }}" class="vitared-cta__button vitared-cta__button--secondary">
+            {{ section.settings.btn_secondary_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+{% # theme-check-enable ValidScopedCSSClass %}
+
+{% schema %}
+{
+  "name": "VitaRed CTA",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Ready to Start Your Wellness Journey?",
+      "label": "Heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "default": "Discover the convenience of plant-based daily nutrition with VITARED Fruits & Veggies Capsules.",
+      "label": "Subtitle / Text"
+    },
+    {
+      "type": "header",
+      "content": "Primary Button"
+    },
+    {
+      "type": "text",
+      "id": "btn_primary_label",
+      "default": "Shop Now",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "btn_primary_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Button"
+    },
+    {
+      "type": "text",
+      "id": "btn_secondary_label",
+      "default": "Explore Our Product",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "btn_secondary_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "scheme-1",
+          "label": "Scheme 1"
+        },
+        {
+          "value": "scheme-2",
+          "label": "Scheme 2"
+        },
+        {
+          "value": "scheme-3",
+          "label": "Scheme 3"
+        },
+        {
+          "value": "scheme-4",
+          "label": "Scheme 4"
+        },
+        {
+          "value": "scheme-5",
+          "label": "Scheme 5"
+        }
+      ],
+      "default": "scheme-1",
+      "label": "Color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Custom CTA Colors (Overrides Scheme)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "rgba(0, 0, 0, 0.03)"
+    },
+    {
+      "type": "color",
+      "id": "btn_primary_bg",
+      "label": "Primary Button Background"
+    },
+    {
+      "type": "color",
+      "id": "btn_primary_text",
+      "label": "Primary Button Text"
+    },
+    {
+      "type": "color",
+      "id": "btn_secondary_border",
+      "label": "Secondary Button Border"
+    },
+    {
+      "type": "color",
+      "id": "btn_secondary_text",
+      "label": "Secondary Button Text"
+    },
+    {
+      "type": "color",
+      "id": "btn_secondary_hover_text",
+      "label": "Secondary Button Hover Text"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Bottom Padding"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed CTA"
+    }
+  ]
+}
+{% endschema %}

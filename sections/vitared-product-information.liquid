@@ -1,0 +1,437 @@
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+  }
+
+  .vitared-product {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-product {
+      padding: 0 80px;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: flex-start;
+    }
+  }
+
+  /* Gallery Styling */
+  .vitared-product__gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-product__gallery {
+      position: sticky;
+      top: 120px;
+    }
+  }
+
+  .vitared-product__main-image {
+    width: 100%;
+    height: auto;
+    border-radius: 32px;
+    object-fit: cover;
+    background-color: #F4F1ED;
+    display: block;
+    aspect-ratio: 1; /* Ensures a nice square presentation */
+  }
+
+  .vitared-product__thumbnails {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .vitared-product__thumbnails::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vitared-product__thumbnail-btn {
+    flex: 0 0 calc(25% - 12px);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 0;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.2s;
+    background: transparent;
+  }
+
+  .vitared-product__thumbnail-btn.is-active {
+    border-color: {{ section.settings.primary_color | default: '#005131' }};
+  }
+
+  .vitared-product__thumbnail-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+    background-color: #F4F1ED;
+  }
+
+  /* Details Styling */
+  .vitared-product__details {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .vitared-product__title {
+    font-family: 'Canela', serif !important;
+    font-size: 40px !important;
+    line-height: 1.1 !important;
+    color: {{ section.settings.primary_color | default: '#005131' }};
+    margin: 0 0 16px 0;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-product__title {
+      font-size: 56px !important;
+    }
+  }
+
+  .vitared-product__price-container {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  .vitared-product__price {
+    font-family: 'Canela', serif !important;
+    font-size: 32px !important;
+    color: #1c1c19;
+    font-weight: bold;
+    margin: 0;
+  }
+  
+  .vitared-product__tax-note {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14px;
+    color: #4A4A4A;
+    opacity: 0.8;
+    margin-top: 4px;
+  }
+
+  /* Form & Buttons */
+  .vitared-product__form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .vitared-product__quantity-wrap {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(0, 81, 49, 0.2);
+    border-radius: 9999px;
+    padding: 4px 16px;
+    background: #ffffff;
+    width: max-content;
+  }
+
+  .vitared-product__quantity-btn {
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    color: {{ section.settings.primary_color | default: '#005131' }};
+    cursor: pointer;
+    padding: 8px 12px;
+  }
+
+  .vitared-product__quantity-input {
+    background: transparent;
+    border: none;
+    text-align: center;
+    font-size: 18px;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: bold;
+    color: #1c1c19;
+    width: 48px;
+    padding: 0;
+    -moz-appearance: textfield;
+  }
+
+  .vitared-product__quantity-input::-webkit-outer-spin-button,
+  .vitared-product__quantity-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .vitared-product__submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 20px 32px;
+    background-color: {{ section.settings.primary_color | default: '#005131' }};
+    color: #ffffff;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .vitared-product__submit:hover {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+  
+  .vitared-product__dynamic-checkout {
+    margin-top: 16px;
+  }
+  
+  .vitared-product__dynamic-checkout .shopify-payment-button__button {
+    border-radius: 9999px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+  }
+
+  /* Description & Highlights Formatting */
+  .vitared-product__description {
+    margin-top: 16px;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #1c1c19;
+  }
+
+  .vitared-product__description h4,
+  .vitared-product__description h3 {
+    font-family: 'Canela', serif !important;
+    font-size: 24px;
+    color: {{ section.settings.primary_color | default: '#005131' }};
+    margin: 32px 0 16px 0;
+    font-weight: bold;
+  }
+
+  .vitared-product__description p {
+    margin-bottom: 16px;
+    font-family: 'Canela', serif !important;
+    font-size: 18px;
+    opacity: 0.8;
+  }
+
+  .vitared-product__description ul {
+    list-style-type: none !important;
+    padding-left: 0 !important;
+  }
+
+  .vitared-product__description li {
+    position: relative;
+    padding-left: 32px;
+    margin-bottom: 12px;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 16px;
+  }
+
+  /* Custom Checkmark for lists */
+  .vitared-product__description li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: {{ section.settings.primary_color | default: '#005131' }};
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+{%- endstyle -%}
+
+<section class="section-{{ section.id }}-padding" style="background-color: {{ section.settings.bg_color | default: '#FAF7F2' }};">
+  <div class="vitared-product">
+    
+    <!-- Left: Image Gallery -->
+    <div class="vitared-product__gallery">
+      {%- if product.media.size > 0 -%}
+        
+        <!-- Main Image -->
+        <div class="vitared-product__main-image-wrap">
+          {%- assign first_media = product.media.first -%}
+          <img src="{{ first_media | image_url: width: 1200 }}" 
+               alt="{{ first_media.alt | escape }}" 
+               class="vitared-product__main-image"
+               id="vitared-main-image-{{ section.id }}"
+               width="{{ first_media.width }}"
+               height="{{ first_media.height }}"
+               loading="eager">
+        </div>
+        
+        <!-- Thumbnails -->
+        {%- if product.media.size > 1 -%}
+          <div class="vitared-product__thumbnails">
+            {%- for media in product.media -%}
+              <button type="button" 
+                      class="vitared-product__thumbnail-btn {% if forloop.first %}is-active{% endif %}" 
+                      onclick="
+                        document.getElementById('vitared-main-image-{{ section.id }}').src = '{{ media | image_url: width: 1200 }}';
+                        document.querySelectorAll('#shopify-section-{{ section.id }} .vitared-product__thumbnail-btn').forEach(btn => btn.classList.remove('is-active'));
+                        this.classList.add('is-active');
+                      ">
+                <img src="{{ media | image_url: width: 300, height: 300, crop: 'center' }}" 
+                     alt="{{ media.alt | escape }}" 
+                     class="vitared-product__thumbnail-img"
+                     width="300"
+                     height="300"
+                     loading="lazy">
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'vitared-product__main-image placeholder-svg' }}
+      {%- endif -%}
+    </div>
+
+    <!-- Right: Product Details -->
+    <div class="vitared-product__details">
+      
+      <div>
+        <h1 class="vitared-product__title">{{ product.title | default: 'Example Product' }}</h1>
+        <div class="vitared-product__price-container">
+          <span class="vitared-product__price">{{ product.price | default: 400000 | money }}</span>
+        </div>
+        <div class="vitared-product__tax-note">Taxes included.</div>
+      </div>
+
+      <!-- Add to Cart Form -->
+      <div class="vitared-product__form-group">
+        {%- form 'product', product, id: 'product-form-vitared', novalidate: 'novalidate' -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          
+          <!-- Quantity Selector -->
+          <div class="vitared-product__quantity-wrap">
+            <button type="button" class="vitared-product__quantity-btn" onclick="this.nextElementSibling.stepDown()">-</button>
+            <input type="number" name="quantity" value="1" min="1" class="vitared-product__quantity-input">
+            <button type="button" class="vitared-product__quantity-btn" onclick="this.previousElementSibling.stepUp()">+</button>
+          </div>
+
+          <!-- Submit Buttons -->
+          <div style="margin-top: 24px;">
+            <button type="submit" name="add" class="vitared-product__submit">
+              <span>{{ 'Add to Cart' }}</span>
+            </button>
+          </div>
+        {%- endform -%}
+      </div>
+
+      <!-- Product Description (Styled) -->
+      <div class="vitared-product__description">
+        {%- if product.description != blank -%}
+          {{ product.description | replace: '✔', '' }}
+        {%- else -%}
+          <p>Our signature formula combines carefully selected ingredients into one convenient daily supplement. <strong>VITARED</strong> helps make your wellness routine easier.</p>
+          <h4>Product Highlights</h4>
+          <ul>
+            <li><strong>600 mg</strong> Premium Blend</li>
+            <li><strong>60</strong> Capsules</li>
+            <li><strong>30-Day</strong> Supply</li>
+            <li>Plant-Based</li>
+            <li>Gluten-Free</li>
+          </ul>
+        {%- endif -%}
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VitaRed Product Info",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FAF7F2"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Primary Color (Titles & Buttons)",
+      "default": "#005131"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96,
+      "label": "Top Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96,
+      "label": "Bottom Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Top Padding (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Bottom Padding (Mobile)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Product Info"
+    }
+  ]
+}
+{% endschema %}

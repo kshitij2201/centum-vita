@@ -1,0 +1,563 @@
+{% comment %} {%- style -%}
+  /* Page width layout container padding (side margins) */
+  .page-width {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 2rem !important;
+  }
+  @media screen and (min-width: 750px) {
+    .page-width {
+      padding: 0 5rem !important;
+    }
+  }
+
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Section Color Overrides */
+  {%- if section.settings.bg_color != blank -%}
+    .section-{{ section.id }}-padding {
+      background-color: {{ section.settings.bg_color }} !important;
+    }
+  {%- endif -%}
+
+  /* Image Layout wrapper */
+  .vitared-image__wrapper {
+    position: relative;
+    width: 100% !important;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+  }
+
+  .vitared-image__wrapper img,
+  .vitared-image__wrapper svg {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: {{ section.settings.image_fit }} !important;
+    object-position: center !important;
+  }
+
+  /* Full Width override for border-radius */
+  .vitared-image__wrapper--full-width {
+    border-radius: 0px !important;
+  }
+
+  /* Height rules */
+  .vitared-image__wrapper--adapt {
+    height: auto !important;
+  }
+  .vitared-image__wrapper--adapt img {
+    position: relative !important;
+    height: auto !important;
+  }
+
+  .vitared-image__wrapper--small {
+    height: 250px !important;
+  }
+  @media screen and (min-width: 750px) {
+    .vitared-image__wrapper--small {
+      height: 400px !important;
+    }
+  }
+
+  .vitared-image__wrapper--medium {
+    height: 400px !important;
+  }
+  @media screen and (min-width: 750px) {
+    .vitared-image__wrapper--medium {
+      height: 600px !important;
+    }
+  }
+
+  .vitared-image__wrapper--large {
+    height: 550px !important;
+  }
+  @media screen and (min-width: 750px) {
+    .vitared-image__wrapper--large {
+      height: 800px !important;
+    }
+  }
+
+  /* Placeholder Styling */
+  .vitared-image__wrapper svg.placeholder-svg {
+    background-color: #f3f3f3 !important;
+    fill: #a0a0a0 !important;
+  }
+{%- endstyle -%}
+
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  {% # theme-check-disable ValidScopedCSSClass %}
+  <div class="{% unless section.settings.full_width %}page-width{% endunless %}">
+    <div class="vitared-image__wrapper vitared-image__wrapper--{{ section.settings.height }}{% if section.settings.full_width %} vitared-image__wrapper--full-width{% endif %}">
+  {% # theme-check-enable ValidScopedCSSClass %}
+      {%- if section.settings.image != blank -%}
+        {%- assign image_alt = section.settings.image.alt | default: "Image Showcase" -%}
+        <img
+          src="{{ section.settings.image | image_url: width: 1500 }}"
+          alt="{{ image_alt | escape }}"
+          loading="lazy"
+          width="{{ section.settings.image.width }}"
+          height="{{ section.settings.image.height }}"
+        >
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "VitaRed Image",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "fill",
+          "label": "Fill"
+        }
+      ],
+      "default": "cover",
+      "label": "Media fit"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "adapt",
+      "label": "Image height"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "default": false,
+      "label": "Make image full width (no margins)"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "scheme-1",
+          "label": "Scheme 1"
+        },
+        {
+          "value": "scheme-2",
+          "label": "Scheme 2"
+        },
+        {
+          "value": "scheme-3",
+          "label": "Scheme 3"
+        },
+        {
+          "value": "scheme-4",
+          "label": "Scheme 4"
+        },
+        {
+          "value": "scheme-5",
+          "label": "Scheme 5"
+        }
+      ],
+      "default": "scheme-1",
+      "label": "Color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Custom Section Colors (Overrides Scheme)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Bottom Padding"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Image"
+    }
+  ]
+}
+{% endschema %} {% endcomment %}
+{%- style -%}
+  /* Page width layout container padding (side margins) */
+  .page-width {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 2rem !important;
+  }
+  @media screen and (min-width: 750px) {
+    .page-width {
+      padding: 0 5rem !important;
+    }
+  }
+
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Section Color Overrides */
+  {%- if section.settings.bg_color != blank -%}
+    .section-{{ section.id }}-padding {
+      background-color: {{ section.settings.bg_color }} !important;
+    }
+  {%- endif -%}
+
+  /* Grid Layout */
+  .vitared-image__grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+  }
+
+  .vitared-image__grid--full-width {
+    border-radius: 0 !important;
+  }
+
+  .vitared-image__column {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    min-width: 0 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-image__grid {
+      flex-direction: row !important;
+    }
+    .vitared-image__column {
+      flex: 1 1 0% !important;
+    }
+  }
+
+  /* Image Layout wrapper */
+  .vitared-image__wrapper {
+    position: relative;
+    width: 100% !important;
+    overflow: hidden !important;
+    border-radius: 0 !important;
+  }
+
+  .vitared-image__wrapper img,
+  .vitared-image__wrapper svg {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: {{ section.settings.image_fit }} !important;
+    object-position: center !important;
+  }
+
+  /* Height rules */
+  .vitared-image__wrapper--adapt {
+    height: auto !important;
+  }
+  .vitared-image__wrapper--adapt img {
+    position: relative !important;
+    height: auto !important;
+  }
+
+  .vitared-image__wrapper--small {
+    height: 250px !important;
+  }
+  @media screen and (min-width: 750px) {
+    .vitared-image__wrapper--small {
+      height: 400px !important;
+    }
+  }
+
+  .vitared-image__wrapper--medium {
+    height: 400px !important;
+  }
+  @media screen and (min-width: 750px) {
+    .vitared-image__wrapper--medium {
+      height: 600px !important;
+    }
+  }
+
+  .vitared-image__wrapper--large {
+    height: 550px !important;
+  }
+  @media screen and (min-width: 750px) {
+    .vitared-image__wrapper--large {
+      height: 800px !important;
+    }
+  }
+
+  /* Placeholder Styling */
+  .vitared-image__wrapper svg.placeholder-svg {
+    background-color: #f3f3f3 !important;
+    fill: #a0a0a0 !important;
+  }
+
+  /* Force all stacked images to adapt naturally on mobile without cropping */
+  @media screen and (max-width: 749px) {
+    .vitared-image__wrapper {
+      height: auto !important;
+      max-height: none !important;
+      min-height: 0 !important;
+      overflow: visible !important;
+    }
+    .vitared-image__wrapper img {
+      display: block !important;
+      position: relative !important;
+      width: 100% !important;
+      height: auto !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      object-position: center !important;
+    }
+  }
+{%- endstyle -%}
+
+{% # theme-check-disable ValidScopedCSSClass %}
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  <div class="{% unless section.settings.full_width %}page-width{% endunless %}">
+    <div class="vitared-image__grid{% if section.settings.full_width %} vitared-image__grid--full-width{% endif %}">
+  {% # theme-check-enable ValidScopedCSSClass %}
+      {%- for block in section.blocks -%}
+        <div class="vitared-image__column" {{ block.shopify_attributes }}>
+          <div class="vitared-image__wrapper vitared-image__wrapper--{{ section.settings.height }}">
+            {%- if block.settings.image != blank -%}
+              {%- assign image_alt = block.settings.image.alt | default: "Image Showcase" -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 1500 }}"
+                alt="{{ image_alt | escape }}"
+                loading="lazy"
+                width="{{ block.settings.image.width }}"
+                height="{{ block.settings.image.height }}"
+              >
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "VitaRed Image(s)",
+  "settings": [
+    {
+      "type": "select",
+      "id": "image_fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "fill",
+          "label": "Fill"
+        }
+      ],
+      "default": "cover",
+      "label": "Media fit"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "adapt",
+      "label": "Image height"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "default": false,
+      "label": "Make image full width (no margins)"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "scheme-1",
+          "label": "Scheme 1"
+        },
+        {
+          "value": "scheme-2",
+          "label": "Scheme 2"
+        },
+        {
+          "value": "scheme-3",
+          "label": "Scheme 3"
+        },
+        {
+          "value": "scheme-4",
+          "label": "Scheme 4"
+        },
+        {
+          "value": "scheme-5",
+          "label": "Scheme 5"
+        }
+      ],
+      "default": "scheme-1",
+      "label": "Color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Custom Section Colors (Overrides Scheme)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Bottom Padding"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_block",
+      "name": "Image Column",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Image(s)",
+      "blocks": [
+        {
+          "type": "image_block"
+        },
+        {
+          "type": "image_block"
+        },
+        {
+          "type": "image_block"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

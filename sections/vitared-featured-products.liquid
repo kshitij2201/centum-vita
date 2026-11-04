@@ -1,0 +1,1247 @@
+{% comment %} {%- style -%}
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 768px) {
+    .section-{{ section.id }}-padding {
+      padding-left: 80px;
+      padding-right: 80px;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+  }
+
+  /* Scoped Variables */
+  #shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.bg_color | default: '#ffffff' }};
+    --color-primary: {{ section.settings.primary_color | default: '#005131' }};
+    --color-secondary: {{ section.settings.secondary_color | default: '#006d43' }};
+  }
+
+  /* Inner Container */
+  .vitared-featured__inner-{{ section.id }} {
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* Section Header Row */
+  .vitared-featured__header-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 48px;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-featured__header-{{ section.id }} {
+      flex-direction: row;
+      align-items: flex-end;
+      margin-bottom: 80px;
+    }
+  }
+
+  /* Heading styles - Canela Green */
+  #shopify-section-{{ section.id }} .vitared-featured__heading {
+    font-family: 'Canela', serif !important;
+    font-size: 36px !important;
+    line-height: 1.1 !important;
+    font-weight: bold !important;
+    color: #005131 !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media screen and (min-width: 1024px) {
+    #shopify-section-{{ section.id }} .vitared-featured__heading {
+      font-size: 56px !important;
+    }
+  }
+
+  /* "Explore" CTA Link */
+  .vitared-featured__link-{{ section.id }} {
+    font-family: 'Canela', serif !important;
+    font-size: 13px !important;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    transition: gap 0.25s ease;
+  }
+
+  .vitared-featured__link-{{ section.id }}:hover {
+    gap: 14px;
+  }
+
+  .vitared-featured__link-{{ section.id }} svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+
+  .vitared-featured__link-{{ section.id }}:hover svg {
+    transform: translateX(4px);
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-featured__link-{{ section.id }} {
+      margin-top: 0;
+    }
+  }
+
+  /* Asymmetric 12-Column Grid */
+  .vitared-featured__grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-featured__grid-{{ section.id }} {
+      grid-template-columns: 7fr 5fr;
+      gap: 40px;
+    }
+  }
+
+  /* Primary Product Column */
+  .vitared-featured__primary-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* Secondary Product Column — offset down on desktop */
+  .vitared-featured__secondary-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-featured__secondary-{{ section.id }} {
+      margin-top: 200px;
+    }
+  }
+
+  /* Image Frame — Primary (aspect 14:16) */
+  .vitared-featured__img-frame-primary {
+    position: relative;
+    aspect-ratio: 14 / 16;
+    background-color: #f0ede9;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+  }
+
+  /* Image Frame — Secondary (aspect 3:4) */
+  .vitared-featured__img-frame-secondary {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background-color: #f0ede9;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+  }
+
+  /* Images inside frames */
+  .vitared-featured__img-frame-primary img,
+  .vitared-featured__img-frame-secondary img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block;
+    transition: transform 1.5s ease !important;
+  }
+
+  .vitared-featured__img-frame-primary:hover img,
+  .vitared-featured__img-frame-secondary:hover img {
+    transform: scale(1.05) !important;
+  }
+
+  /* Hover overlay tint */
+  .vitared-featured__img-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 56, 32, 0);
+    transition: background-color 0.7s ease;
+    pointer-events: none;
+  }
+
+  .vitared-featured__img-frame-primary:hover .vitared-featured__img-overlay,
+  .vitared-featured__img-frame-secondary:hover .vitared-featured__img-overlay {
+    background-color: rgba(0, 56, 32, 0.04);
+  }
+
+  /* Product Info Block below primary image */
+  .vitared-featured__info-primary {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-top: 8px;
+    gap: 24px;
+  }
+
+  /* Product Info Block below secondary image */
+  .vitared-featured__info-secondary {
+    padding-top: 8px;
+  }
+
+  /* Product name headings */
+  .vitared-featured__product-name {
+    font-family: 'Canela', serif !important;
+    font-size: 24px !important;
+    font-weight: bold !important;
+    color: #005131 !important;
+    line-height: 1.2 !important;
+    margin: 0 0 12px 0;
+  }
+
+  /* Product description */
+  .vitared-featured__product-desc {
+    font-family: 'Canela', serif !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    color: #404942 !important;
+    margin: 0;
+    max-width: 380px;
+  }
+
+  /* Product badge */
+  .vitared-featured__badge {
+    font-family: 'Canela', serif !important;
+    font-size: 11px !important;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* Price */
+  .vitared-featured__price {
+    font-family: 'Canela', serif !important;
+    font-size: 24px !important;
+    font-weight: bold !important;
+    color: #005131 !important;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  /* Price in secondary column */
+  .vitared-featured__price-block {
+    font-family: 'Canela', serif !important;
+    font-size: 24px !important;
+    font-weight: bold !important;
+    color: #005131 !important;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  /* CTA Button */
+  .vitared-featured__cta-btn {
+    font-family: 'Canela', serif !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #005131;
+    background: none;
+    border: none;
+    border-bottom: 2px solid rgba(0, 81, 49, 0.15);
+    cursor: pointer;
+    padding-bottom: 4px;
+    transition: border-color 0.25s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .vitared-featured__cta-btn:hover {
+    border-color: #005131;
+  }
+{%- endstyle -%}
+
+<section class="section-{{ section.id }}-padding" id="vitared-curation-{{ section.id }}">
+  <div class="vitared-featured__inner-{{ section.id }}">
+
+    <!-- Section Header -->
+    <div class="vitared-featured__header-{{ section.id }}">
+      <h2 class="vitared-featured__heading">
+        {{ section.settings.heading | newline_to_br }}
+      </h2>
+
+      {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
+        <a href="{{ section.settings.cta_url }}" class="vitared-featured__link-{{ section.id }}">
+          <span>{{ section.settings.cta_label }}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <!-- Asymmetric Product Grid -->
+    <div class="vitared-featured__grid-{{ section.id }}">
+
+      <!-- PRIMARY PRODUCT (larger, 7 cols) -->
+      <div class="vitared-featured__primary-{{ section.id }}">
+        <div class="vitared-featured__img-frame-primary">
+          {%- if section.settings.primary_product != blank -%}
+            {%- assign primary = section.settings.primary_product -%}
+            {{ primary.featured_image | image_url: width: 1200 | image_tag:
+              loading: 'eager',
+              alt: primary.featured_image.alt | default: primary.title
+            }}
+          {%- elsif section.settings.primary_image != blank -%}
+            {{ section.settings.primary_image | image_url: width: 1200 | image_tag:
+              loading: 'eager',
+              alt: section.settings.primary_image.alt | default: section.settings.primary_name
+            }}
+          {%- else -%}
+            {% # theme-check-disable MissingAsset %}
+            <img
+              src="{{ 'placeholder-product.jpg' | asset_url }}"
+              alt="Primary product"
+              width="800"
+              height="914"
+              loading="eager"
+            >
+            {% # theme-check-enable MissingAsset %}
+          {%- endif -%}
+          <div class="vitared-featured__img-overlay"></div>
+        </div>
+
+        <div class="vitared-featured__info-primary">
+          <div>
+            {%- if section.settings.primary_badge != blank -%}
+              <span class="vitared-featured__badge">{{ section.settings.primary_badge }}</span>
+            {%- endif -%}
+            <h3 class="vitared-featured__product-name">
+              {%- if section.settings.primary_product != blank -%}
+                {{ section.settings.primary_product.title }}
+              {%- else -%}
+                {{ section.settings.primary_name | default: 'Fruit & Veggie Wellness Capsule' }}
+              {%- endif -%}
+            </h3>
+            <p class="vitared-featured__product-desc">
+              {{ section.settings.primary_desc | default: 'Our signature daily vitality blend. A concentrated essence of 30 nutrient-dense whole foods for cellular optimization.' }}
+            </p>
+          </div>
+          <div class="vitared-featured__price">
+            {%- if section.settings.primary_product != blank -%}
+              {{ section.settings.primary_product.price | money }}
+            {%- else -%}
+              {{ section.settings.primary_price | default: '$39.99' }}
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+
+      <!-- SECONDARY PRODUCT (smaller, 5 cols, offset) -->
+      <div class="vitared-featured__secondary-{{ section.id }}">
+        <div class="vitared-featured__img-frame-secondary">
+          {%- if section.settings.secondary_product != blank -%}
+            {%- assign secondary = section.settings.secondary_product -%}
+            {{ secondary.featured_image | image_url: width: 900 | image_tag:
+              loading: 'lazy',
+              alt: secondary.featured_image.alt | default: secondary.title
+            }}
+          {%- elsif section.settings.secondary_image != blank -%}
+            {{ section.settings.secondary_image | image_url: width: 900 | image_tag:
+              loading: 'lazy',
+              alt: section.settings.secondary_image.alt | default: section.settings.secondary_name
+            }}
+          {%- else -%}
+            {% # theme-check-disable MissingAsset %}
+            <img
+              src="{{ 'placeholder-product.jpg' | asset_url }}"
+              alt="Secondary product"
+              width="600"
+              height="800"
+              loading="lazy"
+            >
+            {% # theme-check-enable MissingAsset %}
+          {%- endif -%}
+          <div class="vitared-featured__img-overlay"></div>
+        </div>
+
+        <div class="vitared-featured__info-secondary">
+          <h3 class="vitared-featured__product-name">
+            {%- if section.settings.secondary_product != blank -%}
+              {{ section.settings.secondary_product.title }}
+            {%- else -%}
+              {{ section.settings.secondary_name | default: 'Daily Vitality Ritual' }}
+            {%- endif -%}
+          </h3>
+          <p class="vitared-featured__product-desc" style="margin-bottom: 24px;">
+            {{ section.settings.secondary_desc | default: 'A comprehensive 30-day supply of our most potent extracts, designed to enhance the effects of your core capsules.' }}
+          </p>
+
+          <span class="vitared-featured__price-block">
+            {%- if section.settings.secondary_product != blank -%}
+              {{ section.settings.secondary_product.price | money }}
+            {%- else -%}
+              {{ section.settings.secondary_price | default: '$48.00' }}
+            {%- endif -%}
+          </span>
+
+          {%- if section.settings.secondary_product != blank -%}
+            <a href="{{ section.settings.secondary_product.url }}" class="vitared-featured__cta-btn">
+              {{ section.settings.cta_product_label | default: 'Acquire Item' }}
+            </a>
+          {%- elsif section.settings.secondary_cta_url != blank -%}
+            <a href="{{ section.settings.secondary_cta_url }}" class="vitared-featured__cta-btn">
+              {{ section.settings.cta_product_label | default: 'Acquire Item' }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VitaRed Featured Products",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Vitality\nCollection"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Header Link Label",
+      "default": "Explore Whole Ritual"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Header Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Primary Product"
+    },
+    {
+      "type": "product",
+      "id": "primary_product",
+      "label": "Primary Product (auto-fills name & price)"
+    },
+    {
+      "type": "image_picker",
+      "id": "primary_image",
+      "label": "Primary Product Image (manual fallback)"
+    },
+    {
+      "type": "text",
+      "id": "primary_name",
+      "label": "Product Name (if no product selected)",
+      "default": "Fruit & Veggie Wellness Capsule"
+    },
+    {
+      "type": "textarea",
+      "id": "primary_desc",
+      "label": "Product Description",
+      "default": "Our signature daily vitality blend. A concentrated essence of 30 nutrient-dense whole foods for cellular optimization."
+    },
+    {
+      "type": "text",
+      "id": "primary_badge",
+      "label": "Badge Label (e.g. CORE RITUAL)",
+      "default": "CORE RITUAL"
+    },
+    {
+      "type": "text",
+      "id": "primary_price",
+      "label": "Price (if no product selected)",
+      "default": "$39.99"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Product"
+    },
+    {
+      "type": "product",
+      "id": "secondary_product",
+      "label": "Secondary Product (auto-fills name & price)"
+    },
+    {
+      "type": "image_picker",
+      "id": "secondary_image",
+      "label": "Secondary Product Image (manual fallback)"
+    },
+    {
+      "type": "text",
+      "id": "secondary_name",
+      "label": "Product Name (if no product selected)",
+      "default": "Daily Vitality Ritual"
+    },
+    {
+      "type": "textarea",
+      "id": "secondary_desc",
+      "label": "Product Description",
+      "default": "A comprehensive 30-day supply of our most potent extracts, designed to enhance the effects of your core capsules."
+    },
+    {
+      "type": "text",
+      "id": "secondary_price",
+      "label": "Price (if no product selected)",
+      "default": "$48.00"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_url",
+      "label": "Secondary Product Link URL"
+    },
+    {
+      "type": "text",
+      "id": "cta_product_label",
+      "label": "Secondary CTA Button Text",
+      "default": "Acquire Item"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Primary (Heading/Price)",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "label": "Secondary (Badge/Link)",
+      "default": "#006d43"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "Top Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 96,
+      "label": "Bottom Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "Top Padding (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64,
+      "label": "Bottom Padding (Mobile)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Featured Products"
+    }
+  ]
+}
+{% endschema %} {% endcomment %}
+{%- style -%}
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 768px) {
+    .section-{{ section.id }}-padding {
+      padding-left: 80px;
+      padding-right: 80px;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+  }
+
+  /* Scoped Variables */
+  #shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.bg_color | default: '#ffffff' }};
+    --color-primary: {{ section.settings.primary_color | default: '#005131' }};
+    --color-secondary: {{ section.settings.secondary_color | default: '#006d43' }};
+  }
+
+  /* Inner Container */
+  .vitared-featured__inner-{{ section.id }} {
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* Section Header Row */
+  .vitared-featured__header-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 48px;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-featured__header-{{ section.id }} {
+      flex-direction: row;
+      align-items: flex-end;
+      margin-bottom: 80px;
+    }
+  }
+
+  /* Heading styles - Canela Green */
+  #shopify-section-{{ section.id }} .vitared-featured__heading {
+    font-family: 'Canela', serif !important;
+    font-size: 36px !important;
+    line-height: 1.1 !important;
+    font-weight: bold !important;
+    color: #005131 !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media screen and (min-width: 1024px) {
+    #shopify-section-{{ section.id }} .vitared-featured__heading {
+      font-size: 56px !important;
+    }
+  }
+
+  /* "Explore" CTA Link */
+  .vitared-featured__link-{{ section.id }} {
+    font-family: 'Canela', serif !important;
+    font-size: 13px !important;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    transition: gap 0.25s ease;
+  }
+
+  .vitared-featured__link-{{ section.id }}:hover {
+    gap: 14px;
+  }
+
+  .vitared-featured__link-{{ section.id }} svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+
+  .vitared-featured__link-{{ section.id }}:hover svg {
+    transform: translateX(4px);
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-featured__link-{{ section.id }} {
+      margin-top: 0;
+    }
+  }
+
+  /* Asymmetric 12-Column Grid — two products */
+  .vitared-featured__grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-featured__grid-{{ section.id }} {
+      grid-template-columns: 7fr 5fr;
+      gap: 40px;
+    }
+  }
+
+  /* Single product — full width, centered */
+  .vitared-featured__grid-single-{{ section.id }} {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: start;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Primary Product Column */
+  .vitared-featured__primary-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .vitared-featured__product-link-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Secondary Product Column — offset down on desktop */
+  .vitared-featured__secondary-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-featured__secondary-{{ section.id }} {
+      margin-top: 200px;
+    }
+  }
+
+  /* Image Frame — Primary (aspect 14:16) */
+  .vitared-featured__img-frame-primary {
+    position: relative;
+    aspect-ratio: 14 / 16;
+    background-color: #f0ede9;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+  }
+
+  /* Image Frame — Secondary (aspect 3:4) */
+  .vitared-featured__img-frame-secondary {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background-color: #f0ede9;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+  }
+
+  /* Images inside frames */
+  .vitared-featured__img-frame-primary img,
+  .vitared-featured__img-frame-secondary img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block;
+    transition: transform 1.5s ease !important;
+  }
+
+  .vitared-featured__img-frame-primary:hover img,
+  .vitared-featured__img-frame-secondary:hover img {
+    transform: scale(1.05) !important;
+  }
+
+  /* Hover overlay tint */
+  .vitared-featured__img-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 56, 32, 0);
+    transition: background-color 0.7s ease;
+    pointer-events: none;
+  }
+
+  .vitared-featured__img-frame-primary:hover .vitared-featured__img-overlay,
+  .vitared-featured__img-frame-secondary:hover .vitared-featured__img-overlay {
+    background-color: rgba(0, 56, 32, 0.04);
+  }
+
+  /* Product Info Block below primary image */
+  .vitared-featured__info-primary {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-top: 8px;
+    gap: 24px;
+  }
+
+  /* Product Info Block below secondary image */
+  .vitared-featured__info-secondary {
+    padding-top: 8px;
+  }
+
+  /* Product name headings */
+  .vitared-featured__product-name {
+    font-family: 'Canela', serif !important;
+    font-size: 24px !important;
+    font-weight: bold !important;
+    color: #005131 !important;
+    line-height: 1.2 !important;
+    margin: 0 0 12px 0;
+  }
+
+  /* Product description */
+  .vitared-featured__product-desc {
+    font-family: 'Canela', serif !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    color: #404942 !important;
+    margin: 0;
+    max-width: 380px;
+  }
+
+  /* Product badge */
+  .vitared-featured__badge {
+    font-family: 'Canela', serif !important;
+    font-size: 11px !important;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* Price */
+  .vitared-featured__price {
+    font-family: 'Canela', serif !important;
+    font-size: 24px !important;
+    font-weight: bold !important;
+    color: #005131 !important;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  /* Price in secondary column */
+  .vitared-featured__price-block {
+    font-family: 'Canela', serif !important;
+    font-size: 24px !important;
+    font-weight: bold !important;
+    color: #005131 !important;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  /* CTA Button */
+  .vitared-featured__cta-btn {
+    font-family: 'Canela', serif !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #005131;
+    background: transparent;
+    border: 2px solid #005131;
+    border-radius: 999px;
+    cursor: pointer;
+    padding: 16px 24px;
+    min-height: 56px;
+    box-sizing: border-box;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .vitared-featured__cta-btn:hover {
+    background-color: #005131;
+    color: #ffffff;
+  }
+{%- endstyle -%}
+
+<section class="section-{{ section.id }}-padding" id="vitared-curation-{{ section.id }}">
+  <div class="vitared-featured__inner-{{ section.id }}">
+
+    <!-- Section Header -->
+    <div class="vitared-featured__header-{{ section.id }}">
+      <h2 class="vitared-featured__heading">
+        {{ section.settings.heading | newline_to_br }}
+      </h2>
+
+      {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
+        <a href="{{ section.settings.cta_url }}" class="vitared-featured__link-{{ section.id }}">
+          <span>{{ section.settings.cta_label }}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <!-- Asymmetric Product Grid -->
+    {%- assign has_secondary = false -%}
+    {%- if section.settings.secondary_product != blank or section.settings.secondary_image != blank -%}
+      {%- assign has_secondary = true -%}
+    {%- endif -%}
+
+    {%- if has_secondary -%}
+      {%- assign grid_class = 'vitared-featured__grid-' | append: section.id -%}
+    {%- else -%}
+      {%- assign grid_class = 'vitared-featured__grid-single-' | append: section.id -%}
+    {%- endif -%}
+
+    <div class="{{ grid_class }}">
+
+      <!-- PRIMARY PRODUCT (larger, 7 cols) -->
+      <div class="vitared-featured__primary-{{ section.id }}">
+        {%- if section.settings.primary_product != blank -%}
+          <a href="{{ section.settings.primary_product.url }}" class="vitared-featured__product-link-{{ section.id }}">
+        {%- endif -%}
+        <div class="vitared-featured__img-frame-primary">
+          {%- if section.settings.primary_product != blank -%}
+            {%- assign primary = section.settings.primary_product -%}
+            {{ primary.featured_image | image_url: width: 1200 | image_tag:
+              loading: 'eager',
+              alt: primary.featured_image.alt | default: primary.title
+            }}
+          {%- elsif section.settings.primary_image != blank -%}
+            {{ section.settings.primary_image | image_url: width: 1200 | image_tag:
+              loading: 'eager',
+              alt: section.settings.primary_image.alt | default: section.settings.primary_name
+            }}
+          {%- else -%}
+            {% # theme-check-disable MissingAsset %}
+            <img
+              src="{{ 'placeholder-product.jpg' | asset_url }}"
+              alt="Primary product"
+              width="800"
+              height="914"
+              loading="eager"
+            >
+            {% # theme-check-enable MissingAsset %}
+          {%- endif -%}
+          <div class="vitared-featured__img-overlay"></div>
+        </div>
+
+        <div class="vitared-featured__info-primary">
+          <div>
+            {%- if section.settings.primary_badge != blank -%}
+              <span class="vitared-featured__badge">{{ section.settings.primary_badge }}</span>
+            {%- endif -%}
+            <h3 class="vitared-featured__product-name">
+              {%- if section.settings.primary_product != blank -%}
+                {{ section.settings.primary_product.title }}
+              {%- else -%}
+                {{ section.settings.primary_name | default: 'Fruit & Veggie Wellness Capsule' }}
+              {%- endif -%}
+            </h3>
+            <p class="vitared-featured__product-desc">
+              {{ section.settings.primary_desc | default: 'Our signature daily vitality blend. A concentrated essence of 30 nutrient-dense whole foods for cellular optimization.' }}
+            </p>
+          </div>
+          <div class="vitared-featured__price">
+            {%- if section.settings.primary_product != blank -%}
+              {{ section.settings.primary_product.price | money }}
+            {%- else -%}
+              {{ section.settings.primary_price | default: '$39.99' }}
+            {%- endif -%}
+          </div>
+        </div>
+        {%- if section.settings.primary_product != blank -%}
+          </a>
+          <a href="{{ section.settings.primary_product.url }}" class="vitared-featured__cta-btn">
+            View Product
+          </a>
+        {%- endif -%}
+      </div>
+
+      <!-- SECONDARY PRODUCT — only renders if product or image is set -->
+      {%- if has_secondary -%}
+        <div class="vitared-featured__secondary-{{ section.id }}">
+          {%- if section.settings.secondary_product != blank -%}
+            <a href="{{ section.settings.secondary_product.url }}" class="vitared-featured__product-link-{{ section.id }}">
+          {%- endif -%}
+            <div class="vitared-featured__img-frame-secondary">
+              {%- if section.settings.secondary_product != blank -%}
+                {%- assign secondary = section.settings.secondary_product -%}
+                {{ secondary.featured_image | image_url: width: 900 | image_tag:
+                  loading: 'lazy',
+                  alt: secondary.featured_image.alt | default: secondary.title
+                }}
+              {%- elsif section.settings.secondary_image != blank -%}
+                {{ section.settings.secondary_image | image_url: width: 900 | image_tag:
+                  loading: 'lazy',
+                  alt: section.settings.secondary_image.alt | default: section.settings.secondary_name
+                }}
+              {%- endif -%}
+              <div class="vitared-featured__img-overlay"></div>
+            </div>
+          {%- if section.settings.secondary_product != blank -%}
+            </a>
+          {%- endif -%}
+
+          <div class="vitared-featured__info-secondary">
+            <h3 class="vitared-featured__product-name">
+              {%- if section.settings.secondary_product != blank -%}
+                {{ section.settings.secondary_product.title }}
+              {%- else -%}
+                {{ section.settings.secondary_name }}
+              {%- endif -%}
+            </h3>
+            <p class="vitared-featured__product-desc" style="margin-bottom: 24px;">
+              {{ section.settings.secondary_desc }}
+            </p>
+
+            <span class="vitared-featured__price-block">
+              {%- if section.settings.secondary_product != blank -%}
+                {{ section.settings.secondary_product.price | money }}
+              {%- else -%}
+                {{ section.settings.secondary_price }}
+              {%- endif -%}
+            </span>
+
+          </div>
+          {%- if section.settings.secondary_product != blank -%}
+            <a href="{{ section.settings.secondary_product.url }}" class="vitared-featured__cta-btn">
+              View Product
+            </a>
+          {%- elsif section.settings.secondary_cta_url != blank -%}
+            <a href="{{ section.settings.secondary_cta_url }}" class="vitared-featured__cta-btn">
+              View Product
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VitaRed Featured Products",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Vitality\nCollection"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Header Link Label",
+      "default": "Explore Whole Ritual"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Header Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Primary Product"
+    },
+    {
+      "type": "product",
+      "id": "primary_product",
+      "label": "Primary Product (auto-fills name & price)"
+    },
+    {
+      "type": "image_picker",
+      "id": "primary_image",
+      "label": "Primary Product Image (manual fallback)"
+    },
+    {
+      "type": "text",
+      "id": "primary_name",
+      "label": "Product Name (if no product selected)",
+      "default": "Fruit & Veggie Wellness Capsule"
+    },
+    {
+      "type": "textarea",
+      "id": "primary_desc",
+      "label": "Product Description",
+      "default": "Our signature daily vitality blend. A concentrated essence of 30 nutrient-dense whole foods for cellular optimization."
+    },
+    {
+      "type": "text",
+      "id": "primary_badge",
+      "label": "Badge Label (e.g. CORE RITUAL)",
+      "default": "CORE RITUAL"
+    },
+    {
+      "type": "text",
+      "id": "primary_price",
+      "label": "Price (if no product selected)",
+      "default": "$39.99"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Product"
+    },
+    {
+      "type": "product",
+      "id": "secondary_product",
+      "label": "Secondary Product (auto-fills name & price)"
+    },
+    {
+      "type": "image_picker",
+      "id": "secondary_image",
+      "label": "Secondary Product Image (manual fallback)"
+    },
+    {
+      "type": "text",
+      "id": "secondary_name",
+      "label": "Product Name (if no product selected)",
+      "default": "Daily Vitality Ritual"
+    },
+    {
+      "type": "textarea",
+      "id": "secondary_desc",
+      "label": "Product Description",
+      "default": "A comprehensive 30-day supply of our most potent extracts, designed to enhance the effects of your core capsules."
+    },
+    {
+      "type": "text",
+      "id": "secondary_price",
+      "label": "Price (if no product selected)",
+      "default": "$48.00"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_url",
+      "label": "Secondary Product Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Primary (Heading/Price)",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "label": "Secondary (Badge/Link)",
+      "default": "#006d43"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "Top Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 96,
+      "label": "Bottom Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "Top Padding (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64,
+      "label": "Bottom Padding (Mobile)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Featured Products"
+    }
+  ]
+}
+{% endschema %}

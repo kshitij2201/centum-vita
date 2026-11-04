@@ -1,0 +1,271 @@
+{%- if section.settings.enable_popup -%}
+  {%- style -%}
+    /* ===== VitaRed Disclaimer Popup Modal ===== */
+    .vitared-modal-overlay {
+      position: fixed !important;
+      inset: 0 !important;
+      background-color: rgba(26, 28, 27, 0.4) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+      z-index: 999999 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 20px !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      transition: opacity 0.4s ease, visibility 0.4s ease !important;
+    }
+
+    .vitared-modal-overlay.is-active {
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    .vitared-modal-card {
+      background-color: {{ section.settings.card_bg | default: '#faf9f7' }} !important;
+      border: 1px solid {{ section.settings.card_border | default: '#e5e2dd' }} !important;
+      border-radius: 24px !important;
+      width: 100% !important;
+      max-width: 550px !important;
+      padding: 2.5rem !important;
+      box-shadow: 0 20px 40px rgba(0, 81, 49, 0.1) !important;
+      transform: translateY(20px) scale(0.95) !important;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      text-align: center !important;
+      position: relative !important;
+    }
+
+    @media screen and (max-width: 480px) {
+      .vitared-modal-card {
+        padding: 2rem 1.5rem !important;
+      }
+    }
+
+    .vitared-modal-overlay.is-active .vitared-modal-card {
+      transform: translateY(0) scale(1) !important;
+    }
+
+
+
+    /* Heading */
+    .vitared-modal-heading {
+      font-family: 'Canela', serif !important;
+      font-size: 28px !important;
+      font-weight: 400 !important;
+      color: {{ section.settings.heading_color | default: '#005131' }} !important;
+      margin-top: 0 !important;
+      margin-bottom: 1.5rem !important;
+      line-height: 1.2 !important;
+    }
+
+    /* Body text */
+    .vitared-modal-body {
+      font-family: 'Canela', serif !important;
+      font-size: 16px !important;
+      line-height: 1.6 !important;
+      color: {{ section.settings.text_color | default: '#414844' }} !important;
+      margin-bottom: 2rem !important;
+    }
+
+    .vitared-modal-body p {
+      margin: 0 0 1rem 0 !important;
+    }
+
+    .vitared-modal-body p:last-child {
+      margin-bottom: 0 !important;
+    }
+
+    /* Button */
+    .vitared-modal-btn {
+      font-family: 'Canela', serif !important;
+      font-size: 15px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.05rem !important;
+      text-transform: uppercase !important;
+      background-color: {{ section.settings.btn_bg | default: '#005131' }} !important;
+      color: {{ section.settings.btn_text_color | default: '#ffffff' }} !important;
+      padding: 14px 40px !important;
+      border-radius: 50px !important;
+      border: none !important;
+      cursor: pointer !important;
+      display: inline-block !important;
+      transition: all 0.3s ease !important;
+    }
+
+    .vitared-modal-btn:hover {
+      opacity: 0.9 !important;
+      transform: translateY(-2px) !important;
+    }
+  {%- endstyle -%}
+
+  <div id="VitaredDisclaimer-{{ section.id }}" class="vitared-modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="DisclaimerHeading-{{ section.id }}">
+    <div class="vitared-modal-card">
+      
+
+
+      {%- if section.settings.heading != blank -%}
+        <h2 id="DisclaimerHeading-{{ section.id }}" class="vitared-modal-heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.text != blank -%}
+        <div class="vitared-modal-body">
+          {{ section.settings.text }}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.btn_text != blank -%}
+        <button class="vitared-modal-btn" onclick="acceptVitaredDisclaimer()">
+          {{ section.settings.btn_text }}
+        </button>
+      {%- endif -%}
+
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const modal = document.getElementById("VitaredDisclaimer-{{ section.id }}");
+      const storageKey = "{{ section.settings.storage_mode }}";
+      
+      // Determine if we need to show the popup
+      let showPopup = true;
+      
+      if (storageKey === "session") {
+        if (sessionStorage.getItem("vitared-disclaimer-acknowledged")) {
+          showPopup = false;
+        }
+      } else if (storageKey === "local") {
+        if (localStorage.getItem("vitared-disclaimer-acknowledged")) {
+          showPopup = false;
+        }
+      }
+
+      if (showPopup) {
+        // Delay popup show based on user configuration
+        const delayMs = parseInt("{{ section.settings.delay }}") * 1000;
+        setTimeout(() => {
+          modal.classList.add("is-active");
+          modal.setAttribute("aria-hidden", "false");
+          // Prevent background scrolling while disclaimer is visible
+          document.body.style.overflow = "hidden";
+        }, delayMs);
+      }
+    });
+
+    function closeVitaredDisclaimer() {
+      const modal = document.getElementById("VitaredDisclaimer-{{ section.id }}");
+      modal.classList.remove("is-active");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function acceptVitaredDisclaimer() {
+      const storageKey = "{{ section.settings.storage_mode }}";
+      if (storageKey === "session") {
+        sessionStorage.setItem("vitared-disclaimer-acknowledged", "true");
+      } else if (storageKey === "local") {
+        localStorage.setItem("vitared-disclaimer-acknowledged", "true");
+      }
+      closeVitaredDisclaimer();
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "VitaRed Disclaimer Popup",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_popup",
+      "default": true,
+      "label": "Enable Popup"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Important Disclaimer",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "<p>The information provided on this page is for educational purposes only and should not be interpreted as medical advice.</p><p>VITARED products are dietary supplements intended to complement a balanced diet and healthy lifestyle.</p><p>These statements have not been evaluated by the U.S. Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>",
+      "label": "Disclaimer Text"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "default": "I Understand",
+      "label": "Button Text"
+    },
+    {
+      "type": "select",
+      "id": "storage_mode",
+      "options": [
+        { "value": "always", "label": "Always Show (Every Page Load)" },
+        { "value": "session", "label": "Once Per Session (Reset when tab closes)" },
+        { "value": "local", "label": "Once Ever (Remember forever on this browser)" }
+      ],
+      "default": "session",
+      "label": "Display Rule"
+    },
+    {
+      "type": "range",
+      "id": "delay",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 1,
+      "label": "Delay Before Showing"
+    },
+    {
+      "type": "header",
+      "content": "Style Customization"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card Background",
+      "default": "#faf9f7"
+    },
+    {
+      "type": "color",
+      "id": "card_border",
+      "label": "Card Border Color",
+      "default": "#e5e2dd"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#414844"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button Background",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Disclaimer Popup"
+    }
+  ]
+}
+{% endschema %}

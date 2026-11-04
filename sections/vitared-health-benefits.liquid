@@ -1,0 +1,1479 @@
+{% comment %} {%- style -%}
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+  }
+
+  /* Scoped Colors and Variables */
+  #shopify-section-{{ section.id }} {
+    --color-primary: {{ section.settings.primary_color | default: '#005131' }};
+    --color-text-muted: {{ section.settings.text_muted_color | default: '#1c1c19' }};
+    background-color: {{ section.settings.bg_color | default: 'transparent' }};
+  }
+
+  /* Outer Container */
+  .vitared-health-benefits-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    overflow: visible;
+  }
+
+  /* Grid Layout matching index.html */
+  .vitared-health-benefits__grid-{{ section.id }} {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    overflow: visible;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__grid-{{ section.id }} {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0;
+      align-items: center;
+    }
+  }
+
+  /* Typography referencing vitared-accessibility-statement */
+  #shopify-section-{{ section.id }} .font-h2 {
+    font-family: 'Canela', serif !important;
+    font-size: 36px !important;
+    line-height: 1.15 !important;
+    color: var(--color-primary) !important;
+    margin-top: 0;
+    margin-bottom: 24px !important;
+    font-weight: bold !important;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .font-body-lg {
+    font-family: 'Canela', serif !important;
+    font-size: 18px !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-muted) !important;
+    margin-top: 0;
+    margin-bottom: 32px !important;
+    text-align: center;
+  }
+
+  @media screen and (min-width: 1024px) {
+    #shopify-section-{{ section.id }} .font-h2 {
+      font-size: 64px !important;
+      line-height: 1.05 !important;
+      letter-spacing: -0.01em !important;
+    }
+  }
+
+  /* Center Content Wrapper */
+  .vitared-health-benefits__content-{{ section.id }} {
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__content-{{ section.id }} {
+      grid-column: span 6;
+      padding: 0 48px;
+    }
+  }
+
+  /* Left Side Image Column (Full Bleed with Offsets) */
+  .vitared-health-benefits__left-col-{{ section.id }} {
+    position: relative;
+    overflow: visible;
+    width: 100%;
+    margin-left: -24px;
+    margin-top: -20px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__left-col-{{ section.id }} {
+      grid-column: span 3;
+      margin-left: -80px;
+      margin-top: -128px;
+    }
+  }
+
+  /* Right Side Image Column (Full Bleed with Offsets) */
+  .vitared-health-benefits__right-col-{{ section.id }} {
+    position: relative;
+    overflow: visible;
+    width: 100%;
+    margin-right: -24px;
+    margin-top: 20px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__right-col-{{ section.id }} {
+      grid-column: span 3;
+      margin-right: -80px;
+      margin-top: 128px;
+    }
+  }
+
+  /* Image wrappers and content fit */
+  .vitared-health-benefits__img-wrap {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .vitared-health-benefits__img-wrap img {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  .object-left {
+    object-position: left center;
+  }
+
+  .object-right {
+    object-position: right center;
+  }
+
+  /* Reveal Animations and Parallax Simulation */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-on-scroll.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Parallax scroll translation styles */
+  @media screen and (min-width: 1024px) {
+    .parallax-left-{{ section.id }} {
+      transform: translateY(-50px);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .parallax-right-{{ section.id }} {
+      transform: translateY(35px);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+{%- endstyle -%}
+
+<section class="section-{{ section.id }}-padding vitared-health-benefits-{{ section.id }}">
+  <div class="vitared-health-benefits__grid-{{ section.id }}">
+
+    <!-- Left Image - Full Bleed -->
+    <div class="vitared-health-benefits__left-col-{{ section.id }} reveal-on-scroll parallax-left-{{ section.id }} active">
+      <div class="vitared-health-benefits__img-wrap">
+        {%- if section.settings.left_image != blank -%}
+          {{ section.settings.left_image | image_url: width: 800 | image_tag: 
+            class: 'object-left',
+            loading: 'lazy',
+            alt: section.settings.left_image.alt | default: section.settings.heading
+          }}
+        {%- else -%}
+          {% # theme-check-disable RemoteAsset %}
+          {% # theme-check-disable MissingAsset %}
+          <img 
+            alt="Health and wellness hands" 
+            class="object-left" 
+            src="{{ 'left hand 1 (2).png' | asset_url }}"
+            width="400"
+            height="600"
+            loading="lazy"
+          >
+          {% # theme-check-enable MissingAsset %}
+          {% # theme-check-enable RemoteAsset %}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Center Content -->
+    <div class="vitared-health-benefits__content-{{ section.id }} z-20">
+      <div class="reveal-on-scroll text-center active" style="transition-delay: 200ms;">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="font-h2 reveal-on-scroll active" style="transition-delay: 400ms;">
+            {{ section.settings.heading }}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.text != blank -%}
+          <div class="font-body-lg reveal-on-scroll active" style="transition-delay: 500ms;">
+            {{ section.settings.text }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Right Image - Full Bleed -->
+    <div class="vitared-health-benefits__right-col-{{ section.id }} reveal-on-scroll parallax-right-{{ section.id }} active" style="transition-delay: 300ms;">
+      <div class="vitared-health-benefits__img-wrap">
+        {%- if section.settings.right_image != blank -%}
+          {{ section.settings.right_image | image_url: width: 800 | image_tag: 
+            class: 'object-right',
+            loading: 'lazy',
+            alt: section.settings.right_image.alt | default: section.settings.heading
+          }}
+        {%- else -%}
+          {% # theme-check-disable RemoteAsset %}
+          {% # theme-check-disable MissingAsset %}
+          <img 
+            alt="Wellness and health hands" 
+            class="object-right" 
+            src="{{ 'right hand  (2).png' | asset_url }}"
+            width="400"
+            height="600"
+            loading="lazy"
+          >
+          {% # theme-check-enable MissingAsset %}
+          {% # theme-check-enable RemoteAsset %}
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VitaRed Health Benefits",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Health in its finest form.",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "<p>Fast and long-lasting effect.</p>",
+      "label": "Content Text"
+    },
+    {
+      "type": "header",
+      "content": "Images Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Side Image (Bleed Left)"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Right Side Image (Bleed Right)"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Heading Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "text_muted_color",
+      "label": "Text Color",
+      "default": "#1c1c19"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 128,
+      "label": "Top Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 128,
+      "label": "Bottom Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Top Padding (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Bottom Padding (Mobile)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Health Benefits"
+    }
+  ]
+}
+{% endschema %} {% endcomment %}
+{% comment %} {%- style -%}
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+  }
+
+  /* Scoped Colors and Variables */
+  #shopify-section-{{ section.id }} {
+    --color-primary: {{ section.settings.primary_color | default: '#005131' }};
+    --color-text-muted: {{ section.settings.text_muted_color | default: '#1c1c19' }};
+    background-color: {{ section.settings.bg_color | default: 'transparent' }};
+  }
+
+  /* Outer Container */
+  .vitared-health-benefits-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    overflow: visible;
+  }
+
+  /* Grid Layout matching index.html */
+  .vitared-health-benefits__grid-{{ section.id }} {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    overflow: visible;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__grid-{{ section.id }} {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0;
+      align-items: center;
+    }
+  }
+
+  /* Typography referencing vitared-accessibility-statement */
+  #shopify-section-{{ section.id }} .font-h2 {
+    font-family: 'Canela', serif !important;
+    font-size: 36px !important;
+    line-height: 1.15 !important;
+    color: var(--color-primary) !important;
+    margin-top: 0;
+    margin-bottom: 24px !important;
+    font-weight: bold !important;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .font-body-lg {
+    font-family: 'Canela', serif !important;
+    font-size: 18px !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-muted) !important;
+    margin-top: 0;
+    margin-bottom: 32px !important;
+    text-align: center;
+  }
+
+  @media screen and (min-width: 1024px) {
+    #shopify-section-{{ section.id }} .font-h2 {
+      font-size: 64px !important;
+      line-height: 1.05 !important;
+      letter-spacing: -0.01em !important;
+    }
+  }
+
+  /* Center Content Wrapper */
+  .vitared-health-benefits__content-{{ section.id }} {
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__content-{{ section.id }} {
+      grid-column: span 6;
+      padding: 0 48px;
+    }
+  }
+
+  /* Left Side Image Column (Full Bleed with Offsets) */
+  .vitared-health-benefits__left-col-{{ section.id }} {
+    position: relative;
+    overflow: visible;
+    width: 100%;
+    margin-left: -48px;
+    margin-top: -20px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__left-col-{{ section.id }} {
+      grid-column: span 3;
+      margin-left: -80px;
+      margin-top: -128px;
+    }
+  }
+
+  /* Right Side Image Column (Full Bleed with Offsets) */
+  .vitared-health-benefits__right-col-{{ section.id }} {
+    position: relative;
+    overflow: visible;
+    width: 100%;
+    margin-right: -48px;
+    margin-top: 20px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__right-col-{{ section.id }} {
+      grid-column: span 3;
+      margin-right: -120px;
+      margin-top: 128px;
+    }
+  }
+
+  /* Image wrappers and content fit */
+  .vitared-health-benefits__img-wrap {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* Push right image slightly more to the right */
+  .vitared-health-benefits__right-col-{{ section.id }} .vitared-health-benefits__img-wrap {
+    transform: translateX(20px);
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__right-col-{{ section.id }} .vitared-health-benefits__img-wrap {
+      transform: translateX(40px);
+    }
+  }
+
+  .vitared-health-benefits__img-wrap img {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  .object-left {
+    object-position: left center;
+  }
+
+  .object-right {
+    object-position: right center;
+  }
+
+  /* Reveal Animations and Parallax Simulation */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-on-scroll.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Parallax scroll translation styles */
+  @media screen and (min-width: 1024px) {
+    .parallax-left-{{ section.id }} {
+      transform: translateY(-50px);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .parallax-right-{{ section.id }} {
+      transform: translateY(35px);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+{%- endstyle -%}
+
+<section class="section-{{ section.id }}-padding vitared-health-benefits-{{ section.id }}">
+  <div class="vitared-health-benefits__grid-{{ section.id }}">
+
+    <!-- Left Image - Full Bleed -->
+    <div class="vitared-health-benefits__left-col-{{ section.id }} reveal-on-scroll parallax-left-{{ section.id }} active">
+      <div class="vitared-health-benefits__img-wrap">
+        {%- if section.settings.left_image != blank -%}
+          {{ section.settings.left_image | image_url: width: 800 | image_tag: 
+            class: 'object-left',
+            loading: 'lazy',
+            alt: section.settings.left_image.alt | default: section.settings.heading
+          }}
+        {%- else -%}
+          {% # theme-check-disable RemoteAsset %}
+          {% # theme-check-disable MissingAsset %}
+          <img 
+            alt="Health and wellness hands" 
+            class="object-left" 
+            src="{{ 'left hand 1 (2).png' | asset_url }}"
+            width="400"
+            height="600"
+            loading="lazy"
+          >
+          {% # theme-check-enable MissingAsset %}
+          {% # theme-check-enable RemoteAsset %}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Center Content -->
+    <div class="vitared-health-benefits__content-{{ section.id }} z-20">
+      <div class="reveal-on-scroll text-center active" style="transition-delay: 200ms;">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="font-h2 reveal-on-scroll active" style="transition-delay: 400ms;">
+            {{ section.settings.heading }}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.text != blank -%}
+          <div class="font-body-lg reveal-on-scroll active" style="transition-delay: 500ms;">
+            {{ section.settings.text }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Right Image - Full Bleed -->
+    <div class="vitared-health-benefits__right-col-{{ section.id }} reveal-on-scroll parallax-right-{{ section.id }} active" style="transition-delay: 300ms;">
+      <div class="vitared-health-benefits__img-wrap">
+        {%- if section.settings.right_image != blank -%}
+          {{ section.settings.right_image | image_url: width: 800 | image_tag: 
+            class: 'object-right',
+            loading: 'lazy',
+            alt: section.settings.right_image.alt | default: section.settings.heading
+          }}
+        {%- else -%}
+          {% # theme-check-disable RemoteAsset %}
+          {% # theme-check-disable MissingAsset %}
+          <img 
+            alt="Wellness and health hands" 
+            class="object-right" 
+            src="{{ 'right hand  (2).png' | asset_url }}"
+            width="400"
+            height="600"
+            loading="lazy"
+          >
+          {% # theme-check-enable MissingAsset %}
+          {% # theme-check-enable RemoteAsset %}
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VitaRed Health Benefits",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Health in its finest form.",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "<p>Fast and long-lasting effect.</p>",
+      "label": "Content Text"
+    },
+    {
+      "type": "header",
+      "content": "Images Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Side Image (Bleed Left)"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Right Side Image (Bleed Right)"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Heading Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "text_muted_color",
+      "label": "Text Color",
+      "default": "#1c1c19"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 128,
+      "label": "Top Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 128,
+      "label": "Bottom Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Top Padding (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Bottom Padding (Mobile)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Health Benefits"
+    }
+  ]
+}
+{% endschema %} {% endcomment %}
+{% comment %} {%- style -%}
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+  }
+
+  /* Scoped Colors and Variables */
+  #shopify-section-{{ section.id }} {
+    overflow-x: hidden;
+    --color-primary: {{ section.settings.primary_color | default: '#005131' }};
+    --color-text-muted: {{ section.settings.text_muted_color | default: '#1c1c19' }};
+    background-color: {{ section.settings.bg_color | default: 'transparent' }};
+  }
+
+  /* Outer Container */
+  .vitared-health-benefits-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  /* Grid Layout matching index.html */
+  .vitared-health-benefits__grid-{{ section.id }} {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    overflow: visible;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__grid-{{ section.id }} {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0;
+      align-items: center;
+    }
+  }
+
+  /* Typography referencing vitared-accessibility-statement */
+  #shopify-section-{{ section.id }} .font-h2 {
+    font-family: 'Canela', serif !important;
+    font-size: 36px !important;
+    line-height: 1.15 !important;
+    color: var(--color-primary) !important;
+    margin-top: 0;
+    margin-bottom: 24px !important;
+    font-weight: bold !important;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .font-body-lg {
+    font-family: 'Canela', serif !important;
+    font-size: 18px !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-muted) !important;
+    margin-top: 0;
+    margin-bottom: 32px !important;
+    text-align: center;
+  }
+
+  @media screen and (min-width: 1024px) {
+    #shopify-section-{{ section.id }} .font-h2 {
+      font-size: 64px !important;
+      line-height: 1.05 !important;
+      letter-spacing: -0.01em !important;
+    }
+  }
+
+  /* Center Content Wrapper */
+  .vitared-health-benefits__content-{{ section.id }} {
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__content-{{ section.id }} {
+      grid-column: span 6;
+      padding: 0 48px;
+    }
+  }
+
+  /* Left Side Image Column (Full Bleed with Offsets) */
+  .vitared-health-benefits__left-col-{{ section.id }} {
+    position: relative;
+    overflow: visible;
+    width: 100%;
+    margin-left: -48px;
+    margin-top: -20px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__left-col-{{ section.id }} {
+      grid-column: span 3;
+      margin-left: -80px;
+      margin-top: -128px;
+    }
+  }
+
+  /* Right Side Image Column (Full Bleed with Offsets) */
+  .vitared-health-benefits__right-col-{{ section.id }} {
+    position: relative;
+    overflow: visible;
+    width: 100%;
+    margin-right: -48px;
+    margin-top: 20px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__right-col-{{ section.id }} {
+      grid-column: span 3;
+      margin-right: -120px;
+      margin-top: 128px;
+    }
+  }
+
+  /* Image wrappers and content fit */
+  .vitared-health-benefits__img-wrap {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* Push right image slightly more to the right — desktop only */
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__right-col-{{ section.id }} .vitared-health-benefits__img-wrap {
+      transform: translateX(20px);
+    }
+  }
+
+  .vitared-health-benefits__img-wrap img {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  .object-left {
+    object-position: left center;
+  }
+
+  .object-right {
+    object-position: right center;
+  }
+
+  /* Reveal Animations and Parallax Simulation */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-on-scroll.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Parallax scroll translation styles */
+  @media screen and (min-width: 1024px) {
+    .parallax-left-{{ section.id }} {
+      transform: translateY(-50px);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .parallax-right-{{ section.id }} {
+      transform: translateY(35px);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+{%- endstyle -%}
+
+<section class="section-{{ section.id }}-padding vitared-health-benefits-{{ section.id }}">
+  <div class="vitared-health-benefits__grid-{{ section.id }}">
+
+    <!-- Left Image - Full Bleed -->
+    <div class="vitared-health-benefits__left-col-{{ section.id }} reveal-on-scroll parallax-left-{{ section.id }} active">
+      <div class="vitared-health-benefits__img-wrap">
+        {%- if section.settings.left_image != blank -%}
+          {{ section.settings.left_image | image_url: width: 800 | image_tag: 
+            class: 'object-left',
+            loading: 'lazy',
+            alt: section.settings.left_image.alt | default: section.settings.heading
+          }}
+        {%- else -%}
+          {% # theme-check-disable RemoteAsset %}
+          {% # theme-check-disable MissingAsset %}
+          <img 
+            alt="Health and wellness hands" 
+            class="object-left" 
+            src="{{ 'left hand 1 (2).png' | asset_url }}"
+            width="400"
+            height="600"
+            loading="lazy"
+          >
+          {% # theme-check-enable MissingAsset %}
+          {% # theme-check-enable RemoteAsset %}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Center Content -->
+    <div class="vitared-health-benefits__content-{{ section.id }} z-20">
+      <div class="reveal-on-scroll text-center active" style="transition-delay: 200ms;">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="font-h2 reveal-on-scroll active" style="transition-delay: 400ms;">
+            {{ section.settings.heading }}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.text != blank -%}
+          <div class="font-body-lg reveal-on-scroll active" style="transition-delay: 500ms;">
+            {{ section.settings.text }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Right Image - Full Bleed -->
+    <div class="vitared-health-benefits__right-col-{{ section.id }} reveal-on-scroll parallax-right-{{ section.id }} active" style="transition-delay: 300ms;">
+      <div class="vitared-health-benefits__img-wrap">
+        {%- if section.settings.right_image != blank -%}
+          {{ section.settings.right_image | image_url: width: 800 | image_tag: 
+            class: 'object-right',
+            loading: 'lazy',
+            alt: section.settings.right_image.alt | default: section.settings.heading
+          }}
+        {%- else -%}
+          {% # theme-check-disable RemoteAsset %}
+          {% # theme-check-disable MissingAsset %}
+          <img 
+            alt="Wellness and health hands" 
+            class="object-right" 
+            src="{{ 'right hand  (2).png' | asset_url }}"
+            width="400"
+            height="600"
+            loading="lazy"
+          >
+          {% # theme-check-enable MissingAsset %}
+          {% # theme-check-enable RemoteAsset %}
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VitaRed Health Benefits",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Health in its finest form.",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "<p>Fast and long-lasting effect.</p>",
+      "label": "Content Text"
+    },
+    {
+      "type": "header",
+      "content": "Images Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Side Image (Bleed Left)"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Right Side Image (Bleed Right)"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Heading Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "text_muted_color",
+      "label": "Text Color",
+      "default": "#1c1c19"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 128,
+      "label": "Top Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 128,
+      "label": "Bottom Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Top Padding (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Bottom Padding (Mobile)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Health Benefits"
+    }
+  ]
+}
+{% endschema %} {% endcomment %}
+{%- style -%}
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+  }
+
+  /* Scoped Colors and Variables */
+  #shopify-section-{{ section.id }} {
+    overflow-x: hidden;
+    --color-primary: {{ section.settings.primary_color | default: '#005131' }};
+    --color-text-muted: {{ section.settings.text_muted_color | default: '#1c1c19' }};
+    background-color: {{ section.settings.bg_color | default: 'transparent' }};
+  }
+
+  /* Outer Container */
+  .vitared-health-benefits-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  /* Grid Layout matching index.html */
+  .vitared-health-benefits__grid-{{ section.id }} {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    overflow: visible;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__grid-{{ section.id }} {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0;
+      align-items: center;
+    }
+  }
+
+  /* Typography referencing vitared-accessibility-statement */
+  #shopify-section-{{ section.id }} .font-h2 {
+    font-family: 'Canela', serif !important;
+    font-size: 36px !important;
+    line-height: 1.15 !important;
+    color: var(--color-primary) !important;
+    margin-top: 0;
+    margin-bottom: 24px !important;
+    font-weight: bold !important;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .font-body-lg {
+    font-family: 'Canela', serif !important;
+    font-size: 18px !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-muted) !important;
+    margin-top: 0;
+    margin-bottom: 32px !important;
+    text-align: center;
+  }
+
+  @media screen and (min-width: 1024px) {
+    #shopify-section-{{ section.id }} .font-h2 {
+      font-size: 64px !important;
+      line-height: 1.05 !important;
+      letter-spacing: -0.01em !important;
+    }
+  }
+
+  /* Center Content Wrapper */
+  .vitared-health-benefits__content-{{ section.id }} {
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 24px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__content-{{ section.id }} {
+      grid-column: span 6;
+      padding: 0 48px;
+    }
+  }
+
+  /* Left Side Image Column (Full Bleed with Offsets) */
+  .vitared-health-benefits__left-col-{{ section.id }} {
+    position: relative;
+    overflow: visible;
+    width: 100%;
+    margin-left: -48px;
+    margin-top: -20px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__left-col-{{ section.id }} {
+      grid-column: span 3;
+      margin-left: -80px;
+      margin-top: -128px;
+    }
+  }
+
+  /* Right Side Image Column (Full Bleed with Offsets) */
+  .vitared-health-benefits__right-col-{{ section.id }} {
+    position: relative;
+    overflow: visible;
+    width: 100%;
+    margin-right: -48px;
+    margin-top: -120px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__right-col-{{ section.id }} {
+      grid-column: span 3;
+      margin-right: -120px;
+      margin-top: 128px;
+    }
+  }
+
+  /* Image wrappers and content fit */
+  .vitared-health-benefits__img-wrap {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* Push right image slightly more to the right — desktop only */
+  @media screen and (min-width: 1024px) {
+    .vitared-health-benefits__right-col-{{ section.id }} .vitared-health-benefits__img-wrap {
+      transform: translateX(20px);
+    }
+  }
+
+  .vitared-health-benefits__img-wrap img {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  .object-left {
+    object-position: left center;
+  }
+
+  .object-right {
+    object-position: right center;
+  }
+
+  /* Reveal Animations and Parallax Simulation */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-on-scroll.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Parallax scroll translation styles */
+  @media screen and (min-width: 1024px) {
+    .parallax-left-{{ section.id }} {
+      transform: translateY(-50px);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .parallax-right-{{ section.id }} {
+      transform: translateY(35px);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+{%- endstyle -%}
+
+<section class="section-{{ section.id }}-padding vitared-health-benefits-{{ section.id }}">
+  <div class="vitared-health-benefits__grid-{{ section.id }}">
+
+    <!-- Left Image - Full Bleed -->
+    <div class="vitared-health-benefits__left-col-{{ section.id }} reveal-on-scroll parallax-left-{{ section.id }} active">
+      <div class="vitared-health-benefits__img-wrap">
+        {%- if section.settings.left_image != blank -%}
+          {{ section.settings.left_image | image_url: width: 800 | image_tag: 
+            class: 'object-left',
+            loading: 'lazy',
+            alt: section.settings.left_image.alt | default: section.settings.heading
+          }}
+        {%- else -%}
+          {% # theme-check-disable RemoteAsset %}
+          {% # theme-check-disable MissingAsset %}
+          <img 
+            alt="Health and wellness hands" 
+            class="object-left" 
+            src="{{ 'left hand 1 (2).png' | asset_url }}"
+            width="400"
+            height="600"
+            loading="lazy"
+          >
+          {% # theme-check-enable MissingAsset %}
+          {% # theme-check-enable RemoteAsset %}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Center Content -->
+    <div class="vitared-health-benefits__content-{{ section.id }} z-20">
+      <div class="reveal-on-scroll text-center active" style="transition-delay: 200ms;">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="font-h2 reveal-on-scroll active" style="transition-delay: 400ms;">
+            {{ section.settings.heading }}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.text != blank -%}
+          <div class="font-body-lg reveal-on-scroll active" style="transition-delay: 500ms;">
+            {{ section.settings.text }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Right Image - Full Bleed -->
+    <div class="vitared-health-benefits__right-col-{{ section.id }} reveal-on-scroll parallax-right-{{ section.id }} active" style="transition-delay: 300ms;">
+      <div class="vitared-health-benefits__img-wrap">
+        {%- if section.settings.right_image != blank -%}
+          {{ section.settings.right_image | image_url: width: 800 | image_tag: 
+            class: 'object-right',
+            loading: 'lazy',
+            alt: section.settings.right_image.alt | default: section.settings.heading
+          }}
+        {%- else -%}
+          {% # theme-check-disable RemoteAsset %}
+          {% # theme-check-disable MissingAsset %}
+          <img 
+            alt="Wellness and health hands" 
+            class="object-right" 
+            src="{{ 'right hand  (2).png' | asset_url }}"
+            width="400"
+            height="600"
+            loading="lazy"
+          >
+          {% # theme-check-enable MissingAsset %}
+          {% # theme-check-enable RemoteAsset %}
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VitaRed Health Benefits",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Health in its finest form.",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "<p>Fast and long-lasting effect.</p>",
+      "label": "Content Text"
+    },
+    {
+      "type": "header",
+      "content": "Images Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Side Image (Bleed Left)"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Right Side Image (Bleed Right)"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Heading Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "text_muted_color",
+      "label": "Text Color",
+      "default": "#1c1c19"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 128,
+      "label": "Top Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 128,
+      "label": "Bottom Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Top Padding (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Bottom Padding (Mobile)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Health Benefits"
+    }
+  ]
+}
+{% endschema %}

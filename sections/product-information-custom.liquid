@@ -1,0 +1,157 @@
+{% # theme-check-disable ValidScopedCSSClass %}
+<div class="product-information section section--page-width spacing-style relative"
+  style="--padding-block-start: max(20px, calc(var(--spacing-scale) * 40px));--padding-block-end: max(20px, calc(var(--spacing-scale) * 40px)); --gap: 48px;"
+  data-testid="product-information"
+  id="ProductInformation-{{ section.id }}"
+>
+  {%- assign product = section.settings.product -%}
+
+  <product-component class="product-information__grid product-information--media-left product-information__grid--half">
+    
+    <div class="product-information__media" data-testid="product-information-media">
+      {% comment %} Dynamic Media Gallery {% endcomment %}
+      {%- if product != blank -%}
+        <media-gallery class="spacing-style sticky-content media-gallery--carousel" data-presentation="carousel">
+          <slideshow-component ref="slideshow">
+            <slideshow-container ref="slideshowContainer">
+              <slideshow-slides tabindex="-1" ref="scroller">
+                {%- for media in product.media -%}
+                  <slideshow-slide class="product-media-container media-fit-contain product-media-container--image">
+                    <div class="product-media" style="--ratio: {{ media.aspect_ratio | default: 1.5 }}">
+                      <img
+                        src="{{ media | image_url: width: 1920 }}"
+                        alt="{{ media.alt | escape }}"
+                        loading="lazy"
+                        width="{{ media.width }}"
+                        height="{{ media.height }}"
+                        class="product-media__image"
+                      >
+                    </div>
+                  </slideshow-slide>
+                {%- endfor -%}
+              </slideshow-slides>
+            </slideshow-container>
+          </slideshow-component>
+        </media-gallery>
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+
+    <div class="product-details sticky-content--desktop" data-testid="product-information-details">
+      <div class="group-block">
+        <div class="group-block-content" style="--flex-direction: column; --gap: 28px;">
+          
+          <div class="view-product-title">
+            <a href="{{ product.url }}">{{ product.title }}</a>
+          </div>
+
+          <div class="group-block">
+            <div class="group-block-content mobile-column" style="--gap: 12px;">
+              <a class="contents user-select-text" href="{{ product.url }}">
+                <div class="spacing-style text-block">
+                  <p role="heading" aria-level="3">{{ product.title }}</p>
+                </div>
+              </a>
+
+              <div class="spacing-style text-block rte">
+                {{ product.description }}
+              </div>
+
+              <product-price class="text-block text-left paragraph spacing-style">
+                <div class="price__regular">
+                  <span class="price">{{ product.price | money }}</span>
+                </div>
+              </product-price>
+            </div>
+          </div>
+
+          <span class="buy-buttons-block">
+            <product-form-component data-section-id="{{ section.id }}" data-product-id="{{ product.id }}">
+              <form method="post" action="{{ routes.cart_add_url }}" class="shopify-product-form" enctype="multipart/form-data">
+                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                
+                <div class="product-form-buttons">
+                  <div class="quantity-selector-wrapper">
+                    <quantity-selector-component class="quantity-selector">
+                      <button class="button quantity-minus button-unstyled" type="button" name="minus">-</button>
+                      <input type="number" name="quantity" value="1" min="1">
+                      <button class="button quantity-plus button-unstyled" type="button" name="plus">+</button>
+                    </quantity-selector-component>
+                  </div>
+
+                  <span>
+                    <add-to-cart-component>
+                      <button type="submit" name="add" class="button add-to-cart-button button-secondary">
+                        <span class="add-to-cart-text__content">Add to cart</span>
+                      </button>
+                    </add-to-cart-component>
+                  </span>
+                </div>
+              </form>
+            </product-form-component>
+          </span>
+
+        </div>
+      </div>
+    </div>
+
+  </product-component>
+</div>
+
+{%- style -%}
+  @media screen and (max-width: 749px) {
+    /* Hide details that are not the buy buttons on mobile */
+    #ProductInformation-{{ section.id }} .view-product-title,
+    #ProductInformation-{{ section.id }} rte-formatter,
+    #ProductInformation-{{ section.id }} .rte,
+    #ProductInformation-{{ section.id }} product-price,
+    #ProductInformation-{{ section.id }} local-pickup,
+    #ProductInformation-{{ section.id }} .quantity-selector-wrapper,
+    #ProductInformation-{{ section.id }} .accelerated-checkout-block,
+    #ProductInformation-{{ section.id }} .group-block:not(.buy-buttons-block) {
+      display: none !important;
+    }
+
+    /* Reset layout for container on mobile */
+    #ProductInformation-{{ section.id }} .group-block {
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    #ProductInformation-{{ section.id }} .group-block-content {
+      gap: 0 !important;
+    }
+
+    /* Ensure details only displays Buy Buttons */
+    #ProductInformation-{{ section.id }} .product-details {
+      display: block !important;
+      width: 100% !important;
+      padding: 16px !important;
+    }
+
+    #ProductInformation-{{ section.id }} .buy-buttons-block {
+      display: block !important;
+      width: 100% !important;
+    }
+  }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "Custom Product Info",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Product Info"
+    }
+  ]
+}
+{% endschema %}

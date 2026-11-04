@@ -1,0 +1,295 @@
+{%- style -%}
+  /* ===== VitaRed FAQ Accordion ===== */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    background-color: {{ section.settings.section_bg | default: '#f6f3ee' }} !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .vitared-faq__container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-faq__container {
+      padding: 0 40px;
+    }
+  }
+
+  .vitared-faq__heading {
+    font-family: 'Canela', serif !important;
+    font-size: 32px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    margin: 0 0 3rem 0 !important;
+    text-align: {{ section.settings.heading_alignment | default: 'center' }} !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-faq__heading {
+      font-size: 40px !important;
+    }
+  }
+
+  .vitared-faq__list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  /* Accordion Item */
+  .vitared-faq__item {
+    background-color: {{ section.settings.card_bg | default: '#ffffff' }} !important;
+    border: 1px solid {{ section.settings.card_border | default: '#e5e2dd' }} !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    transition: all 0.3s ease !important;
+  }
+
+  .vitared-faq__item[open] {
+    box-shadow: 0 4px 20px rgba(0, 81, 49, 0.05) !important;
+    border-color: {{ section.settings.heading_color | default: '#005131' }} !important;
+  }
+
+  /* Accordion Title / Summary Header */
+  .vitared-faq__summary {
+    padding: 24px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    cursor: pointer !important;
+    list-style: none !important;
+    user-select: none !important;
+  }
+
+  /* Hide default marker in Safari and Chrome */
+  .vitared-faq__summary::-webkit-details-marker {
+    display: none !important;
+  }
+
+  .vitared-faq__question {
+    font-family: 'Canela', serif !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    margin: 0 !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Chevron toggle icon */
+  .vitared-faq__icon {
+    width: 20px !important;
+    height: 20px !important;
+    fill: none !important;
+    stroke: {{ section.settings.heading_color | default: '#005131' }} !important;
+    stroke-width: 2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    transition: transform 0.3s ease !important;
+    flex-shrink: 0 !important;
+    margin-left: 1rem !important;
+  }
+
+  .vitared-faq__item[open] .vitared-faq__icon {
+    transform: rotate(180deg) !important;
+  }
+
+  /* Accordion Answer Content */
+  .vitared-faq__answer {
+    padding: 0 24px 24px 24px !important;
+    font-family: 'Canela', serif !important;
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+    color: {{ section.settings.text_color | default: '#414844' }} !important;
+  }
+
+  .vitared-faq__answer p {
+    margin: 0 0 1rem 0 !important;
+  }
+
+  .vitared-faq__answer p:last-child {
+    margin-bottom: 0 !important;
+  }
+{%- endstyle -%}
+
+<div class="section-{{ section.id }}-padding">
+  <div class="vitared-faq__container">
+    
+    <!-- Title -->
+    {%- if section.settings.heading != blank -%}
+      <h2 class="vitared-faq__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <!-- Accordion Group -->
+    <div class="vitared-faq__list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'faq_item' -%}
+          {%- if block.settings.question != blank and block.settings.answer != blank -%}
+            
+            <details class="vitared-faq__item" {{ block.shopify_attributes }}>
+              <summary class="vitared-faq__summary">
+                <span class="vitared-faq__question">{{ block.settings.question }}</span>
+                <!-- Chevron SVG Icon -->
+                <svg class="vitared-faq__icon" viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div class="vitared-faq__answer">
+                {{ block.settings.answer }}
+              </div>
+            </details>
+
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "VitaRed FAQ Accordion",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Frequently Asked Questions",
+      "label": "Section Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "center",
+      "label": "Heading Alignment"
+    },
+    {
+      "type": "header",
+      "content": "Style Customization"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background Color",
+      "default": "#f6f3ee"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Item Card Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_border",
+      "label": "Item Card Border Color",
+      "default": "#e5e2dd"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Question Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Answer Text Color",
+      "default": "#414844"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64,
+      "label": "Bottom Padding"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "default": "Ask a question here...",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "default": "<p>Provide the answer details here.</p>",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed FAQ Accordion",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are your products clinically tested?",
+            "answer": "<p>Yes, VITARED ingredients are selected based on extensive clinical studies and our final formulations undergo rigorous batch-testing to ensure potency and purity.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can this replace whole fruits and vegetables?",
+            "answer": "<p>While VITARED provides highly concentrated phytonutrients, it is intended to supplement, not replace, a varied diet of whole foods which provide necessary fiber and hydration.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Why use a blend instead of single nutrients?",
+            "answer": "<p>Scientific research shows that nutrients work better together (synergy). The compounds in apples and broccoli, for instance, support each other's bioavailability.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Why does quality matter so much?",
+            "answer": "<p>Lower quality supplements often use synthetic fillers or high-heat processing which can denature vitamins. Our quality standard preserves the \"living\" nature of the ingredients.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

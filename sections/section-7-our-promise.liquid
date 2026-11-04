@@ -1,0 +1,1008 @@
+{% comment %} {%- style -%}
+  @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Manrope:wght@400;500;600;700&display=swap');
+
+  #shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.background_color }} !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .promise-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(72px, 10vw, 132px) 0;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(190, 214, 146, 0.28), transparent 22%),
+      radial-gradient(circle at 86% 14%, rgba(11, 38, 5, 0.12), transparent 20%),
+      radial-gradient(circle at 76% 82%, rgba(255, 255, 255, 0.45), transparent 24%),
+      linear-gradient(180deg, {{ section.settings.background_color }} 0%, {{ section.settings.surface_color }} 100%);
+  }
+
+  .promise-{{ section.id }}::before,
+  .promise-{{ section.id }}::after {
+    content: '';
+    position: absolute;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  .promise-{{ section.id }}::before {
+    inset: 18% auto auto -6%;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(11, 38, 5, 0.08);
+    transform: rotate(18deg);
+  }
+
+  .promise-{{ section.id }}::after {
+    inset: auto -4% 8% auto;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(11, 38, 5, 0.06);
+    transform: rotate(-16deg);
+  }
+
+  .promise-shell-{{ section.id }} {
+    width: min({{ section.settings.content_max_width }}px, calc(100% - 32px));
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .promise-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+
+  .promise-copy-{{ section.id }} {
+    position: relative;
+    color: {{ section.settings.text_color }};
+  }
+
+  .promise-eyebrow-{{ section.id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(11, 38, 5, 0.12);
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(10px);
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    color: {{ section.settings.accent_color }};
+  }
+
+  .promise-title-{{ section.id }} {
+    margin: 0;
+    max-width: 11ch;
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(2.8rem, 6.4vw, 5.6rem);
+    line-height: 0.9;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: {{ section.settings.text_color }};
+  }
+
+  .promise-title-{{ section.id }} .accent {
+    color: {{ section.settings.accent_color }};
+  }
+
+  .promise-summary-{{ section.id }} {
+    margin-top: 20px;
+    max-width: 44rem;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(1rem, 1.15vw, 1.12rem);
+    line-height: 1.9;
+    color: {{ section.settings.body_color }};
+  }
+
+  .promise-summary-{{ section.id }} p {
+    margin: 0 0 16px;
+  }
+
+  .promise-quote-{{ section.id }} {
+    margin-top: 24px;
+    padding: 18px 20px;
+    border-left: 3px solid {{ section.settings.accent_color }};
+    background: rgba(255, 255, 255, 0.36);
+    border-radius: 0 22px 22px 0;
+    font-family: 'Manrope', sans-serif;
+    line-height: 1.75;
+    color: {{ section.settings.text_color }};
+    box-shadow: 0 12px 28px rgba(11, 38, 5, 0.06);
+  }
+
+  .promise-visual-{{ section.id }} {
+    position: relative;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .promise-board-{{ section.id }} {
+    position: relative;
+    width: min(100%, 560px);
+    padding: clamp(22px, 3vw, 34px);
+    border-radius: 34px;
+    border: 1px solid rgba(11, 38, 5, 0.08);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(248, 244, 236, 0.94));
+    box-shadow: 0 30px 70px rgba(11, 38, 5, 0.12);
+    overflow: hidden;
+  }
+
+  .promise-board-{{ section.id }}::before {
+    content: '';
+    position: absolute;
+    inset: -40px -20px auto auto;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(190, 214, 146, 0.36) 0%, transparent 68%);
+    pointer-events: none;
+  }
+
+  .promise-seal-{{ section.id }} {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: {{ section.settings.accent_color }};
+    color: #fff;
+    box-shadow: 0 18px 34px rgba(11, 38, 5, 0.16);
+    font-family: 'Bodoni Moda', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    z-index: 1;
+  }
+
+  .promise-seal-{{ section.id }} span {
+    display: block;
+    transform: translateY(1px);
+  }
+
+  .promise-list-{{ section.id }} {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .promise-item-{{ section.id }} {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+    padding: 14px 16px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(11, 38, 5, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .promise-item-{{ section.id }}::after {
+    content: '';
+    position: absolute;
+    inset: auto -24px -24px auto;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(190, 214, 146, 0.2), transparent 72%);
+    pointer-events: none;
+  }
+
+  .promise-icon-{{ section.id }} {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: {{ section.settings.accent_color }};
+    color: #fff;
+    box-shadow: 0 12px 22px rgba(11, 38, 5, 0.14);
+    flex: 0 0 auto;
+  }
+
+  .promise-icon-{{ section.id }} svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+
+  .promise-item-copy-{{ section.id }} {
+    min-width: 0;
+  }
+
+  .promise-item-title-{{ section.id }} {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: {{ section.settings.text_color }};
+    font-weight: 700;
+  }
+
+  .promise-item-text-{{ section.id }} {
+    margin: 4px 0 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: {{ section.settings.body_color }};
+  }
+
+  .promise-footnote-{{ section.id }} {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(11, 38, 5, 0.06), rgba(190, 214, 146, 0.18));
+    border: 1px solid rgba(11, 38, 5, 0.08);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: {{ section.settings.text_color }};
+  }
+
+  @media (max-width: 989px) {
+    .promise-grid-{{ section.id }} {
+      grid-template-columns: 1fr;
+    }
+
+    .promise-visual-{{ section.id }} {
+      min-height: auto;
+    }
+
+    .promise-title-{{ section.id }} {
+      max-width: 12ch;
+    }
+
+    .promise-board-{{ section.id }} {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .promise-{{ section.id }} {
+      padding: 64px 0;
+    }
+
+    .promise-shell-{{ section.id }} {
+      width: min(100%, calc(100% - 24px));
+    }
+
+    .promise-eyebrow-{{ section.id }} {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+    }
+
+    .promise-title-{{ section.id }} {
+      font-size: clamp(2.2rem, 12vw, 3.8rem);
+    }
+
+    .promise-summary-{{ section.id }} {
+      font-size: 0.98rem;
+    }
+
+    .promise-board-{{ section.id }} {
+      padding: 18px;
+      border-radius: 24px;
+    }
+
+    .promise-seal-{{ section.id }} {
+      top: 16px;
+      right: 16px;
+      width: 74px;
+      height: 74px;
+      font-size: 0.72rem;
+    }
+
+    .promise-item-{{ section.id }} {
+      padding: 12px 14px;
+      grid-template-columns: 38px minmax(0, 1fr);
+      border-radius: 18px;
+    }
+
+    .promise-icon-{{ section.id }} {
+      width: 38px;
+      height: 38px;
+    }
+
+    .promise-item-title-{{ section.id }} {
+      font-size: 0.96rem;
+    }
+
+    .promise-item-text-{{ section.id }} {
+      font-size: 0.88rem;
+    }
+  }
+{%- endstyle -%}
+
+<section class="promise-{{ section.id }}">
+  <div class="promise-shell-{{ section.id }}">
+    <div class="promise-grid-{{ section.id }}">
+      <div class="promise-copy-{{ section.id }}">
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="promise-eyebrow-{{ section.id }}">
+            {{ section.settings.eyebrow }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.title != blank -%}
+          <h2 class="promise-title-{{ section.id }}">
+            {%- if section.settings.title contains 'VITARED' -%}
+              {%- assign title_parts = section.settings.title | split: 'VITARED' -%}
+              {{ title_parts[0] }}<span class="accent">VITARED</span>{{ title_parts[1] }}
+            {%- else -%}
+              {{ section.settings.title }}
+            {%- endif -%}
+          </h2>
+        {%- endif -%}
+
+        <div class="promise-summary-{{ section.id }}">
+          {%- if section.settings.intro_1 != blank -%}
+            <p>{{ section.settings.intro_1 }}</p>
+          {%- endif -%}
+          {%- if section.settings.intro_2 != blank -%}
+            <p>{{ section.settings.intro_2 }}</p>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.quote != blank -%}
+          <div class="promise-quote-{{ section.id }}">{{ section.settings.quote }}</div>
+        {%- endif -%}
+      </div>
+
+      <div class="promise-visual-{{ section.id }}">
+        <div class="promise-board-{{ section.id }}">
+          <div class="promise-seal-{{ section.id }}" aria-hidden="true">
+            <span>Trust</span>
+          </div>
+
+          <ul class="promise-list-{{ section.id }}">
+            {%- for block in section.blocks -%}
+              <li class="promise-item-{{ section.id }}" {{ block.shopify_attributes }}>
+                <div class="promise-icon-{{ section.id }}" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+                <div class="promise-item-copy-{{ section.id }}">
+                  <p class="promise-item-title-{{ section.id }}">{{ block.settings.title }}</p>
+                  {%- if block.settings.text != blank -%}
+                    <p class="promise-item-text-{{ section.id }}">{{ block.settings.text }}</p>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          {%- if section.settings.board_note != blank -%}
+            <div class="promise-footnote-{{ section.id }}">{{ section.settings.board_note }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Section 7 - Our Promise",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Section 7 - Our Promise"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Quality You Can Trust"
+    },
+    {
+      "type": "textarea",
+      "id": "intro_1",
+      "label": "Intro Paragraph 1",
+      "default": "Every bottle of VITARED reflects our commitment to quality from ingredient selection to manufacturing and packaging."
+    },
+    {
+      "type": "textarea",
+      "id": "intro_2",
+      "label": "Intro Paragraph 2",
+      "default": "We believe customers deserve products that are simple, transparent, and made with care."
+    },
+    {
+      "type": "text",
+      "id": "quote",
+      "label": "Quote",
+      "default": "We stand behind the details so the product feels dependable from the first glance to the last use."
+    },
+    {
+      "type": "text",
+      "id": "board_note",
+      "label": "Board Note",
+      "default": "Built to feel clear, dependable, and easy to trust."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#F3EEE7"
+    },
+    {
+      "type": "color",
+      "id": "surface_color",
+      "label": "Surface Gradient Color",
+      "default": "#E8E0D4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Title Color",
+      "default": "#0B2605"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body Color",
+      "default": "#2F3D2A"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#0B2605"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "label": "Maximum Width",
+      "default": 1280
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promise_point",
+      "name": "Promise Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Point Title",
+          "default": "Carefully Selected Ingredients"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Point Text",
+          "default": "Chosen with intention to support a clear, quality-first product experience."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Section 7 - Our Promise",
+      "category": "Product",
+      "blocks": [
+        {
+          "type": "promise_point",
+          "settings": {
+            "title": "Carefully Selected Ingredients",
+            "text": "Chosen with intention to support a clear, quality-first product experience."
+          }
+        },
+        {
+          "type": "promise_point",
+          "settings": {
+            "title": "High Manufacturing Standards",
+            "text": "Produced with rigorous standards designed to keep quality consistent."
+          }
+        },
+        {
+          "type": "promise_point",
+          "settings": {
+            "title": "Secure Packaging",
+            "text": "Packaged to protect the product and preserve confidence from shelf to home."
+          }
+        },
+        {
+          "type": "promise_point",
+          "settings": {
+            "title": "Transparent Labeling",
+            "text": "Clear information that makes it easy to understand what you are choosing."
+          }
+        },
+        {
+          "type": "promise_point",
+          "settings": {
+            "title": "Customer Satisfaction",
+            "text": "Built around the expectation that trust should be visible in every detail."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %} {% endcomment %}
+{%- style -%}
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  .vitared-story-{{ section.id }} {
+    --vs-bg: {{ section.settings.bg_color }};
+    --vs-surface: {{ section.settings.surface_color }};
+    --vs-primary: {{ section.settings.primary_color }};
+    --vs-secondary: {{ section.settings.secondary_color }};
+    --vs-text: {{ section.settings.text_color }};
+    --vs-text-muted: {{ section.settings.muted_text_color }};
+    --vs-border: {{ section.settings.border_color }};
+
+    background: var(--vs-bg);
+    color: var(--vs-text);
+    position: relative;
+    overflow: visible;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  .vitared-story-{{ section.id }} .vs-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 80px;
+    box-sizing: border-box;
+  }
+
+  .vitared-story-{{ section.id }} .vs-eyebrow {
+    margin: 0 0 40px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font: 700 12px/1 'DM Sans', sans-serif;
+    color: var(--vs-secondary);
+    display: block;
+  }
+
+  .vitared-story-{{ section.id }} .vs-title {
+    margin: 0 0 40px;
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--vs-primary);
+  }
+
+  .vitared-story-{{ section.id }} .vs-title-lg {
+    font-size: clamp(48px, 8vw, 110px);
+  }
+
+  .vitared-story-{{ section.id }} .vs-copy {
+    margin: 0 0 64px;
+    font: 300 20px/1.8 'DM Sans', sans-serif;
+    color: var(--vs-text-muted);
+    max-width: 448px;
+  }
+
+  .vitared-story-{{ section.id }} .vs-copy p {
+    margin: 0 0 1.5em;
+  }
+  
+  .vitared-story-{{ section.id }} .vs-copy p:last-child {
+    margin-bottom: 0;
+  }
+
+  .vitared-story-{{ section.id }} .vs-section {
+    margin-top: 0;
+  }
+
+  .vitared-story-{{ section.id }} .vs-why-layout {
+    min-height: min(90vh, 900px);
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .vitared-story-{{ section.id }} .vs-why-copy {
+    position: relative;
+    z-index: 2;
+  }
+
+  .vitared-story-{{ section.id }} .vs-why-image-shell {
+    position: relative;
+    height: 900px;
+    overflow: visible;
+  }
+
+  .vitared-story-{{ section.id }} .vs-why-image-frame {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    background: var(--vs-surface);
+  }
+
+  .vitared-story-{{ section.id }} .vs-why-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.05);
+    transition: transform 5s cubic-bezier(0.16, 1, 0.3, 1);
+    display: block;
+  }
+
+  .vitared-story-{{ section.id }} .vs-why-image-frame:hover .vs-why-image {
+    transform: scale(1);
+  }
+
+  .vitared-story-{{ section.id }} .vs-why-note {
+    position: absolute;
+    right: 48px;
+    bottom: -48px;
+    width: 320px;
+    border-radius: 16px;
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(252, 249, 244, 0.8);
+    backdrop-filter: blur(40px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    z-index: 10;
+  }
+
+  .vitared-story-{{ section.id }} .vs-why-note-label {
+    margin: 0 0 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font: 700 10px/1 'DM Sans', sans-serif;
+    color: var(--vs-secondary);
+  }
+
+  .vitared-story-{{ section.id }} .vs-why-note-text {
+    margin: 0;
+    font: 500 16px/1.7 'DM Sans', sans-serif;
+    font-style: italic;
+    color: var(--vs-primary);
+  }
+
+  .vitared-story-{{ section.id }} .vs-scroll-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    text-decoration: none;
+    color: var(--vs-primary);
+  }
+
+  .vitared-story-{{ section.id }} .vs-scroll-circle {
+    width: 64px;
+    height: 64px;
+    border: 1px solid color-mix(in srgb, var(--vs-primary) 20%, transparent);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--vs-primary);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.7s cubic-bezier(0.16, 1, 0.3, 1), color 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .vitared-story-{{ section.id }} .vs-scroll-circle svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    fill: none;
+  }
+
+  .vitared-story-{{ section.id }} .vs-scroll-label {
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font: 600 13px/1 'DM Sans', sans-serif;
+  }
+
+  .vitared-story-{{ section.id }} .vs-scroll-cta:hover .vs-scroll-circle {
+    transform: scale(1.1);
+    background-color: var(--vs-primary);
+    color: #ffffff;
+  }
+
+  .vitared-story-{{ section.id }} .vs-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .vitared-story-{{ section.id }}.is-visible .vs-reveal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 1080px) {
+    .vitared-story-{{ section.id }} .vs-container {
+      padding: 0 40px;
+    }
+    .vitared-story-{{ section.id }} .vs-why-layout {
+      grid-template-columns: 1fr;
+      gap: 48px;
+      min-height: auto;
+    }
+    .vitared-story-{{ section.id }} .vs-why-image-shell {
+      height: 600px;
+    }
+    .vitared-story-{{ section.id }} .vs-why-note {
+      right: 24px;
+      bottom: -24px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .vitared-story-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top | times: 0.7 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.7 }}px;
+    }
+    .vitared-story-{{ section.id }} .vs-container {
+      padding: 0 24px;
+    }
+    .vitared-story-{{ section.id }} .vs-why-image-shell {
+      height: 400px;
+    }
+    .vitared-story-{{ section.id }} .vs-why-note {
+      display: none !important;
+    }
+  }
+{%- endstyle -%}
+
+<section class="vitared-story-{{ section.id }}" id="vitared-story-{{ section.id }}">
+  <div class="vs-container">
+    <div class="vs-section vs-reveal">
+      <div class="vs-why-layout">
+        <div class="vs-why-copy">
+          {% if section.settings.why_kicker != blank %}
+            <span class="vs-eyebrow">{{ section.settings.why_kicker }}</span>
+          {% endif %}
+          <h2 class="vs-title vs-title-lg">{{ section.settings.why_heading }}</h2>
+          <div class="vs-copy">{{ section.settings.why_text }}</div>
+          {% if section.settings.why_cta_label != blank and section.settings.why_cta_link != blank %}
+            <a class="vs-scroll-cta" href="{{ section.settings.why_cta_link }}">
+              <span class="vs-scroll-circle">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+              <span class="vs-scroll-label">{{ section.settings.why_cta_label }}</span>
+            </a>
+          {% endif %}
+        </div>
+
+        <div class="vs-why-image-shell">
+          <div class="vs-why-image-frame">
+            {% if section.settings.why_image != blank %}
+              <img
+                class="vs-why-image"
+                src="{{ section.settings.why_image | image_url: width: 1800 }}"
+                alt="{{ section.settings.why_image_alt | escape }}"
+                loading="lazy"
+                width="{{ section.settings.why_image.width }}"
+                height="{{ section.settings.why_image.height }}"
+              >
+            {% else %}
+              <img
+                class="vs-why-image"
+                src="https://cdn.shopify.com/s/files/1/1025/5925/2815/files/product-img_256x256.png?v=1783413715"
+                alt="{{ section.settings.why_image_alt | escape }}"
+                loading="lazy"
+                width="256"
+                height="256"
+              >
+            {% endif %}
+          </div>
+
+          {% if section.settings.why_note_label != blank or section.settings.why_note_text != blank %}
+            <div class="vs-why-note">
+              {% if section.settings.why_note_label != blank %}
+                <p class="vs-why-note-label">{{ section.settings.why_note_label }}</p>
+              {% endif %}
+              {% if section.settings.why_note_text != blank %}
+                <p class="vs-why-note-text">{{ section.settings.why_note_text }}</p>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    function initSection(sectionEl) {
+      if (!sectionEl) return;
+
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              sectionEl.classList.add('is-visible');
+              io.unobserve(sectionEl);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -80px 0px' });
+
+        io.observe(sectionEl);
+      } else {
+        sectionEl.classList.add('is-visible');
+      }
+    }
+
+    function boot() {
+      initSection(document.getElementById('vitared-story-{{ section.id }}'));
+    }
+
+    document.addEventListener('DOMContentLoaded', boot);
+    document.addEventListener('shopify:section:load', function(e) {
+      if (e.target.id === 'shopify-section-{{ section.id }}') {
+        initSection(e.target.querySelector('.vitared-story-{{ section.id }}'));
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Why VITARED",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section 2 - Why VITARED"
+    },
+    {
+      "type": "text",
+      "id": "why_kicker",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "why_heading",
+      "label": "Heading",
+      "default": "Why Thousands Choose VITARED"
+    },
+    {
+      "type": "richtext",
+      "id": "why_text",
+      "label": "Description",
+      "default": "<p>Healthy habits begin with small, consistent choices. VITARED was created to make supporting your daily nutrition simple, convenient, and trustworthy.</p><p>Every capsule contains a carefully selected blend of premium fruit and vegetable ingredients, developed to complement a balanced diet and not replace it.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "why_image",
+      "label": "Section 2 image"
+    },
+    {
+      "type": "text",
+      "id": "why_image_alt",
+      "label": "Section 2 image alt text",
+      "default": "Cinematic shot of herbs and supplement bottles"
+    },
+    {
+      "type": "text",
+      "id": "why_note_label",
+      "label": "Floating note label",
+      "default": "Note 01"
+    },
+    {
+      "type": "textarea",
+      "id": "why_note_text",
+      "label": "Floating note text"
+    },
+    {
+      "type": "text",
+      "id": "why_cta_label",
+      "label": "Section 2 CTA label",
+      "default": "The Collection"
+    },
+    {
+      "type": "url",
+      "id": "why_cta_link",
+      "label": "Section 2 CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Style Settings"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#fcf9f4"
+    },
+    {
+      "type": "color",
+      "id": "surface_color",
+      "label": "Surface color",
+      "default": "#f0ede9"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Primary color",
+      "default": "#003820"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "label": "Secondary color",
+      "default": "#006d43"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#1c1c19"
+    },
+    {
+      "type": "color",
+      "id": "muted_text_color",
+      "label": "Muted text color",
+      "default": "#404942"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#bfc9c0"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 180,
+      "step": 10,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 180,
+      "step": 10,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 90
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Why VITARED",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

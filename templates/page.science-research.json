@@ -1,0 +1,259 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {
+            "text_color": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "vitared_science_hero_UmYAb8": {
+      "type": "vitared-science-hero",
+      "name": "VitaRed Science Hero",
+      "settings": {
+        "tag": "",
+        "heading": "<strong>Rooted in Nature. Guided by Science.</strong>",
+        "subtitle": "At Centum Vita, we believe informed choices begin with reliable information. Our approach combines carefully selected ingredients, thoughtful formulations, and a commitment to quality and transparency.\n\nFrom plant-based nutrition to brain and focus support and hair and scalp care, we aim to create products that complement your everyday wellness routine.",
+        "show_scroll_indicator": true,
+        "heading_color": "#005131",
+        "subtitle_color": "#414844",
+        "tag_bg_color": "#e0e3e5",
+        "tag_text_color": "#191c1e"
+      }
+    },
+    "vitared_bioavailability_YUMm93": {
+      "type": "vitared-bioavailability",
+      "name": "VitaRed Bioavailability",
+      "settings": {
+        "left_heading": "<strong>Our Philosophy</strong>",
+        "left_text": "Wellness is built through consistent habits and informed choices. We believe that thoughtfully formulated products can complement a balanced diet, an active lifestyle, and a consistent personal-care routine.\n\nOur products are developed with a focus on ingredient selection, quality, and responsible formulation. We are committed to sharing clear information about our products without making exaggerated health claims.",
+        "show_spinner": true,
+        "metric1_val": "12+",
+        "metric1_lbl": "WHOLE-FOOD INGREDIENTS",
+        "metric2_val": "3",
+        "metric2_lbl": "Wellness Product Categories",
+        "metric3_val": "Zero",
+        "metric3_lbl": "SYNTHETIC FILLERS",
+        "right_icon": "Better",
+        "right_heading": "Health authorities encourage eating a variety of fruits and vegetables as part of a healthy diet. They provide important nutrients such as:",
+        "right_text": "Vitamins\nMinerals\nDietary fiber\nNaturally occurring antioxidants\nPlant compounds (phytonutrients)",
+        "right_bg_icon": "dns",
+        "section_bg": "",
+        "left_card_bg": "#ffffff",
+        "left_card_border": "#ebe8e3",
+        "left_heading_color": "#005131",
+        "left_text_color": "#414844",
+        "right_card_bg": "#005131",
+        "right_card_text": "#ffffff",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "vitared_phyto_anatomy_CKMc8N": {
+      "type": "vitared-phyto-anatomy",
+      "blocks": {
+        "ingredient_bpEpdB": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/OurCommitmentto_Quality.jpg",
+            "default_image_url": "",
+            "badge": "",
+            "heading": "Our Commitment to Quality",
+            "subheading": "Quality is central to everything we do.",
+            "description": "We carefully select ingredients and prioritize consistent manufacturing practices to help maintain product quality, safety, and integrity.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "ingredient_LakqbV": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/support-health-lifystyle.jpg",
+            "default_image_url": "",
+            "badge": "",
+            "heading": "Supporting Everyday Wellness",
+            "subheading": "Wellness is more than a supplement.",
+            "description": "A healthy lifestyle includes balanced nutrition, regular physical activity, adequate sleep, hydration, and personal care. Our products are designed to complement these habits, not replace them.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "ingredient_PjcrBb": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/Manufacturing-Standards.jpg",
+            "default_image_url": "",
+            "badge": "",
+            "heading": "Responsible Formulation",
+            "subheading": "Thoughtful ingredients. Clear information.",
+            "description": "We focus on selecting ingredients suited to each product's purpose, whether it's nutritional support, brain and focus support, or hair and scalp care. We aim to provide clear product information so customers can make informed choices.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "ingredient_3gGrm8": {
+          "type": "ingredient",
+          "settings": {
+            "image": "shopify://shop_images/science_and_research_image_4.png",
+            "default_image_url": "",
+            "badge": "",
+            "heading": "Transparency Matters",
+            "subheading": "We believe trust begins with honesty.",
+            "description": "We provide ingredient lists, product directions, and other relevant information to help customers understand what they're using. We also distinguish between research on individual ingredients and clinical evidence for finished products.",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "ingredient_bpEpdB",
+        "ingredient_LakqbV",
+        "ingredient_PjcrBb",
+        "ingredient_3gGrm8"
+      ],
+      "name": "VitaRed Phyto-Anatomy",
+      "settings": {
+        "heading": "Understanding the Science Behind Our Products&nbsp;",
+        "subtitle": "Every ingredient has a purpose. We focus on ingredient selection, formulation, and quality while recognizing that scientific evidence varies depending on the ingredient, its dosage, and the finished product.",
+        "section_bg": "#f0ede9",
+        "heading_color": "#005131",
+        "card_bg": "#ffffff",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "vitared_faq_y9GcGF": {
+      "type": "vitared-faq",
+      "blocks": {
+        "faq_item_MB9PXn": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are Centum Vita products clinically tested?",
+            "answer": "<p>Scientific research on individual ingredients may exist, but this does not necessarily mean the finished product has been clinically tested. We aim to communicate clearly about the available evidence and avoid making unsupported claims.</p>"
+          }
+        },
+        "faq_item_DnRCUw": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do Centum Vita products replace a healthy lifestyle?",
+            "answer": "<p>No. Our products are intended to complement everyday wellness habits. Dietary supplements should not replace a balanced diet, and topical products should be used as directed.</p>"
+          }
+        },
+        "faq_item_crqFXB": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Why is ingredient research important?",
+            "answer": "<p>Ingredient research helps us understand the properties, potential benefits, and limitations of the ingredients used in our formulations. It also helps us make informed decisions about product development and communicate responsibly.</p>"
+          }
+        },
+        "faq_item_U8QVkh": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How does Centum Vita approach product quality?",
+            "answer": "<p>We prioritize carefully selected ingredients, consistent manufacturing practices, appropriate packaging, and clear labeling. These measures help support product quality and consistency.</p>"
+          }
+        },
+        "faq_item_NTmwxM": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Does scientific research guarantee results?",
+            "answer": "<p>No. Research findings do not guarantee that every individual will experience the same results. Outcomes can vary depending on individual circumstances, product use, and other factors.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_MB9PXn",
+        "faq_item_DnRCUw",
+        "faq_item_crqFXB",
+        "faq_item_U8QVkh",
+        "faq_item_NTmwxM"
+      ],
+      "name": "VitaRed FAQ Accordion",
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "heading_alignment": "center",
+        "section_bg": "#f6f3ee",
+        "card_bg": "#ffffff",
+        "card_border": "#e5e2dd",
+        "heading_color": "#005131",
+        "text_color": "#414844",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "vitared_story_cyXbiY": {
+      "type": "vitared-story",
+      "name": "VitaRed Story",
+      "settings": {
+        "heading": "<strong>Our Promise</strong>",
+        "heading_alignment": "left",
+        "text": "<p>At <strong>Centum Vita</strong>, we are committed to developing thoughtfully formulated products with an emphasis on quality, transparency, and responsible communication.</p><p>We believe trust is built by sharing honest information, respecting scientific evidence, and helping customers make informed choices about their everyday wellness.</p><p><strong>Rooted in Nature. Guided by Science.</strong></p>",
+        "color_scheme": "scheme-1",
+        "bg_color": "",
+        "text_color": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "vitared_science_hero_UmYAb8",
+    "vitared_bioavailability_YUMm93",
+    "vitared_phyto_anatomy_CKMc8N",
+    "vitared_faq_y9GcGF",
+    "vitared_story_cyXbiY"
+  ]
+}

@@ -1,0 +1,505 @@
+{%- style -%}
+  /* ===== VitaRed Contact Section ===== */
+
+  .vitared-contact-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-contact-section {
+      padding: 0 5rem;
+    }
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  {%- if section.settings.bg_color != blank -%}
+    .section-{{ section.id }}-padding {
+      background-color: {{ section.settings.bg_color }} !important;
+    }
+  {%- endif -%}
+
+  /* Page Heading */
+  .vitared-contact-section__page-heading {
+    font-family: 'Canela', serif !important;
+    font-size: 36px !important;
+    font-weight: 400 !important;
+    text-align: center !important;
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    margin: 0 0 0.5rem 0 !important;
+    line-height: 1.2 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-contact-section__page-heading {
+      font-size: 48px !important;
+    }
+  }
+
+  .vitared-contact-section__page-subtitle {
+    font-family: 'Canela', serif !important;
+    font-size: 18px !important;
+    text-align: center !important;
+    color: #3f4942 !important;
+    margin: 0 0 3rem 0 !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Cards Row */
+  .vitared-contact-section__row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+
+  @media screen and (max-width: 749px) {
+    .vitared-contact-section__row {
+      flex-direction: column !important;
+      flex-wrap: wrap !important;
+    }
+  }
+
+  /* Individual Card */
+  .vitared-contact-section__card {
+    width: 100% !important;
+    padding: 10px 0 0 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    align-items: flex-start !important;
+  }
+
+  /* Card Heading */
+  .vitared-contact-section__card-heading {
+    width: 100% !important;
+    text-align: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .vitared-contact-section__card-heading p {
+    font-family: 'Canela', serif !important;
+    font-size: 24px !important;
+    font-weight: 600 !important;
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    margin: 0 !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Card Body Text */
+  .vitared-contact-section__card-body {
+    width: 100% !important;
+    text-align: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .vitared-contact-section__card-body p {
+    font-family: 'Canela', serif !important;
+    font-size: 18px !important;
+    line-height: 1.7 !important;
+    color: #1c1c19 !important;
+    margin: 0 !important;
+  }
+
+  .vitared-contact-section__card-body a {
+    font-family: 'Canela', serif !important;
+    font-size: 18px !important;
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+  }
+
+  .vitared-contact-section__card-body a:hover {
+    opacity: 0.7 !important;
+  }
+
+  /* ===== Contact Form ===== */
+  .vitared-contact-section__form-wrapper {
+    max-width: 700px !important;
+    margin: 3rem auto 0 !important;
+    background: {{ section.settings.form_bg_color | default: '#f6f3ee' }} !important;
+    border-radius: 16px !important;
+    padding: 2.5rem 1.5rem !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-contact-section__form-wrapper {
+      padding: 3.5rem 3rem !important;
+    }
+  }
+
+  .vitared-contact-section__form-heading {
+    font-family: 'Canela', serif !important;
+    font-size: 28px !important;
+    text-align: center !important;
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    margin: 0 0 0.75rem 0 !important;
+    line-height: 1.3 !important;
+    font-weight: 400 !important;
+  }
+
+  .vitared-contact-section__form-subtitle {
+    font-family: 'Canela', serif !important;
+    font-size: 16px !important;
+    text-align: center !important;
+    color: #3f4942 !important;
+    margin: 0 0 2rem 0 !important;
+    line-height: 1.6 !important;
+  }
+
+  .vitared-contact-section__form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.25rem !important;
+  }
+
+  .vitared-contact-section__form-row {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-contact-section__form-row {
+      grid-template-columns: 1fr 1fr !important;
+    }
+  }
+
+  .vitared-contact-section__input,
+  .vitared-contact-section__textarea {
+    font-family: 'Canela', serif !important;
+    font-size: 16px !important;
+    padding: 14px 18px !important;
+    border: 1px solid #e5e2dd !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    color: #1c1c19 !important;
+    width: 100% !important;
+    outline: none !important;
+    transition: border-color 0.3s ease !important;
+    box-sizing: border-box !important;
+  }
+
+  .vitared-contact-section__input:focus,
+  .vitared-contact-section__textarea:focus {
+    border-color: {{ section.settings.heading_color | default: '#005131' }} !important;
+  }
+
+  .vitared-contact-section__input::placeholder,
+  .vitared-contact-section__textarea::placeholder {
+    color: #6f7a71 !important;
+  }
+
+  .vitared-contact-section__textarea {
+    min-height: 140px !important;
+    resize: vertical !important;
+  }
+
+  .vitared-contact-section__submit {
+    font-family: 'Canela', serif !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.05rem !important;
+    text-transform: uppercase !important;
+    padding: 1.25rem 3rem !important;
+    border: none !important;
+    border-radius: 50px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    text-align: center !important;
+    display: block !important;
+    margin: 0.5rem auto 0 !important;
+    background-color: {{ section.settings.btn_bg_color | default: '#005131' }} !important;
+    color: {{ section.settings.btn_text_color | default: '#ffffff' }} !important;
+  }
+
+  .vitared-contact-section__submit:hover {
+    opacity: 0.9 !important;
+    transform: translateY(-2px) !important;
+  }
+
+  .vitared-contact-section__success {
+    text-align: center !important;
+    color: #005131 !important;
+    font-family: 'Canela', serif !important;
+    font-size: 18px !important;
+  }
+
+  .vitared-contact-section__error {
+    text-align: center !important;
+    color: #ba1a1a !important;
+    font-family: 'Canela', serif !important;
+    font-size: 16px !important;
+  }
+{%- endstyle -%}
+
+<div class="section-{{ section.id }}-padding">
+  <div class="vitared-contact-section">
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="vitared-contact-section__page-heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.subtitle != blank -%}
+      <p class="vitared-contact-section__page-subtitle">{{ section.settings.subtitle }}</p>
+    {%- endif -%}
+
+    <!-- Contact Info Cards Row -->
+    <div class="vitared-contact-section__row">
+
+      <!-- Email Card -->
+      {%- if section.settings.email != blank -%}
+        <div class="vitared-contact-section__card">
+          <div class="vitared-contact-section__card-heading">
+            <p><strong>{{ section.settings.email_heading | default: 'Email Us' }}</strong></p>
+          </div>
+          <div class="vitared-contact-section__card-body">
+            <p>{{ section.settings.email_description | default: 'For general inquiries, product information, or order support:' }} <a href="mailto:{{ section.settings.email }}" title="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></p>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Phone Card -->
+      {%- if section.settings.phone != blank -%}
+        <div class="vitared-contact-section__card">
+          <div class="vitared-contact-section__card-heading">
+            <p><strong>{{ section.settings.phone_heading | default: 'Call Us' }}</strong></p>
+          </div>
+          <div class="vitared-contact-section__card-body">
+            <p>{{ section.settings.phone_hours | default: 'Monday – Friday' }}<br>{{ section.settings.phone_times | default: '9:00 AM – 6:00 PM (EST)' }}<br><a href="tel:{{ section.settings.phone }}">{{ section.settings.phone }}</a></p>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Address Card -->
+      {%- if section.settings.address != blank -%}
+        <div class="vitared-contact-section__card">
+          <div class="vitared-contact-section__card-heading">
+            <p><strong>{{ section.settings.address_heading | default: 'Business Address' }}</strong></p>
+          </div>
+          <div class="vitared-contact-section__card-body">
+            <p>{{ section.settings.address }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    <!-- Contact Form -->
+    {%- if section.settings.show_form -%}
+      <div class="vitared-contact-section__form-wrapper">
+        <h3 class="vitared-contact-section__form-heading">{{ section.settings.form_heading | default: 'Send Us a Message' }}</h3>
+        <p class="vitared-contact-section__form-subtitle">{{ section.settings.form_subtitle | default: 'Have a question? Fill out the form below, and our team will get back to you as soon as possible.' }}</p>
+
+        {%- form 'contact', class: 'vitared-contact-section__form' -%}
+
+          {%- if form.posted_successfully? -%}
+            <p class="vitared-contact-section__success">Thank you for reaching out! We'll get back to you shortly.</p>
+          {%- endif -%}
+
+          {%- if form.errors -%}
+            <p class="vitared-contact-section__error">{{ form.errors | default_errors }}</p>
+          {%- endif -%}
+
+          <div class="vitared-contact-section__form-row">
+            <input class="vitared-contact-section__input" type="text" name="contact[name]" placeholder="Your Name" required>
+            <input class="vitared-contact-section__input" type="email" name="contact[email]" placeholder="Your Email" required>
+          </div>
+
+          <input class="vitared-contact-section__input" type="text" name="contact[subject]" placeholder="Subject">
+
+          <textarea class="vitared-contact-section__textarea" name="contact[body]" placeholder="Your Message" required></textarea>
+
+          <button class="vitared-contact-section__submit" type="submit">Send Message</button>
+
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "VitaRed Contact",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Get in Touch",
+      "label": "Heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "header",
+      "content": "Email"
+    },
+    {
+      "type": "text",
+      "id": "email_heading",
+      "default": "Email Us",
+      "label": "Email Card Heading"
+    },
+    {
+      "type": "text",
+      "id": "email_description",
+      "default": "For general inquiries, product information, or order support:",
+      "label": "Email Description"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "default": "support@vitared.com",
+      "label": "Email Address"
+    },
+    {
+      "type": "header",
+      "content": "Phone"
+    },
+    {
+      "type": "text",
+      "id": "phone_heading",
+      "default": "Call Us",
+      "label": "Phone Card Heading"
+    },
+    {
+      "type": "text",
+      "id": "phone_hours",
+      "default": "Monday – Friday",
+      "label": "Phone Days"
+    },
+    {
+      "type": "text",
+      "id": "phone_times",
+      "default": "9:00 AM – 6:00 PM (EST)",
+      "label": "Phone Times"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "default": "+1 (XXX) XXX-XXXX",
+      "label": "Phone Number"
+    },
+    {
+      "type": "header",
+      "content": "Address"
+    },
+    {
+      "type": "text",
+      "id": "address_heading",
+      "default": "Business Address",
+      "label": "Address Card Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "address",
+      "default": "VITARED 123 Wellness Avenue Austin, Texas 78701 United States",
+      "label": "Business Address"
+    },
+    {
+      "type": "header",
+      "content": "Contact Form"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_form",
+      "default": true,
+      "label": "Show Contact Form"
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "default": "Send Us a Message",
+      "label": "Form Heading"
+    },
+    {
+      "type": "text",
+      "id": "form_subtitle",
+      "default": "Have a question? Fill out the form below, and our team will get back to you as soon as possible.",
+      "label": "Form Subtitle"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background Color"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "form_bg_color",
+      "label": "Form Background",
+      "default": "#f6f3ee"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button Background",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Bottom Padding"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Contact"
+    }
+  ]
+}
+{% endschema %}

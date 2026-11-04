@@ -1,0 +1,449 @@
+{%- style -%}
+  /* ===== Phyto-Anatomy Section ===== */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    background-color: {{ section.settings.section_bg | default: '#f0ede9' }} !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .vitared-phyto__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-phyto__container {
+      padding: 0 5rem;
+    }
+  }
+
+  .vitared-phyto__header {
+    margin-bottom: 3rem !important;
+  }
+
+  .vitared-phyto__heading {
+    font-family: 'Canela', serif !important;
+    font-size: 32px !important;
+    font-weight: 400 !important;
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    margin: 0 0 0.5rem 0 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-phyto__heading {
+      font-size: 48px !important;
+    }
+  }
+
+  .vitared-phyto__subtitle {
+    font-family: 'Canela', serif !important;
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+    color: #414844 !important;
+    margin: 0 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-phyto__subtitle {
+      font-size: 18px !important;
+    }
+  }
+
+  /* Horizontal Slider */
+  .vitared-phyto__slider {
+    display: flex !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    gap: 2rem !important;
+    padding-bottom: 2rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    margin-left: -2rem !important;
+    margin-right: -2rem !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-phyto__slider {
+      padding-left: 5rem !important;
+      padding-right: 5rem !important;
+      margin-left: -5rem !important;
+      margin-right: -5rem !important;
+    }
+  }
+
+  /* Hide scrollbar utility */
+  .vitared-phyto__slider::-webkit-scrollbar {
+    display: none !important;
+  }
+  .vitared-phyto__slider {
+    -ms-overflow-style: none !important;  /* IE and Edge */
+    scrollbar-width: none !important;  /* Firefox */
+  }
+
+  /* Ingredient Card */
+  .vitared-phyto__card {
+    flex: 0 0 320px !important;
+    scroll-snap-align: start !important;
+    background-color: {{ section.settings.card_bg | default: '#ffffff' }} !important;
+    border-radius: 32px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(193, 200, 195, 0.3) !important;
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s ease !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vitared-phyto__card {
+      flex: 0 0 450px !important;
+    }
+  }
+
+  .vitared-phyto__card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 10px 30px -10px rgba(0, 81, 49, 0.1) !important;
+  }
+
+  /* Image block */
+  .vitared-phyto__image-wrapper {
+    position: relative !important;
+    aspect-ratio: 4/5 !important;
+    overflow: hidden !important;
+  }
+
+  .vitared-phyto__img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    transition: transform 0.7s cubic-bezier(0.2, 0, 0, 1) !important;
+  }
+
+  .vitared-phyto__card:hover .vitared-phyto__img {
+    transform: scale(1.05) !important;
+  }
+
+  /* Badge Overlay */
+  .vitared-phyto__badge {
+    position: absolute !important;
+    top: 1.5rem !important;
+    right: 1.5rem !important;
+    background-color: rgba(250, 249, 247, 0.9) !important;
+    backdrop-filter: blur(8px) !important;
+    padding: 6px 14px !important;
+    border-radius: 50px !important;
+    font-family: 'Canela', serif !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    border: 1px solid rgba(0, 81, 49, 0.15) !important;
+    z-index: 10 !important;
+  }
+
+  /* Details Panel */
+  .vitared-phyto__details {
+    padding: 2rem !important;
+  }
+
+  .vitared-phyto__card-title {
+    font-family: 'Canela', serif !important;
+    font-size: 24px !important;
+    font-weight: 500 !important;
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    margin: 0 0 0.25rem 0 !important;
+  }
+
+  .vitared-phyto__card-botanical {
+    font-family: 'Canela', serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    color: #5c5f61 !important;
+    margin: 0 0 1rem 0 !important;
+  }
+
+  .vitared-phyto__card-desc {
+    font-family: 'Canela', serif !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    color: #414844 !important;
+    margin: 0 0 1.5rem 0 !important;
+    min-height: 72px !important; /* Visual alignment */
+  }
+
+  /* View Study Link */
+  .vitared-phyto__link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-family: 'Canela', serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    color: {{ section.settings.heading_color | default: '#005131' }} !important;
+    text-decoration: none !important;
+    transition: opacity 0.3s ease !important;
+  }
+
+  .vitared-phyto__link:hover {
+    opacity: 0.7 !important;
+  }
+
+  .vitared-phyto__link-arrow {
+    font-size: 16px !important;
+    transition: transform 0.3s ease !important;
+  }
+
+  .vitared-phyto__link:hover .vitared-phyto__link-arrow {
+    transform: translateX(4px) !important;
+  }
+{%- endstyle -%}
+
+<div class="section-{{ section.id }}-padding">
+  <div class="vitared-phyto__container">
+    
+    <!-- Section Title -->
+    <div class="vitared-phyto__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="vitared-phyto__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subtitle != blank -%}
+        <p class="vitared-phyto__subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    <!-- Slideway Wrapper -->
+    <div class="vitared-phyto__slider">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'ingredient' -%}
+          <div class="vitared-phyto__card" {{ block.shopify_attributes }}>
+            
+            <!-- Image Panel -->
+            <div class="vitared-phyto__image-wrapper">
+              
+              {%- if block.settings.badge != blank -%}
+                <span class="vitared-phyto__badge">{{ block.settings.badge }}</span>
+              {%- endif -%}
+
+              {%- if block.settings.image != blank -%}
+                <img
+                  class="vitared-phyto__img"
+                  src="{{ block.settings.image | image_url: width: 800 }}"
+                  alt="{{ block.settings.heading | escape }}"
+                  loading="lazy"
+                  width="450"
+                  height="560"
+                >
+              {%- else -%}
+                {%- if block.settings.default_image_url != blank -%}
+                  {% # theme-check-disable RemoteAsset %}
+                  <img
+                    class="vitared-phyto__img"
+                    src="{{ block.settings.default_image_url }}"
+                    alt="{{ block.settings.heading | escape }}"
+                    loading="lazy"
+                    width="450"
+                    height="560"
+                  >
+                  {% # theme-check-enable RemoteAsset %}
+                {%- else -%}
+                  <div class="vitared-phyto__img" style="background-color: #e5e2dd; width:100%; height:100%;"></div>
+                {%- endif -%}
+              {%- endif -%}
+
+            </div>
+
+            <!-- Details Block -->
+            <div class="vitared-phyto__details">
+              {%- if block.settings.heading != blank -%}
+                <h4 class="vitared-phyto__card-title">{{ block.settings.heading }}</h4>
+              {%- endif -%}
+
+              {%- if block.settings.subheading != blank -%}
+                <p class="vitared-phyto__card-botanical">{{ block.settings.subheading }}</p>
+              {%- endif -%}
+
+              {%- if block.settings.description != blank -%}
+                <p class="vitared-phyto__card-desc">{{ block.settings.description }}</p>
+              {%- endif -%}
+
+              {%- if block.settings.link_text != blank -%}
+                <a class="vitared-phyto__link" href="{{ block.settings.link_url | default: '#' }}">
+                  <span>{{ block.settings.link_text }}</span>
+                  <span class="material-symbols-outlined vitared-phyto__link-arrow">arrow_forward</span>
+                </a>
+              {%- endif -%}
+            </div>
+
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "VitaRed Phyto-Anatomy",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Phyto-Anatomy",
+      "label": "Section Heading"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Exploring the active compounds that drive our formulas.",
+      "label": "Section Subtitle"
+    },
+    {
+      "type": "header",
+      "content": "Style Customization"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background Color",
+      "default": "#f0ede9"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64,
+      "label": "Bottom Padding"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Ingredient Image"
+        },
+        {
+          "type": "text",
+          "id": "default_image_url",
+          "label": "Default Image URL (Fallback)"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "default": "Adaptogen",
+          "label": "Badge (e.g. Nootropic)"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Ingredient Name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "default": "Botanical Name",
+          "label": "Subheading / Botanical Name"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "default": "Ingredient scientific description and metrics.",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "default": "VIEW STUDY DATA",
+          "label": "Link Text"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Phyto-Anatomy",
+      "blocks": [
+        {
+          "type": "ingredient",
+          "settings": {
+            "badge": "Adaptogen",
+            "heading": "KSM-66® Ashwagandha",
+            "subheading": "Withania Somnifera",
+            "description": "Standardized to 5% withanolides, clinically shown to reduce serum cortisol by 27% while enhancing neurological resilience.",
+            "default_image_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuCipYt0jUuSbW4gHsx_ceIVcG-icVoPV7_NAfHX2VU4GtSxBdrOjVrBSPnOaSuXLDDZO3NKnc0boP9jdZ6isCuYJRC3cC9pxATM9twgMCN-NluR4mlICMvZkOx-cvVDb5A4hVij_4KXRrn8_Sl2yLspvqFH90CGmKWEreIY0qCR1_GnVZaFIfOyzziGxHeqQXtxpG1js4C8RYscaw8aCzVE_HNvmknNzIKNorLPMCnwEo3E8TCmP871SmMedTTXFw1HVRGV8CO6qvPp"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "badge": "Antioxidant",
+            "heading": "C3 Curcumin Complex",
+            "subheading": "Curcuma Longa",
+            "description": "Enhanced with BioPerine® for 2000% better bioavailability. Regulates inflammatory pathways at the genomic level.",
+            "default_image_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuDcnoIJ4UA_dCg5gnyIdrR-67uP8Ip7vOsjVqv8jBlz3wf5EK_1FUf775yMDC1DMtrNKb7DZk277Co3O3Y0Qr5MCtEBS3rndDKlC137VHiOVO8WCiteuLvfcpBmfp2HlOhgBiKsyNlxPUmI8mspP5929q2lk_VsJlztIF8_2eqHciPtJHaAKSbuaYrwk7yJvjbs7b6kVo1p12i79KzRoa6cRNYK1edMUHG3qMAvyYmQECzGyx-R-Mp0NuZiDMftRUfPcL7pT-eaTvmw"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "badge": "Nootropic",
+            "heading": "Lion’s Mane 10:1",
+            "subheading": "Hericium Erinaceus",
+            "description": "Double-extracted to isolate hericenones and erinacines, supporting Nerve Growth Factor (NGF) synthesis.",
+            "default_image_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuBD041i67I8hdCbY_inv6AKdEB7swURLP_FSxZq4a5FXNa2N0dqxs1Zy1o8Wx6oQeEOZMlFxgBPBu2VFVaoEymM3WBUzeyscW17r4oO31Pbd9YOCByPaHHAlAoSrhDZbajfq4ItJJcippzwjwM9zrheZq--l5MmS-rbQjWiYvNLemRC1HNi4RewKIRnpJCsMljMd7QuF_YUSn-WtE4igRRQxFJTuzs1hDSBY5cU-OSYg9pdvXwn_iO4cK7Hc6Z7x5ylXaLm0uVOdNPZ"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

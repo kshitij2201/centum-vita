@@ -1,0 +1,805 @@
+{% comment %} {%- style -%}
+  /* Page width layout container padding (side margins) */
+  .page-width {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 2rem !important;
+  }
+  @media screen and (min-width: 750px) {
+    .page-width {
+      padding: 0 5rem !important;
+    }
+  }
+
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Section Color Overrides */
+  {%- if section.settings.bg_color != blank -%}
+    .section-{{ section.id }}-padding {
+      background-color: {{ section.settings.bg_color }} !important;
+    }
+  {%- endif -%}
+
+  {%- if section.settings.text_color != blank -%}
+    .section-{{ section.id }}-padding,
+    .section-{{ section.id }}-padding .media-recognition__title,
+    .section-{{ section.id }}-padding .media-recognition__quote {
+      color: {{ section.settings.text_color }} !important;
+    }
+  {%- endif -%}
+
+  .media-recognition__title {
+    font-family: 'Canela', serif !important;
+    font-size: 42px !important;
+    text-align: center !important;
+    margin-top: 0;
+    margin-bottom: 4rem !important;
+  }
+
+  /* Grid list of logos and quotes */
+  .media-recognition__list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4rem !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    list-style: none !important;
+  }
+
+  .media-recognition__item {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    background: transparent !important;
+  }
+
+  .media-recognition__item-heading {
+    font-family: 'Canela', serif !important;
+    font-size: 32px !important;
+    margin-top: 0 !important;
+    margin-bottom: 1.5rem !important;
+    text-align: center !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .media-recognition__item-heading {
+      font-size: 36px !important;
+    }
+  }
+
+  .media-recognition__quote {
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    max-width: 320px !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .media-recognition__list {
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      gap: 6rem !important;
+    }
+
+    .media-recognition__item {
+      flex: 1 1 calc(33.333% - 4rem) !important;
+      max-width: calc(33.333% - 4rem) !important;
+    }
+    
+    .media-recognition__quote {
+      font-size: 24px !important;
+    }
+  }
+{%- endstyle -%}
+
+{% # theme-check-disable ValidScopedCSSClass %}
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <h2 class="media-recognition__title">
+        {{ section.settings.title }}
+      </h2>
+    {%- endif -%}
+
+    <ul class="media-recognition__list">
+      {%- for block in section.blocks -%}
+        <li class="media-recognition__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.heading != blank -%}
+            <h3 class="media-recognition__item-heading">
+              {{ block.settings.heading }}
+            </h3>
+          {%- endif -%}
+          {%- if block.settings.quote != blank -%}
+            <p class="media-recognition__quote">
+              {{ block.settings.quote }}
+            </p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+{% # theme-check-enable ValidScopedCSSClass %}
+
+{% schema %}
+{
+  "name": "Recognition and Media",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "default": "Recognition and Media",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "scheme-1",
+          "label": "Scheme 1"
+        },
+        {
+          "value": "scheme-2",
+          "label": "Scheme 2"
+        },
+        {
+          "value": "scheme-3",
+          "label": "Scheme 3"
+        },
+        {
+          "value": "scheme-4",
+          "label": "Scheme 4"
+        },
+        {
+          "value": "scheme-5",
+          "label": "Scheme 5"
+        }
+      ],
+      "default": "scheme-1",
+      "label": "Color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Custom Section Colors (Overrides Scheme)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Bottom Padding"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "media_item",
+      "name": "Media Item",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "Media Name",
+          "label": "Heading"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "quote",
+          "default": "“Excellent product reviews.”",
+          "label": "Quote Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recognition and Media",
+      "blocks": [
+        {
+          "type": "media_item",
+          "settings": {
+            "heading": "Cosmopolitan",
+            "quote": "“Like something out of a science fiction novel.”"
+          }
+        },
+        {
+          "type": "media_item",
+          "settings": {
+            "heading": "Forbes",
+            "quote": "“The easiest way to take supplements, ever.”"
+          }
+        },
+        {
+          "type": "media_item",
+          "settings": {
+            "heading": "Smart Strips",
+            "quote": "“A revolution in nutrition technology.”"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %} {% endcomment %}
+{% comment %} {%- style -%}
+  /* Page width layout container padding (side margins) */
+  .page-width {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 2rem !important;
+  }
+  @media screen and (min-width: 750px) {
+    .page-width {
+      padding: 0 5rem !important;
+    }
+  }
+
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Section Color Overrides */
+  {%- if section.settings.bg_color != blank -%}
+    .section-{{ section.id }}-padding {
+      background-color: {{ section.settings.bg_color }} !important;
+    }
+  {%- endif -%}
+
+  {%- if section.settings.text_color != blank -%}
+    .section-{{ section.id }}-padding,
+    .section-{{ section.id }}-padding .media-recognition__title,
+    .section-{{ section.id }}-padding .media-recognition__quote {
+      color: {{ section.settings.text_color }} !important;
+    }
+  {%- endif -%}
+
+  .media-recognition__title {
+    font-family: 'Canela', serif !important;
+    font-size: 42px !important;
+    text-align: center !important;
+    margin-top: 0;
+    margin-bottom: 4rem !important;
+  }
+
+  /* Grid list of logos and quotes */
+  .media-recognition__list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4rem !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    list-style: none !important;
+  }
+
+  .media-recognition__item {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    background: transparent !important;
+  }
+
+  .media-recognition__item-heading {
+    font-family: 'Canela', serif !important;
+    font-size: 32px !important;
+    margin-top: 0 !important;
+    margin-bottom: 1.5rem !important;
+    text-align: center !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .media-recognition__item-heading {
+      font-size: 36px !important;
+    }
+  }
+
+  .media-recognition__quote {
+    font-family: 'Canela', serif !important;
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    max-width: 320px !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .media-recognition__list {
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      gap: 6rem !important;
+    }
+
+    .media-recognition__item {
+      flex: 1 1 calc(33.333% - 4rem) !important;
+      max-width: calc(33.333% - 4rem) !important;
+    }
+    
+    .media-recognition__quote {
+      font-size: 24px !important;
+    }
+  }
+{%- endstyle -%}
+
+{% # theme-check-disable ValidScopedCSSClass %}
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <h2 class="media-recognition__title">
+        {{ section.settings.title }}
+      </h2>
+    {%- endif -%}
+
+    <ul class="media-recognition__list">
+      {%- for block in section.blocks -%}
+        <li class="media-recognition__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.heading != blank -%}
+            <h3 class="media-recognition__item-heading">
+              {{ block.settings.heading }}
+            </h3>
+          {%- endif -%}
+          {%- if block.settings.quote != blank -%}
+            <p class="media-recognition__quote">
+              {{ block.settings.quote }}
+            </p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+{% # theme-check-enable ValidScopedCSSClass %}
+
+{% schema %}
+{
+  "name": "Recognition and Media",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "default": "Recognition and Media",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "scheme-1",
+          "label": "Scheme 1"
+        },
+        {
+          "value": "scheme-2",
+          "label": "Scheme 2"
+        },
+        {
+          "value": "scheme-3",
+          "label": "Scheme 3"
+        },
+        {
+          "value": "scheme-4",
+          "label": "Scheme 4"
+        },
+        {
+          "value": "scheme-5",
+          "label": "Scheme 5"
+        }
+      ],
+      "default": "scheme-1",
+      "label": "Color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Custom Section Colors (Overrides Scheme)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Bottom Padding"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "media_item",
+      "name": "Media Item",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "Media Name",
+          "label": "Heading"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "quote",
+          "default": "“Excellent product reviews.”",
+          "label": "Quote Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recognition and Media",
+      "blocks": [
+        {
+          "type": "media_item",
+          "settings": {
+            "heading": "Cosmopolitan",
+            "quote": "“Like something out of a science fiction novel.”"
+          }
+        },
+        {
+          "type": "media_item",
+          "settings": {
+            "heading": "Forbes",
+            "quote": "“The easiest way to take supplements, ever.”"
+          }
+        },
+        {
+          "type": "media_item",
+          "settings": {
+            "heading": "Smart Strips",
+            "quote": "“A revolution in nutrition technology.”"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %} {% endcomment %}
+{%- style -%}
+  /* Page width layout container padding (side margins) */
+  .page-width {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 2rem !important;
+  }
+  @media screen and (min-width: 750px) {
+    .page-width {
+      padding: 0 5rem !important;
+    }
+  }
+
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    background-color: {{ section.settings.bg_color | default: '#f4f4f2' }} !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Section Color Overrides */
+  {%- if section.settings.bg_color != blank -%}
+    .section-{{ section.id }}-padding {
+      background-color: {{ section.settings.bg_color }} !important;
+    }
+  {%- endif -%}
+
+  {%- if section.settings.text_color != blank -%}
+    .section-{{ section.id }}-padding,
+    .section-{{ section.id }}-padding .media-recognition__title,
+    .section-{{ section.id }}-padding .media-recognition__quote {
+      color: {{ section.settings.text_color }} !important;
+    }
+  {%- endif -%}
+
+  .media-recognition__title {
+    font-family: 'Canela', serif !important;
+    font-size: clamp(36px, 5vw, 54px) !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.02em !important;
+    text-align: center !important;
+    margin: 0 0 5rem !important;
+  }
+
+  .media-recognition__list {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 3rem !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    list-style: none !important;
+  }
+
+  .media-recognition__item {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 0 1.5rem !important;
+  }
+
+  .media-recognition__item-heading {
+    font-family: 'Canela', serif !important;
+    font-size: 30px !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    margin-top: 0 !important;
+    margin-bottom: 1.25rem !important;
+    text-align: center !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .media-recognition__item-heading {
+      font-size: 36px !important;
+    }
+  }
+
+  .media-recognition__quote {
+    font-family: 'Canela', serif !important;
+    font-size: 19px !important;
+    line-height: 1.55 !important;
+    margin: 0 !important;
+    max-width: 340px !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .media-recognition__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 0 !important;
+    }
+
+    .media-recognition__item {
+      min-height: 190px !important;
+      justify-content: flex-start !important;
+      padding: 0 3rem !important;
+      border-left: 1px solid rgba(28, 28, 25, 0.16) !important;
+    }
+
+    .media-recognition__item:first-child {
+      border-left: 0 !important;
+    }
+    
+    .media-recognition__quote {
+      font-size: 21px !important;
+    }
+  }
+{%- endstyle -%}
+
+{% # theme-check-disable ValidScopedCSSClass %}
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <h2 class="media-recognition__title">
+        {{ section.settings.title }}
+      </h2>
+    {%- endif -%}
+
+    <ul class="media-recognition__list">
+      {%- for block in section.blocks -%}
+        <li class="media-recognition__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.heading != blank -%}
+            <h3 class="media-recognition__item-heading">
+              {{ block.settings.heading }}
+            </h3>
+          {%- endif -%}
+          {%- if block.settings.quote != blank -%}
+            <p class="media-recognition__quote">
+              {{ block.settings.quote }}
+            </p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+{% # theme-check-enable ValidScopedCSSClass %}
+
+{% schema %}
+{
+  "name": "Recognition and Media",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "default": "Recognition and Media",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "scheme-1",
+          "label": "Scheme 1"
+        },
+        {
+          "value": "scheme-2",
+          "label": "Scheme 2"
+        },
+        {
+          "value": "scheme-3",
+          "label": "Scheme 3"
+        },
+        {
+          "value": "scheme-4",
+          "label": "Scheme 4"
+        },
+        {
+          "value": "scheme-5",
+          "label": "Scheme 5"
+        }
+      ],
+      "default": "scheme-1",
+      "label": "Color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Custom Section Colors (Overrides Scheme)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Bottom Padding"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "media_item",
+      "name": "Media Item",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "Media Name",
+          "label": "Heading"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "quote",
+          "default": "“Excellent product reviews.”",
+          "label": "Quote Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recognition and Media",
+      "blocks": [
+        {
+          "type": "media_item",
+          "settings": {
+            "heading": "Cosmopolitan",
+            "quote": "“Like something out of a science fiction novel.”"
+          }
+        },
+        {
+          "type": "media_item",
+          "settings": {
+            "heading": "Forbes",
+            "quote": "“The easiest way to take supplements, ever.”"
+          }
+        },
+        {
+          "type": "media_item",
+          "settings": {
+            "heading": "Smart Strips",
+            "quote": "“A revolution in nutrition technology.”"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

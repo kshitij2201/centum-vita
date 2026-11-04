@@ -1,0 +1,224 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "blocks": {
+        "title": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.blog.title }}</h1>",
+            "width": "fit-content",
+            "max_width": "narrow",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 48,
+            "padding-block-end": 48,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "static-blog-post-card": {
+          "type": "_blog-post-card",
+          "static": true,
+          "settings": {
+            "alignment": "left",
+            "background_color": ""
+          },
+          "blocks": {
+            "image": {
+              "type": "_blog-post-image",
+              "static": true,
+              "settings": {
+                "height": "large",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0
+              },
+              "blocks": {}
+            },
+            "heading": {
+              "type": "_heading",
+              "name": "t:names.title",
+              "static": true,
+              "settings": {
+                "type_preset": "h4",
+                "font": "var(--font-primary--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text": "",
+                "read_only": true,
+                "alignment": "left",
+                "show_alignment": false,
+                "text_color": "",
+                "padding-block-start": 0,
+                "padding-block-end": 10,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "blog-post-details": {
+              "type": "_blog-post-info-text",
+              "name": "t:names.details",
+              "static": true,
+              "settings": {
+                "show_date": false,
+                "show_author": false,
+                "type_preset": "",
+                "alignment": "left",
+                "text_color": "",
+                "show_alignment": false,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "content": {
+              "type": "_blog-post-description",
+              "static": true,
+              "settings": {
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "padding-block-start": 16,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": []
+        }
+      },
+      "block_order": [
+        "title"
+      ],
+      "disabled": true,
+      "settings": {
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 0,
+        "padding-block-end": 48
+      }
+    },
+    "vitared_recent_blogs_3EWwx8": {
+      "type": "vitared-recent-blogs",
+      "blocks": {
+        "blog_post_XtxmVX": {
+          "type": "blog_post",
+          "settings": {
+            "image": "shopify://shop_images/blog_1_image.png",
+            "default_image_url": "",
+            "category": "VitaRed",
+            "published_date": "October 2026",
+            "read_time": "5 Minutes",
+            "title": "Why a Variety of Fruits and Vegetables Is Essential for Everyday Nutrition",
+            "excerpt": "A balanced diet is one of the foundations of a healthy lifestyle. Fruits and vegetables provide essential vitamins, minerals, dietary fiber, and naturally occurring plant compounds that contribute to overall nutrition.",
+            "link_text": "Read Article",
+            "blog_url": "",
+            "full_content": "<style>\n  .vitared-first-blog {\n    max-width: 860px;\n    margin: 0 auto;\n    padding: 12px 0 24px;\n    color: #1c1c19;\n    font-family: 'Canela', Georgia, serif;\n  }\n\n  .vitared-first-blog__intro {\n    margin-bottom: 42px;\n    padding-bottom: 30px;\n    border-bottom: 1px solid #dfe5df;\n  }\n\n  .vitared-first-blog h2,\n  .vitared-first-blog h3 {\n    color: #005131;\n    font-family: 'Canela', Georgia, serif;\n    font-weight: 500;\n    line-height: 1.25;\n  }\n\n  .vitared-first-blog h2 {\n    margin: 42px 0 18px;\n    font-size: clamp(26px, 4vw, 36px);\n  }\n\n  .vitared-first-blog h3 {\n    margin: 28px 0 12px;\n    font-size: clamp(21px, 3vw, 26px);\n  }\n\n  .vitared-first-blog p,\n  .vitared-first-blog li {\n    color: #414844;\n    font-size: 17px;\n    line-height: 1.8;\n  }\n\n  .vitared-first-blog p {\n    margin: 0 0 18px;\n  }\n\n  .vitared-first-blog ul {\n    margin: 12px 0 28px;\n    padding-left: 24px;\n  }\n\n  .vitared-first-blog li {\n    margin-bottom: 10px;\n    padding-left: 4px;\n  }\n\n  .vitared-first-blog strong {\n    color: #005131;\n    font-weight: 600;\n  }\n\n  .vitared-first-blog__intro p:last-child,\n  .vitared-first-blog__closing p:last-child {\n    margin-bottom: 0;\n  }\n\n  .vitared-first-blog__disclaimer {\n    margin-top: 38px;\n    padding: 22px 24px;\n    background: #f2f5f1;\n    border-left: 4px solid #005131;\n  }\n\n  .vitared-first-blog__disclaimer h3 {\n    margin-top: 0;\n    font-size: 22px;\n  }\n\n  .vitared-first-blog__disclaimer p {\n    margin-bottom: 0;\n    font-size: 15px;\n    line-height: 1.7;\n  }\n\n  @media screen and (max-width: 749px) {\n    .vitared-first-blog {\n      padding: 0 4px 16px;\n    }\n\n    .vitared-first-blog p,\n    .vitared-first-blog li {\n      font-size: 16px;\n      line-height: 1.7;\n    }\n\n    .vitared-first-blog h2 {\n      margin-top: 34px;\n    }\n  }\n</style>\n\n<article class=\"vitared-first-blog\">\n  <div class=\"vitared-first-blog__intro\">\n    <p>A balanced diet is one of the foundations of a healthy lifestyle. Fruits and vegetables provide essential vitamins, minerals, dietary fiber, and naturally occurring plant compounds that contribute to overall nutrition.</p>\n    <p>However, eating a wide variety of fruits and vegetables every day can be challenging. Busy schedules, frequent travel, and changing eating habits can make it difficult to maintain a balanced diet.</p>\n    <p>Understanding the nutritional value of different fruits and vegetables can help you make more informed food choices and build healthier everyday habits.</p>\n  </div>\n\n  <h2>Why Eating a Variety of Fruits and Vegetables Matters</h2>\n  <p>Different fruits and vegetables contain different combinations of nutrients. That's why variety is an important part of a balanced diet.</p>\n  <p>For example:</p>\n  <ul>\n    <li><strong>Leafy green vegetables:</strong> Spinach, kale, and broccoli provide vitamins, minerals, and dietary fiber.</li>\n    <li><strong>Orange vegetables:</strong> Carrots contain beta-carotene, which the body can convert into vitamin A.</li>\n    <li><strong>Red fruits and vegetables:</strong> Tomatoes and pomegranates contain naturally occurring plant compounds.</li>\n    <li><strong>Blue and purple fruits:</strong> Blueberries and other berries contain naturally occurring compounds called anthocyanins.</li>\n  </ul>\n  <p>Including a variety of colorful produce in your meals can help you obtain a broader range of nutrients.</p>\n\n  <h2>Important Nutrients Found in Fruits and Vegetables</h2>\n  <p>Fruits and vegetables provide several nutrients that play important roles in maintaining overall health.</p>\n\n  <h3>1. Vitamins</h3>\n  <p>Many fruits and vegetables provide vitamins such as vitamin C, vitamin A precursors, and folate. These nutrients support various normal bodily functions.</p>\n\n  <h3>2. Minerals</h3>\n  <p>Vegetables and fruits can contribute minerals such as potassium and magnesium to your daily diet. These minerals are involved in several essential bodily processes.</p>\n\n  <h3>3. Dietary Fiber</h3>\n  <p>Fiber supports normal digestion and helps maintain bowel regularity. Fruits, vegetables, and whole grains are valuable sources of dietary fiber.</p>\n\n  <h3>4. Antioxidants and Phytonutrients</h3>\n  <p>Many plant foods contain naturally occurring compounds, including polyphenols and carotenoids. These compounds contribute to the nutritional variety of a plant-rich diet.</p>\n\n  <h2>Why Do People Struggle to Eat Enough Fruits and Vegetables?</h2>\n  <p>Even when people understand the importance of healthy eating, maintaining consistent habits can be difficult.</p>\n  <p>Some common challenges include:</p>\n  <ul>\n    <li>Busy work schedules.</li>\n    <li>Frequent travel.</li>\n    <li>Limited time for meal preparation.</li>\n    <li>Dependence on convenient processed foods.</li>\n    <li>Irregular eating habits.</li>\n  </ul>\n  <p>The solution doesn't have to involve a complete lifestyle change. Small, practical improvements can make healthy eating easier.</p>\n\n  <h2>Simple Ways to Include More Fruits and Vegetables in Your Diet</h2>\n\n  <h3>Start Your Day with Fruit</h3>\n  <p>Add apples, bananas, berries, or other seasonal fruits to your breakfast.</p>\n\n  <h3>Include Vegetables in Your Main Meals</h3>\n  <p>Try to include vegetables with lunch and dinner. Adding a salad or cooked vegetables is a simple way to increase variety.</p>\n\n  <h3>Choose Nutritious Snacks</h3>\n  <p>Keep fresh fruit, carrots, cucumbers, or other vegetables available for convenient snacks.</p>\n\n  <h3>Explore Different Colors</h3>\n  <p>Try different fruits and vegetables throughout the week. Eating a variety of colors can help you enjoy a wider range of plant foods.</p>\n\n  <h3>Plan Your Meals</h3>\n  <p>Preparing ingredients or planning meals in advance can make it easier to maintain balanced eating habits during busy days.</p>\n\n  <h2>Where Dietary Supplements Fit In</h2>\n  <p>Dietary supplements can be a convenient addition to a wellness routine, but they should not replace whole foods.</p>\n  <p><strong>VitaRed</strong> is a fruit and vegetable capsule supplement designed to complement a balanced diet. It offers a convenient way to include a blend of plant-based ingredients as part of your daily routine.</p>\n  <p>However, whole fruits and vegetables provide fiber and other nutritional benefits that supplements may not fully reproduce. A varied diet should remain the foundation of everyday nutrition.</p>\n\n  <div class=\"vitared-first-blog__closing\">\n    <h2>Final Thoughts</h2>\n    <p>Good nutrition is about making consistent, informed choices. Including a variety of fruits and vegetables in your meals is a practical way to support a balanced diet.</p>\n    <p>Whether you're preparing meals at home or managing a busy schedule, small changes can help you build healthier eating habits over time.</p>\n    <p>At <strong>Centum Vita</strong>, we believe everyday wellness begins with thoughtful choices and simple routines.</p>\n  </div>\n\n  <div class=\"vitared-first-blog__disclaimer\">\n    <h3>Disclaimer</h3>\n    <p>This article is for educational purposes only and should not be considered medical advice. Dietary supplements are intended to complement a balanced diet and healthy lifestyle, not replace nutritious foods. Consult a qualified healthcare professional regarding your individual nutritional needs.</p>\n  </div>\n</article>"
+          }
+        },
+        "blog_post_CbNddn": {
+          "type": "blog_post",
+          "settings": {
+            "image": "shopify://shop_images/blog_2_image.png",
+            "default_image_url": "",
+            "category": "VitaRed",
+            "published_date": "October 2026",
+            "read_time": "6 Minutes",
+            "title": "How to Build a Consistent Daily Nutrition Routine",
+            "excerpt": "Maintaining a healthy diet isn't always easy. Between work, family responsibilities, travel, and everyday commitments, finding time to prepare balanced meals can be challenging.\n\nThe key to better nutrition isn't necessarily making dramatic changes. Instead, building simple and sustainable habits can help you make healthier choices more consistently.\n\nA daily nutrition routine can help you plan meals, include a variety of foods, and make time for your nutritional needs.",
+            "link_text": "Read Article",
+            "blog_url": "",
+            "full_content": "<style>\n  .vitared-second-blog {\n    max-width: 860px;\n    margin: 0 auto;\n    padding: 12px 0 24px;\n    color: #1c1c19;\n    font-family: 'Canela', Georgia, serif;\n  }\n\n  .vitared-second-blog__intro {\n    margin-bottom: 42px;\n    padding-bottom: 30px;\n    border-bottom: 1px solid #dfe5df;\n  }\n\n  .vitared-second-blog h2,\n  .vitared-second-blog h3 {\n    color: #005131;\n    font-family: 'Canela', Georgia, serif;\n    font-weight: 500;\n    line-height: 1.25;\n  }\n\n  .vitared-second-blog h2 {\n    margin: 42px 0 18px;\n    font-size: clamp(26px, 4vw, 36px);\n  }\n\n  .vitared-second-blog h3 {\n    margin: 28px 0 12px;\n    font-size: clamp(21px, 3vw, 26px);\n  }\n\n  .vitared-second-blog p,\n  .vitared-second-blog li {\n    color: #414844;\n    font-size: 17px;\n    line-height: 1.8;\n  }\n\n  .vitared-second-blog p {\n    margin: 0 0 18px;\n  }\n\n  .vitared-second-blog ul {\n    margin: 12px 0 28px;\n    padding-left: 24px;\n  }\n\n  .vitared-second-blog li {\n    margin-bottom: 10px;\n    padding-left: 4px;\n  }\n\n  .vitared-second-blog strong {\n    color: #005131;\n    font-weight: 600;\n  }\n\n  .vitared-second-blog__intro p:last-child,\n  .vitared-second-blog__closing p:last-child {\n    margin-bottom: 0;\n  }\n\n  .vitared-second-blog__disclaimer {\n    margin-top: 38px;\n    padding: 22px 24px;\n    background: #f2f5f1;\n    border-left: 4px solid #005131;\n  }\n\n  .vitared-second-blog__disclaimer h3 {\n    margin-top: 0;\n    font-size: 22px;\n  }\n\n  .vitared-second-blog__disclaimer p {\n    margin-bottom: 0;\n    font-size: 15px;\n    line-height: 1.7;\n  }\n\n  @media screen and (max-width: 749px) {\n    .vitared-second-blog {\n      padding: 0 4px 16px;\n    }\n\n    .vitared-second-blog p,\n    .vitared-second-blog li {\n      font-size: 16px;\n      line-height: 1.7;\n    }\n\n    .vitared-second-blog h2 {\n      margin-top: 34px;\n    }\n  }\n</style>\n\n<article class=\"vitared-second-blog\">\n  <div class=\"vitared-second-blog__intro\">\n    <p>Maintaining a healthy diet isn't always easy. Between work, family responsibilities, travel, and everyday commitments, finding time to prepare balanced meals can be challenging.</p>\n    <p>The key to better nutrition isn't necessarily making dramatic changes. Instead, building simple and sustainable habits can help you make healthier choices more consistently.</p>\n    <p>A daily nutrition routine can help you plan meals, include a variety of foods, and make time for your nutritional needs.</p>\n  </div>\n\n  <h2>1. Start with a Balanced Breakfast</h2>\n  <p>Breakfast can be an opportunity to include nutritious foods in your daily routine.</p>\n  <p>Consider adding:</p>\n  <ul>\n    <li>Fresh fruits such as bananas, apples, or berries.</li>\n    <li>Whole grains such as oats.</li>\n    <li>Protein sources such as eggs, yogurt, or legumes.</li>\n    <li>Nuts and seeds.</li>\n  </ul>\n  <p>A balanced breakfast can provide a variety of nutrients and help you start your day with a nutritious meal.</p>\n\n  <h2>2. Include Fruits and Vegetables Throughout the Day</h2>\n  <p>Instead of trying to eat all your fruits and vegetables in one meal, spread them throughout the day.</p>\n  <p>For example:</p>\n  <ul>\n    <li>Add fruit to your breakfast.</li>\n    <li>Include vegetables with lunch.</li>\n    <li>Choose fruit or vegetable snacks in the afternoon.</li>\n    <li>Add a serving of vegetables to dinner.</li>\n  </ul>\n  <p>This approach can make it easier to include a variety of plant foods in your daily meals.</p>\n\n  <h2>3. Stay Hydrated</h2>\n  <p>Water is essential for many normal bodily functions. Drinking enough water throughout the day is an important part of a healthy routine.</p>\n  <p>Here are a few simple ways to stay hydrated:</p>\n  <ul>\n    <li>Keep a reusable water bottle nearby.</li>\n    <li>Drink water with meals.</li>\n    <li>Carry water when travelling.</li>\n    <li>Drink regularly throughout the day.</li>\n  </ul>\n  <p>Your individual hydration needs may vary depending on your activity level, climate, and other factors.</p>\n\n  <h2>4. Plan Your Meals in Advance</h2>\n  <p>Meal planning can make healthy eating more manageable, especially when your schedule is busy.</p>\n  <p>You don't need a complicated meal plan. Start by deciding what you'll eat for the next day or two.</p>\n  <p>Some practical ideas include:</p>\n  <ul>\n    <li>Preparing vegetables in advance.</li>\n    <li>Keeping seasonal fruits available.</li>\n    <li>Planning simple, balanced meals.</li>\n    <li>Making a grocery list before shopping.</li>\n  </ul>\n  <p>A little preparation can reduce the need to rely on less nutritious convenience foods.</p>\n\n  <h2>5. Create Simple and Consistent Habits</h2>\n  <p>Healthy routines are easier to maintain when they fit naturally into your day.</p>\n  <p>Try connecting nutrition habits to activities you already do.</p>\n  <p>For example:</p>\n  <ul>\n    <li>Eat fruit with breakfast.</li>\n    <li>Carry a healthy snack to work.</li>\n    <li>Include vegetables with lunch.</li>\n    <li>Prepare tomorrow's meals in the evening.</li>\n  </ul>\n  <p>Small habits can make it easier to maintain a consistent routine over time.</p>\n\n  <h2>6. Avoid Striving for Perfection</h2>\n  <p>Healthy eating doesn't mean every meal has to be perfect.</p>\n  <p>There may be days when you eat out, travel, or have limited food choices. That's normal.</p>\n  <p>Rather than feeling discouraged, focus on returning to your usual routine when possible.</p>\n  <p>Consistency over time matters more than following a perfect diet every day.</p>\n\n  <h2>7. Where VitaRed Fits Into Your Nutrition Routine</h2>\n  <p>Dietary supplements can be one part of a broader nutrition routine.</p>\n  <p><strong>VitaRed</strong> is formulated with a blend of fruit and vegetable ingredients and is designed to complement a balanced diet.</p>\n  <p>Its capsule format offers a convenient option for people who want to include a supplement in their daily routine.</p>\n  <p>However, VitaRed is not a replacement for whole fruits and vegetables, balanced meals, or other healthy lifestyle habits. Always follow the serving instructions on the product label.</p>\n\n  <h2>8. Make Your Routine Sustainable</h2>\n  <p>A nutrition routine should fit your lifestyle.</p>\n  <p>You may find it helpful to:</p>\n  <ul>\n    <li>Choose foods you enjoy.</li>\n    <li>Keep healthy snacks readily available.</li>\n    <li>Prepare meals that suit your schedule.</li>\n    <li>Set realistic goals.</li>\n    <li>Make gradual changes instead of changing everything at once.</li>\n  </ul>\n  <p>The best routine is one you can maintain consistently.</p>\n\n  <div class=\"vitared-second-blog__closing\">\n    <h2>Final Thoughts</h2>\n    <p>Building a daily nutrition routine doesn't have to be complicated. Start with small changes, make nutritious foods accessible, and develop habits that work for your lifestyle.</p>\n    <p>From eating more fruits and vegetables to staying hydrated and planning meals, everyday choices can help you maintain a balanced approach to nutrition.</p>\n    <p>At <strong>Centum Vita</strong>, we believe wellness is built through simple, consistent habits.</p>\n  </div>\n\n  <div class=\"vitared-second-blog__disclaimer\">\n    <h3>Disclaimer</h3>\n    <p>This article is for educational purposes only and is not a substitute for professional medical advice. Dietary supplements should complement a balanced diet and healthy lifestyle. Consult a qualified healthcare professional regarding your individual nutritional needs.</p>\n  </div>\n</article>"
+          }
+        },
+        "blog_post_XrV78R": {
+          "type": "blog_post",
+          "settings": {
+            "image": "shopify://shop_images/blog_3_image.png",
+            "default_image_url": "",
+            "category": "VitaFocus",
+            "published_date": "October 2026",
+            "read_time": "6 Minutes",
+            "title": "Everyday Habits That Support Focus and Mental Clarity",
+            "excerpt": "Modern life often requires us to manage multiple responsibilities at once. From work and studies to personal commitments and digital distractions, staying focused throughout the day can sometimes feel challenging.\n\nAlthough occasional distractions are normal, everyday habits can influence how well we concentrate and manage our daily activities.\n\nA balanced lifestyle that includes adequate sleep, nutritious food, regular movement, and breaks can help support normal cognitive function and overall well-being.\n\nIn this article, we'll explore practical habits that can help you create a routine that supports focus and mental clarity.",
+            "link_text": "Read Article",
+            "blog_url": "",
+            "full_content": "<style>\n  .vitared-third-blog {\n    max-width: 860px;\n    margin: 0 auto;\n    padding: 12px 0 24px;\n    color: #1c1c19;\n    font-family: 'Canela', Georgia, serif;\n  }\n\n  .vitared-third-blog__intro {\n    margin-bottom: 42px;\n    padding-bottom: 30px;\n    border-bottom: 1px solid #dfe5df;\n  }\n\n  .vitared-third-blog h2,\n  .vitared-third-blog h3 {\n    color: #005131;\n    font-family: 'Canela', Georgia, serif;\n    font-weight: 500;\n    line-height: 1.25;\n  }\n\n  .vitared-third-blog h2 {\n    margin: 42px 0 18px;\n    font-size: clamp(26px, 4vw, 36px);\n  }\n\n  .vitared-third-blog h3 {\n    margin: 28px 0 12px;\n    font-size: clamp(21px, 3vw, 26px);\n  }\n\n  .vitared-third-blog p,\n  .vitared-third-blog li {\n    color: #414844;\n    font-size: 17px;\n    line-height: 1.8;\n  }\n\n  .vitared-third-blog p {\n    margin: 0 0 18px;\n  }\n\n  .vitared-third-blog ul {\n    margin: 12px 0 28px;\n    padding-left: 24px;\n  }\n\n  .vitared-third-blog li {\n    margin-bottom: 10px;\n    padding-left: 4px;\n  }\n\n  .vitared-third-blog strong {\n    color: #005131;\n    font-weight: 600;\n  }\n\n  .vitared-third-blog__intro p:last-child,\n  .vitared-third-blog__closing p:last-child {\n    margin-bottom: 0;\n  }\n\n  .vitared-third-blog__routine {\n    margin: 24px 0 30px;\n    padding: 22px 24px;\n    background: #f2f5f1;\n    border-left: 4px solid #005131;\n  }\n\n  .vitared-third-blog__routine p {\n    margin-bottom: 12px;\n  }\n\n  .vitared-third-blog__routine p:last-child {\n    margin-bottom: 0;\n  }\n\n  .vitared-third-blog__disclaimer {\n    margin-top: 38px;\n    padding: 22px 24px;\n    background: #f2f5f1;\n    border-left: 4px solid #005131;\n  }\n\n  .vitared-third-blog__disclaimer h3 {\n    margin-top: 0;\n    font-size: 22px;\n  }\n\n  .vitared-third-blog__disclaimer p {\n    margin-bottom: 0;\n    font-size: 15px;\n    line-height: 1.7;\n  }\n\n  @media screen and (max-width: 749px) {\n    .vitared-third-blog {\n      padding: 0 4px 16px;\n    }\n\n    .vitared-third-blog p,\n    .vitared-third-blog li {\n      font-size: 16px;\n      line-height: 1.7;\n    }\n\n    .vitared-third-blog h2 {\n      margin-top: 34px;\n    }\n  }\n</style>\n\n<article class=\"vitared-third-blog\">\n  <div class=\"vitared-third-blog__intro\">\n    <p>Modern life often requires us to manage multiple responsibilities at once. From work and studies to personal commitments and digital distractions, staying focused throughout the day can sometimes feel challenging.</p>\n    <p>Although occasional distractions are normal, everyday habits can influence how well we concentrate and manage our daily activities.</p>\n    <p>A balanced lifestyle that includes adequate sleep, nutritious food, regular movement, and breaks can help support normal cognitive function and overall well-being.</p>\n    <p>In this article, we'll explore practical habits that can help you create a routine that supports focus and mental clarity.</p>\n  </div>\n\n  <h2>1. Prioritize Quality Sleep</h2>\n  <p>Sleep is an important part of maintaining overall health and normal cognitive function.</p>\n  <p>Insufficient sleep can affect attention, concentration, and memory. Establishing a consistent sleep schedule can help support better rest.</p>\n  <p>Consider these simple habits:</p>\n  <ul>\n    <li>Go to bed and wake up at consistent times.</li>\n    <li>Create a quiet and comfortable sleeping environment.</li>\n    <li>Limit screen use before bedtime.</li>\n    <li>Avoid heavy meals immediately before sleeping.</li>\n    <li>Develop a relaxing nighttime routine.</li>\n  </ul>\n  <p>Most adults need at least seven hours of sleep each night, although individual needs can vary.</p>\n\n  <h2>2. Eat a Balanced Diet</h2>\n  <p>Your brain requires nutrients to function normally. A balanced diet provides a variety of nutrients that support overall health, including cognitive health.</p>\n  <p>Try including:</p>\n  <ul>\n    <li>Fruits and vegetables.</li>\n    <li>Whole grains.</li>\n    <li>Nuts and seeds.</li>\n    <li>Protein-rich foods.</li>\n    <li>Healthy fats.</li>\n  </ul>\n  <p>Eating regular, balanced meals can also help you maintain a consistent daily routine.</p>\n  <p>Rather than relying on a single food or supplement, focus on an overall dietary pattern that provides a variety of nutrients.</p>\n\n  <h2>3. Stay Hydrated Throughout the Day</h2>\n  <p>Water plays an important role in normal bodily functions.</p>\n  <p>When you're busy working or studying, it's easy to forget to drink enough water.</p>\n  <p>To make hydration easier:</p>\n  <ul>\n    <li>Keep a water bottle at your desk.</li>\n    <li>Drink water with meals.</li>\n    <li>Take regular hydration breaks.</li>\n    <li>Carry water when travelling.</li>\n  </ul>\n  <p>Maintaining adequate hydration is a simple habit that supports overall well-being.</p>\n\n  <h2>4. Reduce Digital Distractions</h2>\n  <p>Phones, notifications, emails, and social media can interrupt tasks that require concentration.</p>\n  <p>Reducing unnecessary distractions may help you create a more focused working environment.</p>\n  <p>Try these practical steps:</p>\n  <ul>\n    <li>Silence non-essential notifications.</li>\n    <li>Keep your phone away during important tasks.</li>\n    <li>Close unnecessary browser tabs.</li>\n    <li>Set specific times to check emails and messages.</li>\n    <li>Create a quiet workspace whenever possible.</li>\n  </ul>\n  <p>Even small changes to your environment can make it easier to concentrate on one task at a time.</p>\n\n  <h2>5. Take Regular Breaks</h2>\n  <p>Working continuously for long periods can feel tiring.</p>\n  <p>Short breaks provide an opportunity to step away from your work, move around, and return with a fresh perspective.</p>\n  <p>You can try:</p>\n  <ul>\n    <li>Taking a short walk.</li>\n    <li>Stretching between tasks.</li>\n    <li>Looking away from your screen.</li>\n    <li>Getting some fresh air.</li>\n    <li>Taking a few minutes to relax.</li>\n  </ul>\n  <p>Find a break schedule that suits your work and personal routine.</p>\n\n  <h2>6. Include Physical Activity in Your Day</h2>\n  <p>Regular physical activity is an important part of a healthy lifestyle and supports overall physical and mental well-being.</p>\n  <p>You don't need to spend hours at the gym to stay active.</p>\n  <p>Simple activities include:</p>\n  <ul>\n    <li>Walking.</li>\n    <li>Cycling.</li>\n    <li>Stretching.</li>\n    <li>Yoga.</li>\n    <li>Taking the stairs.</li>\n  </ul>\n  <p>Choose activities that you enjoy and can incorporate into your regular schedule.</p>\n\n  <h2>7. Create a Daily Focus Routine</h2>\n  <p>A simple routine can help organize your day and make demanding tasks more manageable.</p>\n  <p>Consider the following approach:</p>\n  <div class=\"vitared-third-blog__routine\">\n    <p><strong>Morning:</strong> Start with a balanced breakfast and identify your main priorities.</p>\n    <p><strong>During the day:</strong> Focus on one task at a time, take regular breaks, and stay hydrated.</p>\n    <p><strong>Evening:</strong> Review your progress, prepare for the next day, and follow a consistent bedtime routine.</p>\n  </div>\n  <p>You can adjust this routine to suit your schedule and responsibilities.</p>\n\n  <h2>8. Where VitaFocus Fits Into Your Routine</h2>\n  <p>VitaFocus is part of the Centum Vita wellness portfolio and is formulated for people interested in supporting their brain and focus wellness.</p>\n  <p>A supplement should be considered alongside other everyday habits, such as balanced nutrition, adequate sleep, regular physical activity, and effective time management.</p>\n  <p>No supplement can replace these habits, and individual experiences may vary. Always follow the product label and consult a qualified healthcare professional if you have questions about whether a supplement is suitable for you.</p>\n\n  <div class=\"vitared-third-blog__closing\">\n    <h2>Final Thoughts</h2>\n    <p>Focus and mental clarity are influenced by many aspects of everyday life. While you cannot eliminate every distraction or demanding day, you can build habits that support your overall well-being.</p>\n    <p>Prioritizing sleep, eating balanced meals, staying hydrated, and taking regular breaks are practical ways to create a more supportive daily routine.</p>\n    <p>At <strong>Centum Vita</strong>, we believe that thoughtful everyday habits are an important part of a balanced approach to wellness.</p>\n  </div>\n\n  <div class=\"vitared-third-blog__disclaimer\">\n    <h3>Disclaimer</h3>\n    <p>This article is for educational purposes only and should not be considered medical advice. VitaFocus is a dietary supplement intended to complement a balanced diet and healthy lifestyle. It is not intended to diagnose, treat, cure, or prevent any disease. Consult a qualified healthcare professional before use if you are pregnant, nursing, taking medication, or have an existing medical condition.</p>\n  </div>\n</article>"
+          }
+        },
+        "blog_post_eNAaQL": {
+          "type": "blog_post",
+          "settings": {
+            "image": "shopify://shop_images/blog_4_image.png",
+            "default_image_url": "",
+            "category": "VitaHair",
+            "published_date": "October 2026",
+            "read_time": "6 Minutes",
+            "title": "Building a Simple and Consistent Hair and Scalp Care Routine",
+            "excerpt": "Healthy-looking hair begins with consistent care. However, busy schedules, environmental exposure, styling habits, and personal-care routines can make it difficult to give your hair and scalp the attention they need.\n\nA good hair-care routine doesn't have to involve numerous products or complicated steps. Understanding your hair, choosing suitable products, and following a consistent routine can help you care for your hair and scalp.\n\nIn this article, we'll explore practical ways to build a simple hair and scalp care routine.",
+            "link_text": "Read Article",
+            "blog_url": "",
+            "full_content": "<style>\n  .vitared-fourth-blog {\n    max-width: 860px;\n    margin: 0 auto;\n    padding: 12px 0 24px;\n    color: #1c1c19;\n    font-family: 'Canela', Georgia, serif;\n  }\n\n  .vitared-fourth-blog__intro {\n    margin-bottom: 42px;\n    padding-bottom: 30px;\n    border-bottom: 1px solid #dfe5df;\n  }\n\n  .vitared-fourth-blog h2,\n  .vitared-fourth-blog h3 {\n    color: #005131;\n    font-family: 'Canela', Georgia, serif;\n    font-weight: 500;\n    line-height: 1.25;\n  }\n\n  .vitared-fourth-blog h2 {\n    margin: 42px 0 18px;\n    font-size: clamp(26px, 4vw, 36px);\n  }\n\n  .vitared-fourth-blog h3 {\n    margin: 28px 0 12px;\n    font-size: clamp(21px, 3vw, 26px);\n  }\n\n  .vitared-fourth-blog p,\n  .vitared-fourth-blog li {\n    color: #414844;\n    font-size: 17px;\n    line-height: 1.8;\n  }\n\n  .vitared-fourth-blog p {\n    margin: 0 0 18px;\n  }\n\n  .vitared-fourth-blog ul {\n    margin: 12px 0 28px;\n    padding-left: 24px;\n  }\n\n  .vitared-fourth-blog li {\n    margin-bottom: 10px;\n    padding-left: 4px;\n  }\n\n  .vitared-fourth-blog strong {\n    color: #005131;\n    font-weight: 600;\n  }\n\n  .vitared-fourth-blog__intro p:last-child,\n  .vitared-fourth-blog__closing p:last-child {\n    margin-bottom: 0;\n  }\n\n  .vitared-fourth-blog__routine {\n    margin: 24px 0 30px;\n    padding: 22px 24px;\n    background: #f2f5f1;\n    border-left: 4px solid #005131;\n  }\n\n  .vitared-fourth-blog__routine p {\n    margin-bottom: 12px;\n  }\n\n  .vitared-fourth-blog__routine p:last-child {\n    margin-bottom: 0;\n  }\n\n  .vitared-fourth-blog__disclaimer {\n    margin-top: 38px;\n    padding: 22px 24px;\n    background: #f2f5f1;\n    border-left: 4px solid #005131;\n  }\n\n  .vitared-fourth-blog__disclaimer h3 {\n    margin-top: 0;\n    font-size: 22px;\n  }\n\n  .vitared-fourth-blog__disclaimer p {\n    margin-bottom: 0;\n    font-size: 15px;\n    line-height: 1.7;\n  }\n\n  @media screen and (max-width: 749px) {\n    .vitared-fourth-blog {\n      padding: 0 4px 16px;\n    }\n\n    .vitared-fourth-blog p,\n    .vitared-fourth-blog li {\n      font-size: 16px;\n      line-height: 1.7;\n    }\n\n    .vitared-fourth-blog h2 {\n      margin-top: 34px;\n    }\n  }\n</style>\n\n<article class=\"vitared-fourth-blog\">\n  <div class=\"vitared-fourth-blog__intro\">\n    <p>Healthy-looking hair begins with consistent care. However, busy schedules, environmental exposure, styling habits, and personal-care routines can make it difficult to give your hair and scalp the attention they need.</p>\n    <p>A good hair-care routine doesn't have to involve numerous products or complicated steps. Understanding your hair, choosing suitable products, and following a consistent routine can help you care for your hair and scalp.</p>\n    <p>In this article, we'll explore practical ways to build a simple hair and scalp care routine.</p>\n  </div>\n\n  <h2>1. Understand Your Hair and Scalp</h2>\n  <p>Everyone's hair and scalp are different. Factors such as hair texture, scalp condition, lifestyle, and environment can influence your hair-care needs.</p>\n  <p>Before choosing products, consider:</p>\n  <ul>\n    <li>Whether your scalp tends to feel dry or oily.</li>\n    <li>How frequently you wash your hair.</li>\n    <li>Whether you regularly use heat-styling tools.</li>\n    <li>Whether your hair is chemically treated.</li>\n    <li>Whether you experience scalp discomfort or irritation.</li>\n  </ul>\n  <p>Understanding your individual needs can help you select products and routines that suit you.</p>\n\n  <h2>2. Keep Your Scalp Clean</h2>\n  <p>Scalp care is an important part of a regular hair-care routine.</p>\n  <p>Washing your hair helps remove excess oil, sweat, and product buildup. However, washing frequency depends on your hair type, scalp condition, and lifestyle.</p>\n  <p>Some simple tips include:</p>\n  <ul>\n    <li>Choose a shampoo suitable for your hair and scalp.</li>\n    <li>Wash your hair as often as needed.</li>\n    <li>Rinse thoroughly to remove shampoo residue.</li>\n    <li>Avoid using excessively hot water.</li>\n    <li>Be gentle when washing and drying your hair.</li>\n  </ul>\n  <p>A comfortable, clean scalp can make everyday hair care easier.</p>\n\n  <h2>3. Avoid Excessive Heat Styling</h2>\n  <p>Frequent use of high-temperature styling tools can damage the hair shaft and contribute to dryness and breakage.</p>\n  <p>If you use hair dryers, straighteners, or curling irons, consider the following:</p>\n  <ul>\n    <li>Limit unnecessary heat styling.</li>\n    <li>Use lower heat settings when possible.</li>\n    <li>Apply a suitable heat-protectant product.</li>\n    <li>Avoid repeatedly applying heat to the same section of hair.</li>\n    <li>Allow your hair to air-dry when practical.</li>\n  </ul>\n  <p>Gentle styling habits can help reduce avoidable hair damage.</p>\n\n  <h2>4. Choose Products That Suit Your Hair</h2>\n  <p>Not every hair-care product works the same way for everyone.</p>\n  <p>When selecting products, consider your hair type, scalp needs, and personal preferences.</p>\n  <p>Look for products with clear ingredient information and directions for use. Avoid using multiple new products at the same time if you're unsure how your scalp will respond.</p>\n  <p>If you experience irritation after using a product, discontinue use.</p>\n\n  <h2>5. Be Gentle With Your Hair</h2>\n  <p>Everyday habits can affect the condition and appearance of your hair.</p>\n  <p>To reduce unnecessary stress on your hair:</p>\n  <ul>\n    <li>Avoid brushing aggressively.</li>\n    <li>Use a suitable comb or brush.</li>\n    <li>Be gentle when your hair is wet.</li>\n    <li>Avoid hairstyles that pull tightly on your hair.</li>\n    <li>Use soft towels or gently pat your hair dry.</li>\n  </ul>\n  <p>Small adjustments can help make your hair-care routine gentler.</p>\n\n  <h2>6. Support Hair Care Through a Balanced Lifestyle</h2>\n  <p>Hair care isn't limited to topical products. Overall health and nutrition are also important.</p>\n  <p>A balanced diet that includes adequate protein, vitamins, and minerals supports normal bodily functions, including normal hair growth.</p>\n  <p>Other helpful habits include:</p>\n  <ul>\n    <li>Eating a varied and balanced diet.</li>\n    <li>Getting adequate sleep.</li>\n    <li>Managing everyday stress.</li>\n    <li>Staying physically active.</li>\n    <li>Maintaining a consistent personal-care routine.</li>\n  </ul>\n  <p>If you notice unusual or persistent hair loss, consider consulting a qualified healthcare professional to identify possible causes.</p>\n\n  <h2>7. Be Consistent With Your Hair-Care Routine</h2>\n  <p>A simple routine that you can maintain is often more practical than a complicated one.</p>\n  <p>You might begin with three basic steps:</p>\n  <div class=\"vitared-fourth-blog__routine\">\n    <p><strong>Cleanse:</strong> Wash your hair and scalp with a suitable shampoo.</p>\n    <p><strong>Care:</strong> Use a conditioner or other hair-care product appropriate for your needs.</p>\n    <p><strong>Maintain:</strong> Follow a consistent routine and avoid habits that cause unnecessary hair damage.</p>\n  </div>\n  <p>Adjust your routine as needed based on how your hair and scalp respond.</p>\n\n  <h2>8. Where VitaHair Fits Into Your Routine</h2>\n  <p><strong>VitaHair</strong> is a topical hair and scalp serum in the Centum Vita product portfolio.</p>\n  <p>It is designed to complement your existing hair-care routine. Follow the directions on the product label for application and frequency of use.</p>\n  <p>When introducing a new topical product, consider testing it on a small area of skin first, if appropriate for the product instructions. Discontinue use if irritation occurs.</p>\n  <p>Remember that hair and scalp needs vary from person to person, and no topical product can guarantee specific results.</p>\n\n  <div class=\"vitared-fourth-blog__closing\">\n    <h2>Final Thoughts</h2>\n    <p>A consistent hair and scalp care routine doesn't need to be complicated. Gentle washing, suitable products, careful styling, and balanced lifestyle habits can all contribute to a thoughtful approach to hair care.</p>\n    <p>Start with simple steps that suit your needs and adjust your routine as necessary.</p>\n    <p>At <strong>Centum Vita</strong>, we believe personal care should be practical, thoughtful, and easy to incorporate into everyday life.</p>\n  </div>\n\n  <div class=\"vitared-fourth-blog__disclaimer\">\n    <h3>Disclaimer</h3>\n    <p>This article is for educational purposes only and is not a substitute for professional medical advice. VitaHair is a topical product intended for external use. Follow the product label and discontinue use if irritation occurs. Consult a qualified healthcare professional if you have persistent scalp concerns or unusual hair loss.</p>\n  </div>\n</article>"
+          }
+        }
+      },
+      "block_order": [
+        "blog_post_XtxmVX",
+        "blog_post_CbNddn",
+        "blog_post_XrV78R",
+        "blog_post_eNAaQL"
+      ],
+      "name": "VitaRed Featured Blogs",
+      "settings": {
+        "heading": "Wellness Journal",
+        "subtitle": "Clinical insights, nutritional science, and wellness rituals.",
+        "header_alignment": "center",
+        "section_bg": "#ffffff",
+        "heading_color": "#005131",
+        "card_bg": "#000000",
+        "padding_top": 8,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "main",
+    "vitared_recent_blogs_3EWwx8"
+  ]
+}

@@ -1,0 +1,438 @@
+{%- style -%}
+  @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap');
+
+  .luxury-hero-outer-{{ section.id }} {
+    position: relative;
+    z-index: 10;
+    overflow: visible !important;
+    background-color: #000;
+    padding-bottom: 0;
+  }
+
+  .luxury-hero-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    height: max(100vh, {{ section.settings.hero_height }}vh);
+    min-height: 100vh;
+    --hero-height: max(100vh, {{ section.settings.hero_height }}vh);
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+  }
+
+  /* Background Images */
+  .luxury-hero-{{ section.id }} .background-container {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .luxury-hero-{{ section.id }} .background-container img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .luxury-hero-{{ section.id }} .background-container > .svg-placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .luxury-hero-{{ section.id }} .desktop-background-container {
+    display: block;
+  }
+  .luxury-hero-{{ section.id }} .mobile-background-container {
+    display: none;
+  }
+
+  .luxury-hero-{{ section.id }} .background-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: {{ section.settings.overlay_color }};
+    opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    z-index: 2;
+    pointer-events: auto !important;
+  }
+
+  /* Central Elements */
+  .luxury-hero-{{ section.id }} .center-elements {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .luxury-hero-{{ section.id }} .hero-logo-box,
+  .luxury-hero-{{ section.id }} .floating-image-wrap,
+  .luxury-hero-{{ section.id }} .bottom-content {
+    pointer-events: auto;
+  }
+
+  .luxury-hero-{{ section.id }} .hero-logo-box {
+    text-align: center;
+    z-index: 15;
+    transform: translateY(-80px); /* Lift logo up to clear image space */
+  }
+
+  .luxury-hero-{{ section.id }} .hero-logo {
+    max-width: {{ section.settings.logo_width }}px;
+    opacity: {{ section.settings.logo_opacity | divided_by: 100.0 }};
+    transition: transform 0.3s ease;
+  }
+
+  .luxury-hero-{{ section.id }} .logo-text {
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(4rem, 15vw, 14rem); /* Slightly larger for impact */
+    line-height: 1;
+    font-weight: 900;
+    font-variation-settings: 'wght' 900;
+    color: rgba(255, 255, 255, 0.95);
+    mix-blend-mode: normal;
+    margin: 0;
+    padding: 0.08em 0;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .luxury-hero-{{ section.id }} .logo-text .logo-text--vita {
+    color: #ffffff;
+  }
+
+  .luxury-hero-{{ section.id }} .logo-text .logo-text--red {
+    color: #ffffff;
+  }
+
+
+  /* Scroll Indicator */
+  .luxury-hero-{{ section.id }} .scroll-indicator {
+    position: absolute;
+    bottom: 50px;
+    right: 50px;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .luxury-hero-{{ section.id }} .scroll-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid {{ section.settings.border_color }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+
+  .luxury-hero-{{ section.id }} .scroll-circle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(5px);
+  }
+
+  .luxury-hero-{{ section.id }} .scroll-circle svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: {{ section.settings.icon_color }};
+    stroke-width: 1.5;
+  }
+
+
+  @keyframes fadeInUpSimple {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes logoFade {
+    from { opacity: 0; transform: scale(1.1); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .luxury-hero-{{ section.id }} .animate-logo {
+     {% if section.settings.enable_animations %}
+      animation: logoFade 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+     {% endif %}
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .luxury-hero-outer-{{ section.id }} {
+      padding-bottom: 0 !important;
+    }
+ 
+    .luxury-hero-{{ section.id }} {
+      height: auto !important;
+      min-height: 100vh !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      overflow: visible;
+      position: relative;
+      padding: 80px 20px 40px 20px !important;
+      box-sizing: border-box;
+    }
+
+    .luxury-hero-{{ section.id }} .desktop-background-container {
+      display: none !important;
+    }
+    .luxury-hero-{{ section.id }} .mobile-background-container {
+      display: block !important;
+    }
+ 
+    .luxury-hero-{{ section.id }} .center-elements {
+      position: relative !important;
+      width: 100%;
+      height: auto;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+    }
+ 
+    .luxury-hero-{{ section.id }} .hero-logo-box {
+      transform: none !important;
+      margin: 0 auto 24px auto !important;
+      text-align: center;
+      animation: none;
+      position: relative;
+      z-index: 15;
+    }
+
+    .luxury-hero-{{ section.id }} .hero-logo {
+      max-width: {{ section.settings.logo_width_mobile }}px !important;
+      height: auto;
+      margin: 0 auto !important;
+      display: block !important;
+    }
+ 
+    .luxury-hero-{{ section.id }} .logo-text {
+      font-size: 2.8rem;
+      text-align: center;
+      width: 100%;
+    }
+ 
+ 
+    .luxury-hero-{{ section.id }} .scroll-indicator {
+      display: none !important;
+    }
+  }
+{%- endstyle -%}
+
+<div class="luxury-hero-outer-{{ section.id }}">
+<section class="luxury-hero-wrapper luxury-hero-{{ section.id }}">
+  <!-- Desktop Background Image -->
+  <div class="background-container desktop-background-container">
+    {%- assign desktop_hero_image = section.settings.desktop_image | default: section.settings.mobile_image -%}
+    {%- if desktop_hero_image != blank -%}
+      {{ desktop_hero_image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 2000, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: desktop_hero_image.alt }}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'svg-placeholder' }}
+    {%- endif -%}
+  </div>
+
+  <!-- Mobile Background Image -->
+  <div class="background-container mobile-background-container">
+    {%- assign mobile_hero_image = section.settings.mobile_image | default: section.settings.desktop_image -%}
+    {%- if mobile_hero_image != blank -%}
+      {{ mobile_hero_image | image_url: width: 1600 | image_tag: widths: '480, 750, 1000, 1200, 1600', sizes: '100vw', loading: 'eager', alt: mobile_hero_image.alt }}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'svg-placeholder' }}
+    {%- endif -%}
+  </div>
+  <div class="background-overlay" style="position: absolute; inset: 0; background-color: {{ section.settings.overlay_color }}; opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; z-index: 2; pointer-events: auto !important;"></div>
+
+  <div class="center-elements">
+
+  </div>
+
+  <!-- Scroll Indicator -->
+  {%- if section.settings.enable_scroll_indicator -%}
+    <div class="scroll-indicator" id="scroll-btn-{{ section.id }}" role="button" aria-label="Scroll to next section" tabindex="0">
+      <div class="scroll-circle">
+        <svg viewBox="0 0 24 24"><path d="M19 14l-7 7m0 0l-7-7m7 7V3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </div>
+    </div>
+    <script>
+      (function() {
+        var scrollBtn = document.getElementById('scroll-btn-{{ section.id }}');
+        if (scrollBtn) {
+          scrollBtn.addEventListener('click', function() {
+            var currentSec = document.getElementById('shopify-section-{{ section.id }}') || scrollBtn.closest('.luxury-hero-{{ section.id }}');
+            var nextSec = currentSec ? currentSec.nextElementSibling : null;
+            if (nextSec) {
+              nextSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+              window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
+            }
+          });
+          scrollBtn.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              var currentSec = document.getElementById('shopify-section-{{ section.id }}') || scrollBtn.closest('.luxury-hero-{{ section.id }}');
+              var nextSec = currentSec ? currentSec.nextElementSibling : null;
+              if (nextSec) {
+                nextSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              } else {
+                window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
+              }
+            }
+          });
+        }
+      })();
+    </script>
+  {%- endif -%}
+</section>
+</div>
+
+{% schema %}
+{
+  "name": "Luxury Gallery Hero",
+  "settings": [ 
+    {
+      "type": "header",
+      "content": "Desktop Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop hero image"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile hero image",
+      "info": "If left blank, the desktop image is used on mobile."
+    },
+
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay Opacity",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Logo Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_logo",
+      "label": "Show Logo",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo Image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 100,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "label": "Logo Width",
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "logo_width_mobile",
+      "min": 50,
+      "max": 300,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Logo Width",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "logo_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Logo Opacity",
+      "default": 100
+    },
+
+
+    {
+      "type": "header",
+      "content": "Scroll Indicator"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_scroll_indicator",
+      "label": "Enable Scroll Indicator",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Overall Styling"
+    },
+    {
+      "type": "range",
+      "id": "hero_height",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "label": "Hero Height",
+      "default": 80
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animations",
+      "label": "Enable Smooth Animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Gallery Hero",
+      "category": "Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,524 @@
+{% comment %} {%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  @media screen and (min-width: 768px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+      padding-left: 80px;
+      padding-right: 80px;
+    }
+  }
+
+  /* Banner Container */
+  .vitared-bundle-{{ section.id }} {
+    background-color: {{ section.settings.bg_color | default: '#005131' }};
+    border-radius: 48px;
+    padding: 32px;
+    color: {{ section.settings.text_color | default: '#ffffff' }};
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-bundle-{{ section.id }} {
+      padding: 80px;
+    }
+  }
+
+  /* Abstract Background Elements */
+  .vitared-bundle__bg-pattern {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .vitared-bundle__bg-blob-1 {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 384px;
+    height: 384px;
+    background-color: #a8bfa5;
+    border-radius: 50%;
+    filter: blur(100px);
+  }
+
+  .vitared-bundle__bg-blob-2 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 384px;
+    height: 384px;
+    background-color: #d1bfae;
+    border-radius: 50%;
+    filter: blur(100px);
+  }
+
+  /* Grid Layout */
+  .vitared-bundle__grid {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-bundle__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Typography */
+  .vitared-bundle__sub-label {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .vitared-bundle__heading {
+    font-family: 'Canela', serif !important;
+    font-size: 40px !important;
+    line-height: 1.1 !important;
+    color: inherit;
+    margin: 0 0 24px 0;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-bundle__heading {
+      font-size: 56px !important;
+    }
+  }
+
+  .vitared-bundle__text {
+    font-family: 'Canela', serif !important;
+    font-size: 18px !important;
+    line-height: 1.6 !important;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 448px;
+    margin: 0;
+  }
+
+  /* Image styling */
+  .vitared-bundle__img-wrap {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    height: auto;
+  }
+
+  .vitared-bundle__img {
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    display: block;
+  }
+{%- endstyle -%}
+
+<section class="section-{{ section.id }}-padding">
+  <div class="vitared-bundle-{{ section.id }}">
+    
+    <!-- Background Pattern -->
+    <div class="vitared-bundle__bg-pattern">
+      <div class="vitared-bundle__bg-blob-1"></div>
+      <div class="vitared-bundle__bg-blob-2"></div>
+    </div>
+    
+    <div class="vitared-bundle__grid">
+      <!-- Text Content -->
+      <div class="vitared-bundle__content">
+        {%- if section.settings.subheading != blank -%}
+          <span class="vitared-bundle__sub-label">{{ section.settings.subheading }}</span>
+        {%- endif -%}
+        
+        {%- if section.settings.heading != blank -%}
+          <h2 class="vitared-bundle__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        
+        {%- if section.settings.text != blank -%}
+          <p class="vitared-bundle__text">{{ section.settings.text }}</p>
+        {%- endif -%}
+      </div>
+      
+      <!-- Image Content -->
+      <div class="vitared-bundle__img-wrap">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 1000 | image_tag: class: 'vitared-bundle__img', loading: 'lazy' }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'vitared-bundle__img' }}
+        {%- endif -%}
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VitaRed Info Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Limited Bundle"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Cognitive Core Bundle"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Optimize your day and night. Includes 1x Brain & Focus jar and 1x Nightly Recovery jar for a 24-hour peak performance cycle."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Banner Image"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96,
+      "label": "Top Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96,
+      "label": "Bottom Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Top Padding (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Bottom Padding (Mobile)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Info Banner"
+    }
+  ]
+}
+{% endschema %} {% endcomment %}
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  @media screen and (min-width: 768px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+      padding-left: 80px;
+      padding-right: 80px;
+    }
+  }
+
+  /* Banner Container */
+  .vitared-bundle-{{ section.id }} {
+    background-color: {{ section.settings.bg_color | default: '#005131' }};
+    border-radius: 48px;
+    padding: 32px;
+    color: {{ section.settings.text_color | default: '#ffffff' }};
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-bundle-{{ section.id }} {
+      padding: 80px;
+    }
+  }
+
+  /* Abstract Background Elements */
+  .vitared-bundle__bg-pattern {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .vitared-bundle__bg-blob-1 {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 384px;
+    height: 384px;
+    background-color: #a8bfa5;
+    border-radius: 50%;
+    filter: blur(100px);
+  }
+
+  .vitared-bundle__bg-blob-2 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 384px;
+    height: 384px;
+    background-color: #d1bfae;
+    border-radius: 50%;
+    filter: blur(100px);
+  }
+
+  /* Grid Layout */
+  .vitared-bundle__grid {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-bundle__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Typography */
+  .vitared-bundle__sub-label {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .vitared-bundle__heading {
+    font-family: 'Canela', serif !important;
+    font-size: 40px !important;
+    line-height: 1.1 !important;
+    color: inherit;
+    margin: 0 0 24px 0;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-bundle__heading {
+      font-size: 56px !important;
+    }
+  }
+
+  .vitared-bundle__text {
+    font-family: 'Canela', serif !important;
+    font-size: 18px !important;
+    line-height: 1.6 !important;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 448px;
+    margin: 0;
+  }
+
+  /* Image styling */
+  .vitared-bundle__img-wrap {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    height: auto;
+  }
+
+  .vitared-bundle__img {
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    display: block;
+  }
+{%- endstyle -%}
+
+{%- assign banner_subheading = product.metafields.custom.banner_subheading.value -%}
+{%- assign banner_heading = product.metafields.custom.banner_heading.value -%}
+{%- assign banner_text = product.metafields.custom.banner_text.value -%}
+{%- assign banner_image = product.metafields.custom.banner_image.value -%}
+
+<section class="section-{{ section.id }}-padding">
+  <div class="vitared-bundle-{{ section.id }}">
+    
+    <!-- Background Pattern -->
+    <div class="vitared-bundle__bg-pattern">
+      <div class="vitared-bundle__bg-blob-1"></div>
+      <div class="vitared-bundle__bg-blob-2"></div>
+    </div>
+    
+    <div class="vitared-bundle__grid">
+      <!-- Text Content -->
+      <div class="vitared-bundle__content">
+        {%- if banner_subheading != blank -%}
+          <span class="vitared-bundle__sub-label">{{ banner_subheading }}</span>
+        {%- endif -%}
+        
+        {%- if banner_heading != blank -%}
+          <h2 class="vitared-bundle__heading">{{ banner_heading }}</h2>
+        {%- endif -%}
+        
+        {%- if banner_text != blank -%}
+          <p class="vitared-bundle__text">{{ banner_text }}</p>
+        {%- endif -%}
+      </div>
+      
+      <!-- Image Content -->
+      <div class="vitared-bundle__img-wrap">
+        {%- if banner_image != blank -%}
+          {{ banner_image | image_url: width: 1000 | image_tag: class: 'vitared-bundle__img', loading: 'lazy' }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'vitared-bundle__img' }}
+        {%- endif -%}
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VitaRed Info Banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#005131"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96,
+      "label": "Top Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96,
+      "label": "Bottom Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Top Padding (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Bottom Padding (Mobile)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Info Banner"
+    }
+  ]
+}
+{% endschema %}

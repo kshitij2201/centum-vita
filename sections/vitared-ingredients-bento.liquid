@@ -1,0 +1,568 @@
+{%- style -%}
+  /* Section Padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+  }
+
+  /* Scoped Variables */
+  #shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.bg_color | default: '#ffffff' }};
+  }
+
+  /* Inner Container */
+  .vitared-bento__inner-{{ section.id }} {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-bento__inner-{{ section.id }} {
+      padding-left: 80px;
+      padding-right: 80px;
+    }
+  }
+
+  /* Header */
+  .vitared-bento__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 48px;
+    gap: 24px;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-bento__header {
+      flex-direction: row;
+      align-items: flex-end;
+    }
+  }
+
+  .vitared-bento__subheading {
+    font-family: 'Canela', serif !important;
+    font-size: 11px !important;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #005131;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .vitared-bento__heading {
+    font-family: 'Canela', serif !important;
+    font-size: 36px !important;
+    line-height: 1.1 !important;
+    font-weight: bold !important;
+    color: #005131 !important;
+    margin: 0;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .vitared-bento__heading {
+      font-size: 48px !important;
+    }
+  }
+
+  .vitared-bento__link {
+    font-family: 'Canela', serif !important;
+    font-size: 13px !important;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #005131;
+    text-decoration: none;
+    border-bottom: 2px solid #005131;
+    padding-bottom: 4px;
+    transition: opacity 0.2s ease;
+  }
+
+  .vitared-bento__link:hover {
+    opacity: 0.7;
+  }
+
+  /* Grid Layout */
+  .vitared-bento__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-bento__grid {
+      grid-template-columns: repeat(12, 1fr);
+      gap: 32px;
+    }
+  }
+
+  /* Shared Typography for Cards */
+  .vitared-bento__card-title {
+    font-family: 'Canela', serif !important;
+    font-size: 28px !important;
+    font-weight: bold !important;
+    margin: 0 0 16px 0;
+    line-height: 1.2;
+  }
+
+  .vitared-bento__card-desc {
+    font-family: 'Canela', serif !important;
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+    margin: 0;
+  }
+
+  /* Featured Card (Left - 8 cols) */
+  .vitared-bento__featured {
+    position: relative;
+    border-radius: 32px;
+    overflow: hidden;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-bento__featured { grid-column: span 8; }
+  }
+
+  .vitared-bento__featured img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    transition: transform 0.7s ease;
+  }
+
+  .vitared-bento__featured:hover img {
+    transform: scale(1.05);
+  }
+
+  .vitared-bento__featured-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+    z-index: 2;
+  }
+
+  .vitared-bento__featured-content {
+    position: relative;
+    z-index: 3;
+    color: #ffffff;
+  }
+
+  /* Small Card 1 (Right top - 4 cols) */
+  .vitared-bento__small-1 {
+    background-color: #E8F5EE; /* tertiary-container */
+    color: #005131;
+    border-radius: 32px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-bento__small-1 { grid-column: span 4; }
+  }
+
+  .vitared-bento__dosage {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    font-family: 'Canela', serif !important;
+    font-size: 11px !important;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Small Card 2 (Left bottom - 4 cols) */
+  .vitared-bento__small-2 {
+    background-color: #006D43; /* secondary */
+    color: #ffffff;
+    border-radius: 32px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-bento__small-2 { grid-column: span 4; }
+  }
+
+  .vitared-bento__small-2 .vitared-bento__dosage {
+    border-top-color: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Usage Card (Right bottom - 8 cols) */
+  .vitared-bento__usage {
+    background-color: #FAF7F2; /* surface-container */
+    border-radius: 32px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-bento__usage { 
+      grid-column: span 8; 
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .vitared-bento__usage-img-wrap {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  @media screen and (min-width: 768px) {
+    .vitared-bento__usage-img-wrap {
+      width: 33.333%;
+      flex-shrink: 0;
+    }
+  }
+
+  .vitared-bento__usage-img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 16px;
+  }
+
+  .vitared-bento__usage-content {
+    flex: 1;
+  }
+
+  .vitared-bento__usage-list {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .vitared-bento__usage-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Canela', serif !important;
+    font-size: 14px;
+    color: #404942;
+  }
+
+  .vitared-bento__usage-list svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: #005131;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+{%- endstyle -%}
+
+<section class="section-{{ section.id }}-padding">
+  <div class="vitared-bento__inner-{{ section.id }}">
+    
+    <div class="vitared-bento__header">
+      <div>
+        <span class="vitared-bento__subheading">{{ section.settings.subheading }}</span>
+        <h2 class="vitared-bento__heading">{{ section.settings.heading | newline_to_br }}</h2>
+      </div>
+      {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+        <a href="{{ section.settings.link_url }}" class="vitared-bento__link">{{ section.settings.link_label }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="vitared-bento__grid">
+      
+      <!-- Featured Card (8 cols) -->
+      <div class="vitared-bento__featured">
+        {%- if section.settings.featured_image != blank -%}
+          {{ section.settings.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy' }}
+        {%- else -%}
+          {% # theme-check-disable MissingAsset %}
+          <img src="{{ 'placeholder-ingredient.jpg' | asset_url }}" alt="Featured Ingredient" width="800" height="400" loading="lazy">
+          {% # theme-check-enable MissingAsset %}
+        {%- endif -%}
+        <div class="vitared-bento__featured-overlay"></div>
+        <div class="vitared-bento__featured-content">
+          <h3 class="vitared-bento__card-title">{{ section.settings.featured_title | default: "Lion's Mane" }}</h3>
+          <p class="vitared-bento__card-desc" style="max-width: 400px; color: rgba(255,255,255,0.9);">
+            {{ section.settings.featured_desc | default: "Known as 'Nature's Nutrient for Neurons', it stimulates nerve growth factor (NGF) production." }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Small Card 1 (4 cols) -->
+      <div class="vitared-bento__small-1">
+        <h3 class="vitared-bento__card-title" style="color: #005131;">{{ section.settings.small_1_title | default: "Ashwagandha" }}</h3>
+        <p class="vitared-bento__card-desc" style="color: rgba(0,81,49,0.9); margin-bottom: 24px;">
+          {{ section.settings.small_1_desc | default: "Standardized KSM-66 extract to manage cortisol and reduce stress-induced brain fog." }}
+        </p>
+        {%- if section.settings.small_1_dosage != blank -%}
+          <div class="vitared-bento__dosage" style="color: #005131;">
+            Dosage: {{ section.settings.small_1_dosage }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Small Card 2 (4 cols) -->
+      <div class="vitared-bento__small-2">
+        <h3 class="vitared-bento__card-title" style="color: #ffffff;">{{ section.settings.small_2_title | default: "Bacopa Monnieri" }}</h3>
+        <p class="vitared-bento__card-desc" style="color: rgba(255,255,255,0.9); margin-bottom: 24px;">
+          {{ section.settings.small_2_desc | default: "Ancient Ayurvedic herb used for centuries to enhance memory formation and speed of information processing." }}
+        </p>
+        {%- if section.settings.small_2_dosage != blank -%}
+          <div class="vitared-bento__dosage" style="color: #ffffff;">
+            Dosage: {{ section.settings.small_2_dosage }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Usage Card (8 cols) -->
+      <div class="vitared-bento__usage">
+        <div class="vitared-bento__usage-img-wrap">
+          {%- if section.settings.usage_image != blank -%}
+            {{ section.settings.usage_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+          {%- else -%}
+            {% # theme-check-disable MissingAsset %}
+            <img src="{{ 'placeholder-usage.jpg' | asset_url }}" alt="Usage Ritual" width="400" height="400" loading="lazy">
+            {% # theme-check-enable MissingAsset %}
+          {%- endif -%}
+        </div>
+        <div class="vitared-bento__usage-content">
+          <h3 class="vitared-bento__card-title" style="color: #005131;">{{ section.settings.usage_title | default: "Suggested Ritual" }}</h3>
+          <p class="vitared-bento__card-desc" style="color: #404942;">
+            {{ section.settings.usage_desc | default: "Take 2 capsules daily, preferably with a light morning meal and 8oz of water. Consistency is key; peak effects are typically observed after 14 days of continuous use." }}
+          </p>
+          <ul class="vitared-bento__usage-list">
+            {%- if section.settings.usage_bullet_1 != blank -%}
+              <li>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                {{ section.settings.usage_bullet_1 }}
+              </li>
+            {%- endif -%}
+            {%- if section.settings.usage_bullet_2 != blank -%}
+              <li>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                {{ section.settings.usage_bullet_2 }}
+              </li>
+            {%- endif -%}
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VitaRed Ingredients Bento",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "The Science"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Bio-Active Ingredients"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link Label",
+      "default": "View Full Supplement Facts"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Card 1 (Featured - Large)"
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "featured_title",
+      "label": "Title",
+      "default": "Lion's Mane"
+    },
+    {
+      "type": "textarea",
+      "id": "featured_desc",
+      "label": "Description",
+      "default": "Known as 'Nature's Nutrient for Neurons', it stimulates nerve growth factor (NGF) production."
+    },
+    {
+      "type": "header",
+      "content": "Card 2 (Top Right - Small)"
+    },
+    {
+      "type": "text",
+      "id": "small_1_title",
+      "label": "Title",
+      "default": "Ashwagandha"
+    },
+    {
+      "type": "textarea",
+      "id": "small_1_desc",
+      "label": "Description",
+      "default": "Standardized KSM-66 extract to manage cortisol and reduce stress-induced brain fog."
+    },
+    {
+      "type": "text",
+      "id": "small_1_dosage",
+      "label": "Dosage text",
+      "default": "600mg"
+    },
+    {
+      "type": "header",
+      "content": "Card 3 (Bottom Left - Small)"
+    },
+    {
+      "type": "text",
+      "id": "small_2_title",
+      "label": "Title",
+      "default": "Bacopa Monnieri"
+    },
+    {
+      "type": "textarea",
+      "id": "small_2_desc",
+      "label": "Description",
+      "default": "Ancient Ayurvedic herb used for centuries to enhance memory formation and speed of information processing."
+    },
+    {
+      "type": "text",
+      "id": "small_2_dosage",
+      "label": "Dosage text",
+      "default": "300mg"
+    },
+    {
+      "type": "header",
+      "content": "Card 4 (Usage Ritual - Wide)"
+    },
+    {
+      "type": "image_picker",
+      "id": "usage_image",
+      "label": "Ritual Image"
+    },
+    {
+      "type": "text",
+      "id": "usage_title",
+      "label": "Title",
+      "default": "Suggested Ritual"
+    },
+    {
+      "type": "textarea",
+      "id": "usage_desc",
+      "label": "Description",
+      "default": "Take 2 capsules daily, preferably with a light morning meal and 8oz of water. Consistency is key; peak effects are typically observed after 14 days of continuous use."
+    },
+    {
+      "type": "text",
+      "id": "usage_bullet_1",
+      "label": "Bullet Point 1",
+      "default": "60 Capsules per jar"
+    },
+    {
+      "type": "text",
+      "id": "usage_bullet_2",
+      "label": "Bullet Point 2",
+      "default": "30-day supply"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 96,
+      "label": "Top Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 96,
+      "label": "Bottom Padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64,
+      "label": "Top Padding (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64,
+      "label": "Bottom Padding (Mobile)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VitaRed Ingredients Bento"
+    }
+  ]
+}
+{% endschema %}

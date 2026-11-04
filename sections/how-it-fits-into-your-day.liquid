@@ -1,0 +1,664 @@
+{%- style -%}
+  @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap');
+
+  #shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.background_color }} !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .day-map-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(72px, 10vw, 120px) 0;
+    background:
+      radial-gradient(circle at 18% 18%, rgba(190, 214, 146, 0.24), transparent 24%),
+      radial-gradient(circle at 82% 16%, rgba(11, 38, 5, 0.12), transparent 22%),
+      linear-gradient(180deg, {{ section.settings.background_color }} 0%, {{ section.settings.surface_color }} 100%);
+  }
+
+  .day-map-shell-{{ section.id }} {
+    width: min({{ section.settings.content_max_width }}px, calc(100% - 32px));
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .day-map-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .day-map-copy-{{ section.id }} {
+    color: {{ section.settings.text_color }};
+    position: relative;
+    z-index: 1;
+  }
+
+  .day-map-eyebrow-{{ section.id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(11, 38, 5, 0.12);
+    background: rgba(255, 255, 255, 0.48);
+    backdrop-filter: blur(10px);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 11px;
+    color: {{ section.settings.accent_color }};
+  }
+
+  .day-map-title-{{ section.id }} {
+    margin: 0;
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(2.5rem, 5.8vw, 5.4rem);
+    line-height: 0.95;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: {{ section.settings.text_color }};
+  }
+
+  .day-map-title-{{ section.id }} .accent {
+    color: {{ section.settings.accent_color }};
+  }
+
+  .day-map-lead-{{ section.id }} {
+    margin-top: 18px;
+    max-width: 44rem;
+    font-size: clamp(1rem, 1.1vw, 1.12rem);
+    line-height: 1.8;
+    color: {{ section.settings.body_color }};
+  }
+
+  .day-map-lead-{{ section.id }} p {
+    margin: 0 0 16px;
+  }
+
+  .day-map-kicker-{{ section.id }} {
+    margin-top: 26px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: {{ section.settings.accent_color }};
+  }
+
+  .day-map-visual-{{ section.id }} {
+    position: relative;
+    min-height: 560px;
+  }
+
+  .day-map-path-{{ section.id }} {
+    position: absolute;
+    top: 29px;
+    left: 50%;
+    width: 4px;
+    border-radius: 999px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, rgba(11, 38, 5, 0.28), rgba(11, 38, 5, 0.72), rgba(11, 38, 5, 0.28));
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .day-map-step-list-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    display: grid;
+    gap: 18px;
+  }
+
+  .day-map-step-{{ section.id }} {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 72px 1fr;
+    gap: 16px;
+    align-items: start;
+    padding: 0;
+  }
+
+  .day-map-step-spacer-{{ section.id }} {
+    min-height: 1px;
+  }
+
+  .day-map-step-{{ section.id }}::before {
+    content: none;
+  }
+
+  .day-map-step-{{ section.id }}:nth-child(odd) .day-map-step-spacer-{{ section.id }} {
+    grid-column: 3;
+  }
+
+  .day-map-step-{{ section.id }}:nth-child(odd) .day-map-step-badge-{{ section.id }} {
+    grid-column: 2;
+    justify-self: center;
+  }
+
+  .day-map-step-{{ section.id }}:nth-child(odd) .day-map-step-card-{{ section.id }} {
+    grid-column: 1;
+    justify-self: end;
+    left: -32px;
+    top: -75px;
+  }
+
+  .day-map-step-{{ section.id }}:nth-child(even) .day-map-step-spacer-{{ section.id }} {
+    grid-column: 1;
+  }
+
+  .day-map-step-{{ section.id }}:nth-child(even) .day-map-step-badge-{{ section.id }} {
+    grid-column: 2;
+    justify-self: center;
+  }
+
+  .day-map-step-{{ section.id }}:nth-child(even) .day-map-step-card-{{ section.id }} {
+    grid-column: 3;
+    justify-self: start;
+    left: 39px;
+    top: -5px;
+  }
+
+  .day-map-step-badge-{{ section.id }} {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: {{ section.settings.accent_color }};
+    color: #fff;
+    box-shadow: 0 16px 32px rgba(11, 38, 5, 0.16);
+    position: relative;
+    z-index: 3;
+    align-self: start;
+  }
+
+  .day-map-step-{{ section.id }}:nth-child(even) .day-map-step-badge-{{ section.id }} {
+    top: -39px;
+  }
+
+  .day-map-step-badge-{{ section.id }} span {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+  }
+
+  .day-map-step-card-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(11, 38, 5, 0.08);
+    box-shadow: 0 18px 40px rgba(11, 38, 5, 0.08);
+    padding: 20px 22px 22px;
+    min-height: 0;
+    z-index: 1;
+    align-self: start;
+  }
+
+  .day-map-step-badge-{{ section.id }},
+  .day-map-step-card-{{ section.id }} {
+    position: relative;
+  }
+
+  .day-map-step-badge-{{ section.id }} {
+    z-index: 3;
+  }
+
+  .day-map-step-list-{{ section.id }} {
+    z-index: 1;
+  }
+
+  .day-map-step-card-{{ section.id }}::after {
+    content: '';
+    position: absolute;
+    inset: auto -40px -56px auto;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(190, 214, 146, 0.28) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .day-map-step-title-{{ section.id }} {
+    margin: 0 0 10px;
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: {{ section.settings.text_color }};
+  }
+
+  .day-map-step-text-{{ section.id }} {
+    margin: 0;
+    color: {{ section.settings.body_color }};
+    line-height: 1.7;
+    font-size: 0.98rem;
+  }
+
+  .day-map-connector-{{ section.id }} {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: {{ section.settings.accent_color }};
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+  }
+
+  .day-map-connector-line-{{ section.id }} {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(11, 38, 5, 0.25), rgba(11, 38, 5, 0.06));
+  }
+
+  .day-map-animate-{{ section.id }} {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  .day-map-animate-{{ section.id }}.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1), transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .day-map-step-{{ section.id }} {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .day-map-step-{{ section.id }}.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 989px) {
+    .day-map-grid-{{ section.id }} {
+      grid-template-columns: 1fr;
+    }
+
+    .day-map-visual-{{ section.id }} {
+      min-height: auto;
+      order: -1;
+    }
+
+    .day-map-path-{{ section.id }} {
+      top: 29px;
+      left: 50%;
+      width: 4px;
+    }
+
+    .day-map-step-{{ section.id }} {
+      grid-template-columns: 1fr 56px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .day-map-step-{{ section.id }}::before {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .day-map-step-badge-{{ section.id }} {
+      width: 56px;
+      height: 56px;
+    }
+
+    .day-map-step-card-{{ section.id }} {
+      border-radius: 22px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .day-map-{{ section.id }} {
+      padding: 64px 0;
+    }
+
+    .day-map-shell-{{ section.id }} {
+      width: min(100%, calc(100% - 24px));
+    }
+
+    .day-map-eyebrow-{{ section.id }} {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+    }
+
+    .day-map-title-{{ section.id }} {
+      font-size: clamp(2rem, 12vw, 3.4rem);
+    }
+
+    .day-map-step-{{ section.id }} {
+      grid-template-columns: 1fr 56px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .day-map-step-badge-{{ section.id }} {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+    }
+
+    .day-map-step-card-{{ section.id }} {
+      padding: 18px;
+      min-height: 0;
+      border-radius: 22px;
+    }
+
+    .day-map-step-{{ section.id }}:nth-child(odd) .day-map-step-card-{{ section.id }} {
+      grid-column: 1;
+    }
+
+    .day-map-step-{{ section.id }}:nth-child(odd) .day-map-step-badge-{{ section.id }} {
+      grid-column: 2;
+    }
+
+    .day-map-step-{{ section.id }}:nth-child(odd) .day-map-step-spacer-{{ section.id }} {
+      grid-column: 3;
+    }
+
+    .day-map-step-{{ section.id }}:nth-child(even) .day-map-step-spacer-{{ section.id }} {
+      grid-column: 1;
+    }
+
+    .day-map-step-{{ section.id }}:nth-child(even) .day-map-step-badge-{{ section.id }} {
+      grid-column: 2;
+    }
+
+    .day-map-step-{{ section.id }}:nth-child(even) .day-map-step-card-{{ section.id }} {
+      grid-column: 3;
+    }
+
+    .day-map-step-title-{{ section.id }} {
+      font-size: 1rem;
+    }
+
+    .day-map-step-text-{{ section.id }} {
+      font-size: 0.94rem;
+    }
+  }
+{%- endstyle -%}
+
+<section class="day-map-{{ section.id }}">
+  <div class="day-map-shell-{{ section.id }}">
+    <div class="day-map-grid-{{ section.id }}">
+      <div class="day-map-copy-{{ section.id }}">
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="day-map-eyebrow-{{ section.id }} day-map-animate-{{ section.id }}">
+            {{ section.settings.eyebrow }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.title != blank -%}
+          <h2 class="day-map-title-{{ section.id }} day-map-animate-{{ section.id }}">
+            {%- if section.settings.title contains 'VITARED' -%}
+              {%- assign title_parts = section.settings.title | split: 'VITARED' -%}
+              {{ title_parts[0] }}<span class="accent">VITARED</span>{{ title_parts[1] }}
+            {%- else -%}
+              {{ section.settings.title }}
+            {%- endif -%}
+          </h2>
+        {%- endif -%}
+
+        <div class="day-map-lead-{{ section.id }} day-map-animate-{{ section.id }}">
+          {%- if section.settings.intro_1 != blank -%}
+            <p>{{ section.settings.intro_1 }}</p>
+          {%- endif -%}
+          {%- if section.settings.intro_2 != blank -%}
+            <p>{{ section.settings.intro_2 }}</p>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.kicker != blank -%}
+          <div class="day-map-kicker-{{ section.id }} day-map-animate-{{ section.id }}">
+            {{ section.settings.kicker }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="day-map-visual-{{ section.id }} day-map-animate-{{ section.id }}">
+        <div class="day-map-path-{{ section.id }}" aria-hidden="true"></div>
+        <div class="day-map-step-list-{{ section.id }}">
+          {%- for block in section.blocks -%}
+            <article class="day-map-step-{{ section.id }}" data-delay="{{ forloop.index0 }}">
+              <div class="day-map-step-badge-{{ section.id }}">
+                <span>{{ forloop.index }}</span>
+              </div>
+
+              <div class="day-map-step-card-{{ section.id }}">
+                <h3 class="day-map-step-title-{{ section.id }}">{{ block.settings.title }}</h3>
+                <p class="day-map-step-text-{{ section.id }}">{{ block.settings.text }}</p>
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    {%- if section.settings.footer_text != blank -%}
+      <div class="day-map-connector-{{ section.id }} day-map-animate-{{ section.id }}">
+        <span>{{ section.settings.footer_text }}</span>
+        <span class="day-map-connector-line-{{ section.id }}" aria-hidden="true"></span>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function() {
+    var section = document.querySelector('.day-map-{{ section.id }}');
+    if (!section) return;
+    var visual = section.querySelector('.day-map-visual-{{ section.id }}');
+    var path = section.querySelector('.day-map-path-{{ section.id }}');
+
+    function syncPath() {
+      if (!visual || !path) return;
+
+      var badges = section.querySelectorAll('.day-map-step-badge-{{ section.id }}');
+      if (!badges.length) return;
+
+      var firstBadge = badges[0];
+      var lastBadge = badges[badges.length - 1];
+      var visualRect = visual.getBoundingClientRect();
+      var firstRect = firstBadge.getBoundingClientRect();
+      var lastRect = lastBadge.getBoundingClientRect();
+
+      var top = firstRect.top - visualRect.top + (firstRect.height / 2);
+      var lastCenter = lastRect.top - visualRect.top + (lastRect.height / 2);
+      var height = Math.max(240, lastCenter - top + 11);
+
+      path.style.top = top + 'px';
+      path.style.bottom = 'auto';
+      path.style.height = height + 'px';
+    }
+
+    function revealAll() {
+      section.querySelectorAll('.day-map-animate-{{ section.id }}').forEach(function(el) {
+        el.classList.add('is-visible');
+      });
+
+      var steps = section.querySelectorAll('.day-map-step-{{ section.id }}');
+      steps.forEach(function(step, index) {
+        window.setTimeout(function() {
+          step.classList.add('is-visible');
+        }, 120 * index);
+      });
+
+      window.requestAnimationFrame(syncPath);
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            revealAll();
+            observer.disconnect();
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '0px 0px -12% 0px',
+        threshold: 0.18
+      });
+
+      observer.observe(section);
+    } else {
+      revealAll();
+    }
+
+    window.addEventListener('resize', syncPath);
+
+    document.addEventListener('shopify:section:load', function(e) {
+      if (e.detail.sectionId === '{{ section.id }}') {
+        revealAll();
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "How It Fits Into Your Day",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Wellness Made Simple"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "How It Fits Into Your Day"
+    },
+    {
+      "type": "textarea",
+      "id": "intro_1",
+      "label": "Intro Paragraph 1",
+      "default": "Healthy living shouldn't be complicated."
+    },
+    {
+      "type": "textarea",
+      "id": "intro_2",
+      "label": "Intro Paragraph 2",
+      "default": "Take two capsules daily with water, preferably with a meal, and make VITARED part of your everyday routine."
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker Text",
+      "default": "Simple, consistent, and built for real life."
+    },
+    {
+      "type": "text",
+      "id": "footer_text",
+      "label": "Footer Text",
+      "default": "A daily rhythm that stays easy"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#F3EEE7"
+    },
+    {
+      "type": "color",
+      "id": "surface_color",
+      "label": "Surface Gradient Color",
+      "default": "#E8E0D4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Title Color",
+      "default": "#0B2605"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body Color",
+      "default": "#2F3D2A"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#0B2605"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "label": "Maximum Width",
+      "default": 1280
+    }
+  ],
+  "blocks": [
+    {
+      "type": "day_step",
+      "name": "Day Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step Title",
+          "default": "Take 2 Capsules"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Step Text",
+          "default": "Take with water, preferably with a meal."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "How It Fits Into Your Day",
+      "category": "Product",
+      "blocks": [
+        {
+          "type": "day_step",
+          "settings": {
+            "title": "Take 2 Capsules",
+            "text": "Take with water, preferably with a meal."
+          }
+        },
+        {
+          "type": "day_step",
+          "settings": {
+            "title": "Enjoy with Water",
+            "text": "A simple habit that fits into breakfast, lunch, or dinner."
+          }
+        },
+        {
+          "type": "day_step",
+          "settings": {
+            "title": "Stay Consistent Every Day",
+            "text": "Keep it easy, keep it steady, and make it part of your routine."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

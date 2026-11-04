@@ -1,0 +1,963 @@
+{%- style -%}
+  @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap');
+
+  #shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.background_color }} !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .why-vitared-{{ section.id }} {
+    position: relative;
+    overflow: visible;
+    background:
+      radial-gradient(circle at 14% 18%, rgba(190, 214, 146, 0.22), transparent 26%),
+      radial-gradient(circle at 85% 14%, rgba(11, 38, 5, 0.12), transparent 24%),
+      linear-gradient(180deg, {{ section.settings.background_color }} 0%, {{ section.settings.surface_color }} 100%);
+    padding: clamp(72px, 9vw, 128px) 0;
+  }
+
+  .why-vitared-shell-{{ section.id }} {
+    width: min({{ section.settings.content_max_width }}px, calc(100% - 40px));
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .why-vitared-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 5vw, 84px);
+    align-items: center;
+  }
+
+  .why-vitared-copy-{{ section.id }} {
+    color: {{ section.settings.text_color }};
+    position: relative;
+    z-index: 2;
+  }
+
+  .why-vitared-eyebrow-{{ section.id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(11, 38, 5, 0.12);
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(10px);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 11px;
+    color: {{ section.settings.accent_color }};
+  }
+
+  .why-vitared-title-{{ section.id }} {
+    margin: 0;
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(2.5rem, 5.4vw, 5.4rem);
+    line-height: 0.94;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: {{ section.settings.text_color }};
+  }
+
+  .why-vitared-title-{{ section.id }} .accent {
+    color: {{ section.settings.accent_color }};
+  }
+
+  .why-vitared-intro-{{ section.id }} {
+    margin-top: 20px;
+    max-width: 48rem;
+    font-size: clamp(1rem, 1.1vw, 1.14rem);
+    line-height: 1.85;
+    color: {{ section.settings.body_color }};
+  }
+
+  .why-vitared-intro-{{ section.id }} p {
+    margin: 0 0 18px;
+  }
+
+  .why-vitared-kicker-{{ section.id }} {
+    margin-top: 28px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: {{ section.settings.accent_color }};
+  }
+
+  .why-vitared-visual-{{ section.id }} {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .why-vitared-glow-{{ section.id }},
+  .why-vitared-glow-{{ section.id }}::before,
+  .why-vitared-glow-{{ section.id }}::after {
+    position: absolute;
+    border-radius: 50%;
+    content: '';
+  }
+
+  .why-vitared-glow-{{ section.id }} {
+    inset: 10% 12%;
+    background: radial-gradient(circle, rgba(11, 38, 5, 0.14) 0%, rgba(11, 38, 5, 0.03) 42%, transparent 72%);
+    filter: blur(4px);
+    transform: scale(1);
+    animation: vitaredPulse-{{ section.id }} 8s ease-in-out infinite;
+  }
+
+  .why-vitared-glow-{{ section.id }}::before {
+    inset: 18% 18%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.16) 38%, transparent 70%);
+    box-shadow: 0 30px 80px rgba(11, 38, 5, 0.12);
+  }
+
+  .why-vitared-glow-{{ section.id }}::after {
+    inset: 34% 34%;
+    background: linear-gradient(180deg, rgba(11, 38, 5, 0.24), rgba(11, 38, 5, 0.05));
+    border: 1px solid rgba(11, 38, 5, 0.08);
+    transform: rotate(12deg);
+  }
+
+  .why-vitared-capsule-{{ section.id }} {
+    position: relative;
+    width: min(360px, 78vw);
+    aspect-ratio: 0.76;
+    border-radius: 42% 42% 28% 28% / 46% 46% 20% 20%;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.34)),
+      linear-gradient(160deg, rgba(11, 38, 5, 0.08), rgba(11, 38, 5, 0.02));
+    border: 1px solid rgba(11, 38, 5, 0.08);
+    box-shadow: 0 30px 90px rgba(11, 38, 5, 0.14);
+    backdrop-filter: blur(14px);
+    transform: translateY(0);
+    animation: vitaredFloat-{{ section.id }} 7s ease-in-out infinite;
+  }
+
+  .why-vitared-capsule-{{ section.id }}::before {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border-radius: inherit;
+    background:
+      radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.85), transparent 30%),
+      linear-gradient(180deg, rgba(11, 38, 5, 0.86), rgba(11, 38, 5, 0.56));
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .why-vitared-capsule-{{ section.id }}::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(11, 38, 5, 0.86), rgba(11, 38, 5, 0.56));
+    z-index: 1;
+  }
+
+  .why-vitared-capsule-content-{{ section.id }} {
+    position: absolute;
+    inset: 14px;
+    border-radius: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .why-vitared-capsule-content-inner-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .why-vitared-capsule-label-{{ section.id }} {
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    letter-spacing: 0.22em;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    padding: 0 20px;
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+  }
+
+  .why-vitared-capsule-image-{{ section.id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    display: block;
+    position: relative;
+    z-index: 2;
+  }
+
+  .why-vitared-capsule-image-fallback-{{ section.id }} {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.95);
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+  }
+
+  {%- if section.settings.visual_image != blank -%}
+    .why-vitared-glow-{{ section.id }} {
+      display: none;
+    }
+
+    .why-vitared-capsule-{{ section.id }} {
+      width: min(440px, 82vw);
+      aspect-ratio: auto;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+      animation: vitaredFloat-{{ section.id }} 7s ease-in-out infinite;
+    }
+
+    .why-vitared-capsule-{{ section.id }}::before,
+    .why-vitared-capsule-{{ section.id }}::after {
+      content: none;
+      display: none;
+    }
+
+    .why-vitared-capsule-content-{{ section.id }} {
+      inset: 0;
+    }
+
+    .why-vitared-capsule-content-inner-{{ section.id }} {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .why-vitared-capsule-image-{{ section.id }} {
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      object-fit: contain;
+      object-position: center center;
+    }
+  {%- endif -%}
+
+  .why-vitared-card-grid-{{ section.id }} {
+    margin-top: clamp(28px, 5vw, 48px);
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, 1.4vw, 14px);
+    width: min(820px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .why-vitared-card-{{ section.id }} {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    padding: 18px 20px;
+    border-radius: 24px;
+    border: 1px solid rgba(11, 38, 5, 0.1);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 46px rgba(11, 38, 5, 0.1);
+    transform: translateY(18px);
+    opacity: 0;
+    transition:
+      transform 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+      opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+      box-shadow 0.35s ease,
+      border-color 0.35s ease;
+  }
+
+  .why-vitared-card-{{ section.id }}::before {
+    content: '';
+    position: absolute;
+    inset: auto -40px -56px auto;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(190, 214, 146, 0.32) 0%, transparent 70%);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  .why-vitared-card-{{ section.id }}:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 70px rgba(11, 38, 5, 0.1);
+    border-color: rgba(11, 38, 5, 0.14);
+  }
+
+  .why-vitared-card-{{ section.id }}.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .why-vitared-card-front-{{ section.id }} {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  }
+
+  .why-vitared-card-hover-{{ section.id }} {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-end;
+    background: linear-gradient(160deg, {{ section.settings.accent_color }}, rgba(11, 38, 5, 0.88));
+    color: #ffffff;
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .why-vitared-card-{{ section.id }}:nth-child(odd) .why-vitared-card-hover-{{ section.id }} {
+    transform: translateX(-102%);
+  }
+
+  .why-vitared-card-{{ section.id }}:nth-child(even) .why-vitared-card-hover-{{ section.id }} {
+    transform: translateX(102%);
+  }
+
+  .why-vitared-card-{{ section.id }}:hover .why-vitared-card-hover-{{ section.id }} {
+    transform: translateX(0);
+  }
+
+  .why-vitared-card-{{ section.id }}:hover .why-vitared-card-front-{{ section.id }} {
+    opacity: 0.35;
+  }
+
+  .why-vitared-card-top-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .why-vitared-card-index-{{ section.id }} {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: {{ section.settings.accent_color }};
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    flex: 0 0 auto;
+    box-shadow: 0 10px 20px rgba(11, 38, 5, 0.12);
+  }
+
+  .why-vitared-card-title-{{ section.id }} {
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: {{ section.settings.text_color }};
+    margin: 0;
+  }
+
+  .why-vitared-card-copy-{{ section.id }} {
+    margin: 0;
+    margin-top: auto;
+    color: {{ section.settings.body_color }};
+    line-height: 1.55;
+    font-size: 0.95rem;
+    max-width: 58ch;
+  }
+
+  .why-vitared-card-copy-hover-{{ section.id }} {
+    margin: 0;
+    color: #ffffff;
+    line-height: 1.6;
+    font-size: 0.96rem;
+    max-width: 36ch;
+  }
+
+  .why-vitared-footer-{{ section.id }} {
+    margin-top: 26px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+  }
+
+  .why-vitared-animate-{{ section.id }} {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  .why-vitared-animate-{{ section.id }}.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1), transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  @keyframes vitaredFloat-{{ section.id }} {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+
+  @keyframes vitaredPulse-{{ section.id }} {
+    0%, 100% { transform: scale(1); opacity: 0.95; }
+    50% { transform: scale(1.03); opacity: 1; }
+  }
+
+  @media (max-width: 989px) {
+    .why-vitared-grid-{{ section.id }} {
+      grid-template-columns: 1fr;
+    }
+
+    .why-vitared-visual-{{ section.id }} {
+      min-height: 420px;
+      order: -1;
+    }
+
+    .why-vitared-card-grid-{{ section.id }} {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .why-vitared-{{ section.id }} {
+      padding: 64px 0;
+    }
+
+    .why-vitared-shell-{{ section.id }} {
+      width: min(100%, calc(100% - 28px));
+    }
+
+    .why-vitared-eyebrow-{{ section.id }} {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+    }
+
+    .why-vitared-title-{{ section.id }} {
+      font-size: clamp(2rem, 12vw, 3.4rem);
+    }
+
+    .why-vitared-intro-{{ section.id }} {
+      font-size: 0.98rem;
+    }
+
+    .why-vitared-visual-{{ section.id }} {
+      min-height: 0;
+      padding: 18px 0 10px;
+    }
+
+    {%- if section.settings.visual_image != blank -%}
+      .why-vitared-{{ section.id }} .why-vitared-visual-{{ section.id }} {
+        display: block;
+        overflow: visible;
+        padding: 0;
+      }
+
+      .why-vitared-{{ section.id }} .why-vitared-glow-{{ section.id }} {
+        display: none;
+      }
+
+      .why-vitared-{{ section.id }} .why-vitared-capsule-{{ section.id }} {
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: auto;
+        min-height: 0;
+        margin: 0 auto;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        backdrop-filter: none;
+        animation: none;
+        overflow: visible;
+      }
+
+      .why-vitared-{{ section.id }} .why-vitared-capsule-{{ section.id }}::before,
+      .why-vitared-{{ section.id }} .why-vitared-capsule-{{ section.id }}::after {
+        content: none;
+        display: none;
+      }
+
+      .why-vitared-{{ section.id }} .why-vitared-capsule-content-{{ section.id }} {
+        position: relative;
+        inset: auto;
+        padding: 0;
+        overflow: visible;
+      }
+
+      .why-vitared-{{ section.id }} .why-vitared-capsule-content-inner-{{ section.id }} {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+      }
+
+      .why-vitared-{{ section.id }} .why-vitared-capsule-image-{{ section.id }} {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+        object-position: center center;
+        display: block;
+      }
+
+      .why-vitared-{{ section.id }} .why-vitared-capsule-label-{{ section.id }} {
+        display: none;
+      }
+    {%- endif -%}
+
+    .why-vitared-capsule-{{ section.id }} {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .why-vitared-capsule-content-{{ section.id }} {
+      padding: 0 6px;
+    }
+
+    .why-vitared-capsule-content-inner-{{ section.id }} {
+      height: auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .why-vitared-capsule-image-{{ section.id }} {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+      object-position: center center;
+    }
+
+    .why-vitared-capsule-image-fallback-{{ section.id }} {
+      min-height: 280px;
+    }
+
+    .why-vitared-capsule-label-{{ section.id }} {
+      font-size: clamp(1.5rem, 8vw, 2.4rem);
+      letter-spacing: 0.18em;
+    }
+
+    .why-vitared-card-grid-{{ section.id }} {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .why-vitared-card-{{ section.id }} {
+      aspect-ratio: auto;
+      min-height: 143px;
+      padding: 14px 14px 16px;
+      border-radius: 20px;
+    }
+
+    .why-vitared-card-title-{{ section.id }} {
+      font-size: 1.08rem;
+    }
+
+    .why-vitared-card-hover-{{ section.id }} {
+      position: static;
+      inset: auto;
+      margin-top: 12px;
+      padding: 0;
+      background: transparent;
+      transform: none !important;
+      color: {{ section.settings.body_color }};
+    }
+
+    .why-vitared-card-{{ section.id }}:hover .why-vitared-card-front-{{ section.id }} {
+      opacity: 1;
+    }
+
+    .why-vitared-card-copy-hover-{{ section.id }} {
+      color: {{ section.settings.body_color }};
+      font-size: 0.93rem;
+      max-width: none;
+    }
+  }
+{%- endstyle -%}
+
+<section class="why-vitared-section why-vitared-{{ section.id }}">
+  <div class="why-vitared-shell-{{ section.id }}">
+    <div class="why-vitared-grid-{{ section.id }}">
+      <div class="why-vitared-copy-{{ section.id }}">
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="why-vitared-eyebrow-{{ section.id }} why-vitared-animate-{{ section.id }}">
+            {{ section.settings.eyebrow }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.title != blank -%}
+          <h2 class="why-vitared-title-{{ section.id }} why-vitared-animate-{{ section.id }}">
+            {%- if section.settings.title contains 'VITARED' -%}
+              {%- assign title_parts = section.settings.title | split: 'VITARED' -%}
+              {{ title_parts[0] }}<span class="accent">VITARED</span>{{ title_parts[1] }}
+            {%- else -%}
+              {{ section.settings.title }}
+            {%- endif -%}
+          </h2>
+        {%- endif -%}
+
+        <div class="why-vitared-intro-{{ section.id }} why-vitared-animate-{{ section.id }}">
+          {%- if section.settings.intro_1 != blank -%}
+            <p>{{ section.settings.intro_1 }}</p>
+          {%- endif -%}
+          {%- if section.settings.intro_2 != blank -%}
+            <p>{{ section.settings.intro_2 }}</p>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.kicker != blank -%}
+          <div class="why-vitared-kicker-{{ section.id }} why-vitared-animate-{{ section.id }}">
+            {{ section.settings.kicker }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="why-vitared-visual-{{ section.id }} why-vitared-animate-{{ section.id }}">
+        <div class="why-vitared-glow-{{ section.id }}" aria-hidden="true"></div>
+        <div class="why-vitared-capsule-{{ section.id }}" aria-hidden="true"></div>
+        <div class="why-vitared-capsule-content-{{ section.id }}">
+          <div class="why-vitared-capsule-content-inner-{{ section.id }}">
+            {%- if section.settings.visual_image != blank -%}
+              {%- assign visual_image_class = 'why-vitared-capsule-image-' | append: section.id -%}
+              {{ section.settings.visual_image | image_url: width: 1200 | image_tag: class: visual_image_class, loading: 'lazy', alt: section.settings.visual_image.alt | default: section.settings.visual_label }}
+            {%- elsif section.settings.visual_mode == 'image' -%}
+              <div class="why-vitared-capsule-image-fallback-{{ section.id }}">{{ section.settings.visual_label }}</div>
+            {%- endif -%}
+
+            {%- if section.settings.visual_image == blank -%}
+              {%- if section.settings.visual_mode == 'label' or section.settings.visual_mode == 'both' -%}
+                <div class="why-vitared-capsule-label-{{ section.id }}">{{ section.settings.visual_label }}</div>
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-vitared-card-grid-{{ section.id }}">
+      {%- assign feature_titles = section.settings.feature_1_title | append: '||' | append: section.settings.feature_2_title | append: '||' | append: section.settings.feature_3_title | append: '||' | append: section.settings.feature_4_title | split: '||' -%}
+      {%- assign feature_texts = section.settings.feature_1_text | append: '||' | append: section.settings.feature_2_text | append: '||' | append: section.settings.feature_3_text | append: '||' | append: section.settings.feature_4_text | split: '||' -%}
+      {%- for title in feature_titles -%}
+        {%- if title != blank -%}
+          <article class="why-vitared-card-{{ section.id }}" data-delay="{{ forloop.index0 }}" style="--stack-index: {{ forloop.index }};">
+            <div class="why-vitared-card-front-{{ section.id }}">
+              <div class="why-vitared-card-top-{{ section.id }}">
+                <div class="why-vitared-card-index-{{ section.id }}">{{ forloop.index }}</div>
+                <h3 class="why-vitared-card-title-{{ section.id }}">{{ title }}</h3>
+              </div>
+              <p class="why-vitared-card-copy-{{ section.id }}">Hover to read details</p>
+            </div>
+            <div class="why-vitared-card-hover-{{ section.id }}">
+              <p class="why-vitared-card-copy-hover-{{ section.id }}">{{ feature_texts[forloop.index0] }}</p>
+            </div>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.footer_text != blank -%}
+      <div class="why-vitared-footer-{{ section.id }} why-vitared-animate-{{ section.id }}">
+        {{ section.settings.footer_text }}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function() {
+    var section = document.querySelector('.why-vitared-{{ section.id }}');
+    if (!section) return;
+
+    var reveals = section.querySelectorAll('.why-vitared-animate-{{ section.id }}, .why-vitared-card-{{ section.id }}');
+
+    function revealAll() {
+      section.querySelectorAll('.why-vitared-animate-{{ section.id }}').forEach(function(el) {
+        el.classList.add('is-visible');
+      });
+
+      var cards = section.querySelectorAll('.why-vitared-card-{{ section.id }}');
+      cards.forEach(function(card, index) {
+        window.setTimeout(function() {
+          card.classList.add('is-visible');
+        }, 120 * index);
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            revealAll();
+            observer.disconnect();
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '0px 0px -12% 0px',
+        threshold: 0.18
+      });
+
+      observer.observe(section);
+    } else {
+      revealAll();
+    }
+
+    document.addEventListener('shopify:section:load', function(e) {
+      if (e.detail.sectionId === '{{ section.id }}') {
+        revealAll();
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Why VITARED",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Section 2"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Why Thousands Choose VITARED"
+    },
+    {
+      "type": "textarea",
+      "id": "intro_1",
+      "label": "Intro Paragraph 1",
+      "default": "Healthy habits begin with small, consistent choices. VITARED was created to make supporting your daily nutrition simple, convenient, and trustworthy."
+    },
+    {
+      "type": "textarea",
+      "id": "intro_2",
+      "label": "Intro Paragraph 2",
+      "default": "Every capsule contains a carefully selected blend of premium fruit and vegetable ingredients, developed to complement a balanced diet - not replace it."
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker Text",
+      "default": "Premium nutrition, simplified."
+    },
+    {
+      "type": "text",
+      "id": "footer_text",
+      "label": "Footer Text",
+      "default": "Designed for daily consistency"
+    },
+    {
+      "type": "header",
+      "content": "Feature Cards (Fallback Content)"
+    },
+    {
+      "type": "text",
+      "id": "feature_1_title",
+      "label": "Card 1 Title",
+      "default": "Plant-Based Formula"
+    },
+    {
+      "type": "textarea",
+      "id": "feature_1_text",
+      "label": "Card 1 Text",
+      "default": "Made with carefully selected fruits and vegetables inspired by nature."
+    },
+    {
+      "type": "text",
+      "id": "feature_2_title",
+      "label": "Card 2 Title",
+      "default": "Premium Ingredients"
+    },
+    {
+      "type": "textarea",
+      "id": "feature_2_text",
+      "label": "Card 2 Text",
+      "default": "Every ingredient is chosen for quality, consistency, and transparency."
+    },
+    {
+      "type": "text",
+      "id": "feature_3_title",
+      "label": "Card 3 Title",
+      "default": "Easy Daily Routine"
+    },
+    {
+      "type": "textarea",
+      "id": "feature_3_text",
+      "label": "Card 3 Text",
+      "default": "Just two capsules a day - no powders, no mixing, no hassle."
+    },
+    {
+      "type": "text",
+      "id": "feature_4_title",
+      "label": "Card 4 Title",
+      "default": "Manufactured with Quality"
+    },
+    {
+      "type": "textarea",
+      "id": "feature_4_text",
+      "label": "Card 4 Text",
+      "default": "Produced in facilities that follow strict quality standards."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "select",
+      "id": "visual_mode",
+      "label": "Visual Content Mode",
+      "options": [
+        { "value": "label", "label": "Label" },
+        { "value": "image", "label": "Image" },
+        { "value": "both", "label": "Both" }
+      ],
+      "default": "label"
+    },
+    {
+      "type": "text",
+      "id": "visual_label",
+      "label": "Visual Label",
+      "default": "VITARED"
+    },
+    {
+      "type": "image_picker",
+      "id": "visual_image",
+      "label": "Visual Image"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#F3EEE7"
+    },
+    {
+      "type": "color",
+      "id": "surface_color",
+      "label": "Surface Gradient Color",
+      "default": "#E8E0D4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Title Color",
+      "default": "#0B2605"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body Color",
+      "default": "#2F3D2A"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#0B2605"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "label": "Maximum Width",
+      "default": 1280
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature_card",
+      "name": "Feature Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Plant-Based Formula"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Card Text",
+          "default": "Made with carefully selected fruits and vegetables inspired by nature."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why VITARED",
+      "category": "Product",
+      "blocks": [
+        {
+          "type": "feature_card",
+          "settings": {
+            "title": "Plant-Based Formula",
+            "text": "Made with carefully selected fruits and vegetables inspired by nature."
+          }
+        },
+        {
+          "type": "feature_card",
+          "settings": {
+            "title": "Premium Ingredients",
+            "text": "Every ingredient is chosen for quality, consistency, and transparency."
+          }
+        },
+        {
+          "type": "feature_card",
+          "settings": {
+            "title": "Easy Daily Routine",
+            "text": "Just two capsules a day - no powders, no mixing, no hassle."
+          }
+        },
+        {
+          "type": "feature_card",
+          "settings": {
+            "title": "Manufactured with Quality",
+            "text": "Produced in facilities that follow strict quality standards."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

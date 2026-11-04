@@ -1,0 +1,1487 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "luxury_hero_rJDTxx": {
+      "type": "luxury-hero",
+      "name": "Luxury Gallery Hero",
+      "settings": {
+        "desktop_image": "shopify://shop_images/VitaFocus_Supplement_Trio_with_Natural_Ingredients.png",
+        "mobile_image": "shopify://shop_images/Vita_Supplement_Trio_with_Fresh_Ingredients.png",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30,
+        "show_logo": true,
+        "logo_width": 400,
+        "logo_width_mobile": 140,
+        "logo_opacity": 100,
+        "enable_scroll_indicator": true,
+        "icon_color": "#ffffff",
+        "border_color": "#ffffff",
+        "hero_height": 80,
+        "enable_animations": true
+      }
+    },
+    "vitared_science_hero_NWpNBR": {
+      "type": "vitared-science-hero",
+      "disabled": true,
+      "name": "VitaRed Science Hero",
+      "settings": {
+        "bg_image": "shopify://shop_images/Vita_Wellness_Supplement_Trio.png",
+        "tag": "",
+        "heading": "",
+        "subtitle": "",
+        "show_scroll_indicator": true,
+        "heading_color": "#005131",
+        "subtitle_color": "#414844",
+        "tag_bg_color": "{{ settings.color_palette.background }}",
+        "tag_text_color": "#191c1e"
+      }
+    },
+    "luxury_hero_AyBrry": {
+      "type": "luxury-hero",
+      "disabled": true,
+      "name": "Luxury Gallery Hero",
+      "settings": {
+        "overlay_color": "{{ settings.color_palette.background }}",
+        "overlay_opacity": 0,
+        "show_logo": false,
+        "logo_width": 100,
+        "logo_width_mobile": 50,
+        "logo_opacity": 0,
+        "enable_scroll_indicator": true,
+        "icon_color": "#ffffff",
+        "border_color": "#ffffff",
+        "hero_height": 50,
+        "enable_animations": false
+      }
+    },
+    "vitared_health_benefits_NyHBED": {
+      "type": "vitared-health-benefits",
+      "name": "VitaRed Health Benefits",
+      "settings": {
+        "heading": "<strong>One Brand.</strong> <strong>Many Ways to Wellness.</strong>",
+        "text": "<p>At <strong>Centum Vita</strong>, we believe everyday wellness can take many forms. From <strong>VitaRed</strong> and plant-based nutrition to <strong>VitaFocus</strong> and brain & focus wellness, and <strong>VitaHair</strong> for hair and scalp care, our thoughtfully formulated products are designed to fit naturally into your daily routine.</p>",
+        "left_image": "shopify://shop_images/Hand_Pinching_an_Ivory_Capsule_left.png",
+        "right_image": "shopify://shop_images/Hand_Pinching_an_Ivory_Capsule_right.png",
+        "bg_color": "",
+        "primary_color": "#005131",
+        "text_muted_color": "#1c1c19",
+        "padding_top_desktop": 48,
+        "padding_bottom_desktop": 48,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "vitared_organic_hero_7tFrDf": {
+      "type": "vitared-organic-hero",
+      "name": "Organic Vitality Hero",
+      "settings": {
+        "eyebrow": "",
+        "title": "Why Thousands",
+        "title_italic": "Choose CENTUM VITA",
+        "description": "<p>At <strong>Centum Vita</strong>, we create thoughtfully formulated products designed to fit naturally into everyday life. From <strong>VitaRed</strong> for plant-based nutrition and <strong>VitaFocus</strong> for brain and focus wellness to <strong>VitaHair</strong> for hair and scalp care, each product is developed with convenience, quality, and carefully selected ingredients in mind.</p><p>We believe wellness doesn't need to be complicated. Our products are designed to complement your everyday routines and make it easier to stay consistent with the habits that support your well-being.</p>",
+        "button_label": "The Collection",
+        "button_link": "shopify://collections/all",
+        "button_icon": "expand_more",
+        "image": "shopify://shop_images/science_and_research_image_4.png",
+        "show_note": true,
+        "note_title": "Note 01",
+        "note_text": "&nbsp;“Thoughtfully formulated products, designed for different aspects of everyday wellness—from nutrition and focus to hair and scalp care.”&nbsp;",
+        "bg_color": "",
+        "primary_color": "#003820",
+        "secondary_color": "#006d43",
+        "text_muted_color": "#404942",
+        "padding_top_desktop": 48,
+        "padding_bottom_desktop": 48,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 32
+      }
+    },
+    "vitared_featured_products_t3Xwyn": {
+      "type": "vitared-featured-products",
+      "name": "VitaRed Featured Products",
+      "settings": {
+        "heading": "CENTUM VITA COLLECTION",
+        "cta_label": "Explore Whole Ritual",
+        "cta_url": "",
+        "primary_product": "fruits-and-veggies",
+        "primary_name": "Fruit & Veggie Wellness Capsule",
+        "primary_desc": "Our signature daily vitality blend. A concentrated essence of 30 nutrient-dense whole foods for cellular optimization.",
+        "primary_badge": "",
+        "primary_price": "$39.99",
+        "secondary_product": "brain-focus-formula",
+        "secondary_name": "Daily Vitality Ritual",
+        "secondary_desc": "A comprehensive 30-day supply of our most potent extracts, designed to enhance the effects of your core capsules.",
+        "secondary_price": "$48.00",
+        "secondary_cta_url": "",
+        "bg_color": "#ffffff",
+        "primary_color": "#005131",
+        "secondary_color": "#006d43",
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 96,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "vitared_ingredients_bento_pFmXY6": {
+      "type": "vitared-ingredients-bento",
+      "name": "VitaRed Ingredients Bento",
+      "settings": {
+        "subheading": "VITARED & VITAFOCUS",
+        "heading": "Everyday Wellness, Thoughtfully Formulated",
+        "link_label": "View Full Supplement Facts",
+        "link_url": "",
+        "featured_image": "shopify://shop_images/VITA_Red_and_Focus_Wellness_Still_Life.png",
+        "featured_title": "Thoughtfully Selected Ingredients",
+        "featured_desc": "Centum Vita combines carefully selected ingredients across VitaRed and VitaFocus, with each formula designed for a specific aspect of everyday wellness. VitaRed brings together plant-based fruit and vegetable ingredients, while VitaFocus is formulated to complement your daily brain and focus wellness routine.",
+        "small_1_title": "Why These Formulas?",
+        "small_1_desc": "VitaRed and VitaFocus are designed with different wellness goals in mind. Together, they reflect our approach to creating convenient, thoughtfully formulated products that fit naturally into modern daily routines.",
+        "small_1_dosage": "TWO DAILY WELLNESS FORMULAS",
+        "small_2_title": "Our Wellness Approach",
+        "small_2_desc": "From plant-based nutrition to brain and focus wellness, our formulas are developed with a focus on ingredient selection, quality, consistency, and convenient everyday use.",
+        "small_2_dosage": "THOUGHTFULLY FORMULATED",
+        "usage_image": "shopify://shop_images/VITARED_and_VITAFocus_Supplement_Showcase.png",
+        "usage_title": "Simple Daily Wellness",
+        "usage_desc": "VitaRed and VitaFocus are designed to fit easily into your daily routine. Follow the recommended directions for each product and make them part of a balanced approach to nutrition, healthy habits, and everyday wellness.",
+        "usage_bullet_1": "60 Capsules per bottle",
+        "usage_bullet_2": "30-day supply",
+        "bg_color": "#ffffff",
+        "padding_top_desktop": 96,
+        "padding_bottom_desktop": 96,
+        "padding_top_mobile": 64,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "vitared_featured_product_1_BLU36a": {
+      "type": "vitared-featured-product-1",
+      "name": "VitaRed Featured Product",
+      "settings": {
+        "product": "peptide-hair-growth-serum",
+        "product_name": "Fruit & Veggie Wellness Capsule",
+        "product_desc": "A curated alchemy of rare botanicals and ancestral wisdom, crafted to enhance your daily vitality ritual.",
+        "category_tag": "",
+        "floating_badge": "",
+        "show_subscribe": false,
+        "subscribe_discount": "20",
+        "subscribe_price": "$48.00",
+        "subscribe_sub_text": "Delivered every 30 days. Cancel anytime.",
+        "onetime_price": "$60.00",
+        "atc_label": "Add to Cart",
+        "view_label": "View Product",
+        "view_url": "",
+        "badge_1": "Non-GMO",
+        "badge_2": "Lab Tested",
+        "badge_3": "Sustainable",
+        "bg_color": "#faf7f2",
+        "primary_color": "#005131",
+        "text_color": "#1c1c19",
+        "text_muted_color": "#404942",
+        "padding_top_desktop": 80,
+        "padding_bottom_desktop": 80,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "vitared_ingredients_bento_grQHRV": {
+      "type": "vitared-ingredients-bento",
+      "name": "VitaRed Ingredients Bento",
+      "settings": {
+        "subheading": "VitaHair",
+        "heading": "Hair & Scalp Care",
+        "link_label": "View Full Supplement Facts",
+        "link_url": "",
+        "featured_image": "shopify://shop_images/vitahair_info_banner.jpg",
+        "featured_title": "Thoughtfully Selected Ingredients",
+        "featured_desc": "VitaHair combines carefully selected ingredients in a convenient topical formula designed to complement your everyday hair and scalp care routine. Each ingredient is selected with attention to formulation, quality, and a thoughtful approach to personal care.",
+        "small_1_title": "Why This Formula?",
+        "small_1_desc": "Rather than making your hair-care routine complicated, VitaHair is designed to provide a simple and convenient way to incorporate targeted scalp care into your day. Its topical format makes it easy to apply directly as part of your regular hair-care routine.",
+        "small_1_dosage": "APPLICATION: USE AS DIRECTED",
+        "small_2_title": "Our Hair & Scalp Formula",
+        "small_2_desc": "Every bottle of VitaHair is thoughtfully formulated with selected ingredients designed for convenient everyday hair and scalp care. We focus on quality, consistency, and an easy-to-use topical format.",
+        "small_2_dosage": "APPLICATION: USE AS DIRECTED",
+        "usage_image": "shopify://shop_images/1789583347232-generated-label-image-3.jpg",
+        "usage_title": "Simple Daily Hair Care",
+        "usage_desc": "Apply VitaHair as directed on the product label and make it part of your regular hair and scalp care routine. Consistency and gentle hair-care practices can help you maintain a thoughtful approach to everyday personal care.",
+        "usage_bullet_1": "Convenient topical application",
+        "usage_bullet_2": "Thoughtfully selected ingredients",
+        "bg_color": "#ffffff",
+        "padding_top_desktop": 96,
+        "padding_bottom_desktop": 96,
+        "padding_top_mobile": 64,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "vitared_story_pNEYRf": {
+      "type": "vitared-story",
+      "name": "VitaRed Story",
+      "settings": {
+        "heading": "Wellness, Inspired by Nature. Thoughtfully Formulated.&nbsp;",
+        "heading_alignment": "left",
+        "text": "<p>At <strong>Centum Vita</strong>, we bring together thoughtfully selected ingredients and carefully considered formulations to support different aspects of everyday wellness. <strong>VitaRed</strong> complements daily nutrition with a blend of fruit and vegetable ingredients, <strong>VitaFocus</strong> supports your everyday brain and focus wellness routine, and <strong>VitaHair</strong> brings targeted care to your hair and scalp routine. Together, our products are designed to make wellness simple, convenient, and part of everyday life.</p>",
+        "color_scheme": "scheme-1",
+        "bg_color": "",
+        "text_color": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "section_F9fMc4": {
+      "type": "section",
+      "blocks": {
+        "group_Q6JxNp": {
+          "type": "group",
+          "name": "Content",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 16,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fill",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "text_XmzkXY": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "text": "<h2>A size for every occasion</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h3",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "button_aCXUUG": {
+              "type": "button",
+              "name": "t:names.button",
+              "settings": {
+                "label": "SHOP NOW",
+                "link": "shopify://collections/all",
+                "open_in_new_tab": false,
+                "style_class": "button-unstyled",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_XmzkXY",
+            "button_aCXUUG"
+          ]
+        },
+        "comparison_slider_YEKHnD": {
+          "type": "comparison-slider",
+          "name": "t:names.comparison_slider",
+          "settings": {
+            "slider_style": "horizontal",
+            "show_text": false,
+            "before_text": "",
+            "after_text": "",
+            "text_preset": "",
+            "text_position_horizontal": "start",
+            "text_position_vertical": "start",
+            "text_background": false,
+            "text_background_color": "#ffffff",
+            "text_corner_radius": 0,
+            "text_color": "{{ settings.color_palette.foreground }}",
+            "image_ratio": "landscape",
+            "width": "custom",
+            "custom_width": 50,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "slider_bg_color": "",
+            "slider_handle_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "group_Q6JxNp",
+        "comparison_slider_YEKHnD"
+      ],
+      "disabled": true,
+      "name": "Size comparison ",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "flex-start",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 50,
+        "section_width": "page-width",
+        "section_height": "small",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "{{ settings.color_palette.background }}",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 82,
+        "padding-block-end": 82
+      }
+    },
+    "why_vitared_m8FgFH": {
+      "type": "why-vitared",
+      "blocks": {
+        "feature_card_y8EfyM": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Plant-Based Formula",
+            "text": "Made with carefully selected fruits and vegetables inspired by nature."
+          }
+        },
+        "feature_card_AcU6Tr": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Premium Ingredients",
+            "text": "Every ingredient is chosen for quality, consistency, and transparency."
+          }
+        },
+        "feature_card_64YWaW": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Easy Daily Routine",
+            "text": "Just two capsules a day - no powders, no mixing, no hassle."
+          }
+        },
+        "feature_card_raW3iA": {
+          "type": "feature_card",
+          "settings": {
+            "title": "Manufactured with Quality",
+            "text": "Produced in facilities that follow strict quality standards."
+          }
+        }
+      },
+      "block_order": [
+        "feature_card_y8EfyM",
+        "feature_card_AcU6Tr",
+        "feature_card_64YWaW",
+        "feature_card_raW3iA"
+      ],
+      "disabled": true,
+      "name": "Why VITARED",
+      "settings": {
+        "eyebrow": "",
+        "title": "Why Thousands Choose VITARED",
+        "intro_1": "Healthy habits begin with small, consistent choices. VITARED was created to make supporting your daily nutrition simple, convenient, and trustworthy.",
+        "intro_2": "Every capsule contains a carefully selected blend of premium fruit and vegetable ingredients, developed to complement a balanced diet - not replace it.",
+        "kicker": "Premium nutrition, simplified.",
+        "footer_text": "",
+        "feature_1_title": "Plant-Based Formula",
+        "feature_1_text": "Made with carefully selected fruits and vegetables inspired by nature.",
+        "feature_2_title": "Premium Ingredients",
+        "feature_2_text": "Every ingredient is chosen for quality, consistency, and transparency.",
+        "feature_3_title": "Easy Daily Routine",
+        "feature_3_text": "Just two capsules a day - no powders, no mixing, no hassle.",
+        "feature_4_title": "Manufactured with Quality",
+        "feature_4_text": "Produced in facilities that follow strict quality standards.",
+        "visual_mode": "image",
+        "visual_label": "VITARED",
+        "visual_image": "shopify://shop_images/lable_on_bottle.png",
+        "background_color": "#f3eee7",
+        "surface_color": "#e8e0d4",
+        "text_color": "#0b2605",
+        "body_color": "#2f3d2a",
+        "accent_color": "#0b2605",
+        "content_max_width": 1280
+      }
+    },
+    "featured_product_information_9WAPkm": {
+      "type": "featured-product-information",
+      "blocks": {
+        "media-gallery": {
+          "type": "_featured-product-information-carousel",
+          "static": true,
+          "settings": {
+            "aspect_ratio": "adapt",
+            "constrain_to_viewport": true,
+            "media_fit": "contain",
+            "media_radius": 0,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": true,
+            "icons_style": "arrow",
+            "slideshow_controls_style": "counter",
+            "slideshow_mobile_controls_style": "dots",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 44,
+            "thumbnail_radius": 0,
+            "padding-block-start": 74,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 30,
+            "sticky_details_desktop": true,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_kHwCnr": {
+              "type": "group",
+              "name": "t:names.header",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "jumbo_text_VEpVrH": {
+                  "type": "jumbo-text",
+                  "name": "t:names.jumbo_text",
+                  "settings": {
+                    "text": "VITARED Fruits & Veggies Capsules",
+                    "font": "accent",
+                    "alignment": "center",
+                    "line_height": "0.8",
+                    "letter_spacing": "-0.03em",
+                    "case": "uppercase",
+                    "text_effect": "none",
+                    "animation_repeat": true,
+                    "text_color": ""
+                  },
+                  "blocks": {}
+                },
+                "product_description_hgXrkK": {
+                  "type": "product-description",
+                  "name": "t:names.product_description",
+                  "settings": {
+                    "text": "{{ closest.product.description }}",
+                    "width": "fit-content",
+                    "max_width": "none",
+                    "alignment": "center",
+                    "type_preset": "paragraph",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "price_JdWeTX": {
+                  "type": "price",
+                  "name": "t:names.product_price",
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": true,
+                    "show_tax_info": true,
+                    "type_preset": "h4",
+                    "width": "100%",
+                    "alignment": "left",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "text_color": "",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "jumbo_text_VEpVrH",
+                "product_description_hgXrkK",
+                "price_JdWeTX"
+              ]
+            },
+            "review_QqN7qk": {
+              "type": "review",
+              "name": "t:names.product_review_stars",
+              "settings": {
+                "stars_style": "shaded",
+                "show_number": true,
+                "text_color": "",
+                "type_preset": "paragraph",
+                "width": "100%",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "variant_picker_NmUYy9": {
+              "type": "variant-picker",
+              "name": "t:names.product_variant_picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": true,
+                "option_label_text_color": "",
+                "variant_style_class": "default",
+                "custom_variant_background": "{{ settings.color_palette.background }}",
+                "custom_variant_text": "{{ settings.color_palette.foreground }}",
+                "custom_variant_border": "{{ settings.color_palette.foreground }}",
+                "selected_variant_style_class": "default",
+                "custom_selected_variant_background": "{{ settings.color_palette.foreground }}",
+                "custom_selected_variant_text": "{{ settings.color_palette.background }}",
+                "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 8,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "buy_buttons_wkJaLX": {
+              "type": "buy-buttons",
+              "name": "t:names.product_buy_buttons",
+              "settings": {
+                "stacking": false,
+                "text_color": "",
+                "show_pickup_availability": true,
+                "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "static": true,
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button-secondary",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            }
+          },
+          "block_order": [
+            "group_kHwCnr",
+            "review_QqN7qk",
+            "variant_picker_NmUYy9",
+            "buy_buttons_wkJaLX"
+          ]
+        }
+      },
+      "disabled": true,
+      "custom_css": [],
+      "name": "t:names.featured_product_information",
+      "settings": {
+        "product": "vitared-fruits-veggies-capsules",
+        "content_width": "content-full-width",
+        "desktop_media_position": "left",
+        "equal_columns": true,
+        "limit_details_width": false,
+        "gap": 48,
+        "background_color": "",
+        "padding-block-start": 51,
+        "padding-block-end": 39
+      }
+    },
+    "section_nNqFtK": {
+      "type": "section",
+      "blocks": {
+        "text_ntrT4U": {
+          "type": "text",
+          "settings": {
+            "text": "<p>At the heart of every product lies a unique story, driven by our passion for quality and innovation. Each item enhances your everyday life and sparks joy.</p>",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "button_4KHw9T": {
+          "type": "button",
+          "settings": {
+            "label": "Shop now",
+            "link": "shopify://collections/all",
+            "open_in_new_tab": false,
+            "style_class": "button-unstyled",
+            "custom_button_background": "{{ settings.color_palette.foreground }}",
+            "custom_button_text": "{{ settings.color_palette.background }}",
+            "custom_button_border": "{{ settings.color_palette.background }}",
+            "link_text_color": "",
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_ntrT4U",
+        "button_4KHw9T"
+      ],
+      "disabled": true,
+      "name": "t:names.pull_quote",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 64,
+        "padding-block-end": 64
+      }
+    },
+    "featured_product_information_wKTWnd": {
+      "type": "featured-product-information",
+      "blocks": {
+        "media-gallery": {
+          "type": "_featured-product-information-carousel",
+          "static": true,
+          "settings": {
+            "aspect_ratio": "adapt",
+            "constrain_to_viewport": true,
+            "media_fit": "contain",
+            "media_radius": 0,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": true,
+            "icons_style": "arrow",
+            "slideshow_controls_style": "counter",
+            "slideshow_mobile_controls_style": "dots",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 44,
+            "thumbnail_radius": 0,
+            "padding-block-start": 100,
+            "padding-block-end": 95,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 28,
+            "sticky_details_desktop": true,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_7nnRLr": {
+              "type": "group",
+              "name": "t:names.header",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "product_title_J4crdG": {
+                  "type": "product-title",
+                  "name": "t:names.title",
+                  "settings": {
+                    "width": "fit-content",
+                    "max_width": "narrow",
+                    "alignment": "left",
+                    "type_preset": "h3",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "text_r3bCWw": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<h4>Our signature formula combines carefully selected <strong>fruits and vegetables </strong>into one convenient daily supplement.<br/>Whether you're working, studying, traveling, or staying active, <strong>VITARED</strong> helps make your wellness routine easier .</h4><h4>✔ 600 mg Fruit & Vegetable Blend<br/>✔ 60 Capsules<br/>✔ 30-Day Supply<br/>✔ Plant-Based<br/>✔ Gluten Free<br/>✔ Dairy Free<br/>✔ Soy Free<br/>✔ Non-GMO</h4>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "price_A8B7Lf": {
+                  "type": "price",
+                  "name": "t:names.product_price",
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": true,
+                    "show_tax_info": true,
+                    "type_preset": "",
+                    "width": "100%",
+                    "alignment": "left",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "text_color": "",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "product_title_J4crdG",
+                "text_r3bCWw",
+                "price_A8B7Lf"
+              ]
+            },
+            "review_GBy3mq": {
+              "type": "review",
+              "name": "t:names.product_review_stars",
+              "settings": {
+                "stars_style": "shaded",
+                "show_number": true,
+                "text_color": "",
+                "type_preset": "paragraph",
+                "width": "100%",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "variant_picker_BVXj6m": {
+              "type": "variant-picker",
+              "name": "t:names.product_variant_picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": true,
+                "option_label_text_color": "",
+                "variant_style_class": "default",
+                "custom_variant_background": "{{ settings.color_palette.background }}",
+                "custom_variant_text": "{{ settings.color_palette.foreground }}",
+                "custom_variant_border": "{{ settings.color_palette.foreground }}",
+                "selected_variant_style_class": "default",
+                "custom_selected_variant_background": "{{ settings.color_palette.foreground }}",
+                "custom_selected_variant_text": "{{ settings.color_palette.background }}",
+                "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 8,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "buy_buttons_P8qE6y": {
+              "type": "buy-buttons",
+              "name": "t:names.product_buy_buttons",
+              "settings": {
+                "stacking": false,
+                "text_color": "",
+                "show_pickup_availability": true,
+                "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "static": true,
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button-secondary",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            }
+          },
+          "block_order": [
+            "group_7nnRLr",
+            "review_GBy3mq",
+            "variant_picker_BVXj6m",
+            "buy_buttons_P8qE6y"
+          ]
+        }
+      },
+      "disabled": true,
+      "name": "t:names.featured_product_information",
+      "settings": {
+        "product": "vitared-fruits-veggies-capsules",
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": true,
+        "limit_details_width": false,
+        "gap": 48,
+        "background_color": "",
+        "padding-block-start": 40,
+        "padding-block-end": 40
+      }
+    },
+    "section_4DwCrE": {
+      "type": "section",
+      "blocks": {
+        "text_rHmmFi": {
+          "type": "text",
+          "settings": {
+            "text": "<p>At <strong>VITARED</strong>, we believe the best nutrition comes from nature. That's why every serving contains a carefully selected blend of 12 fruits and vegetables—including Apple, Broccoli, Kale, Spinach, Carrot, Tomato, Beet, Blueberry, Cranberry, Pomegranate, Acai Berry, and Goji Berry—to help bring the wholesome goodness of nature into your daily routine.<br/><br/></p>",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "center",
+            "type_preset": "h3",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_rHmmFi"
+      ],
+      "disabled": true,
+      "name": "t:names.pull_quote",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 64,
+        "padding-block-end": 64
+      }
+    },
+    "how_it_fits_into_your_day_DYYQp6": {
+      "type": "how-it-fits-into-your-day",
+      "blocks": {
+        "day_step_Y8yGrP": {
+          "type": "day_step",
+          "settings": {
+            "title": "Take 2 Capsules",
+            "text": "Take with water, preferably with a meal."
+          }
+        },
+        "day_step_CVK4GR": {
+          "type": "day_step",
+          "settings": {
+            "title": "Enjoy with Water",
+            "text": "A simple habit that fits into breakfast, lunch, or dinner."
+          }
+        },
+        "day_step_gATgK3": {
+          "type": "day_step",
+          "settings": {
+            "title": "Stay Consistent Every Day",
+            "text": "Keep it easy, keep it steady, and make it part of your routine."
+          }
+        }
+      },
+      "block_order": [
+        "day_step_Y8yGrP",
+        "day_step_CVK4GR",
+        "day_step_gATgK3"
+      ],
+      "disabled": true,
+      "name": "How It Fits Into Your Day",
+      "settings": {
+        "eyebrow": "",
+        "title": "How It Fits Into Your Day",
+        "intro_1": "Healthy living shouldn't be complicated.",
+        "intro_2": "Take two capsules daily with water, preferably with a meal, and make VITARED part of your everyday routine.",
+        "kicker": "Simple, consistent, and built for real life.",
+        "footer_text": "",
+        "background_color": "#f3eee7",
+        "surface_color": "#e8e0d4",
+        "text_color": "#0b2605",
+        "body_color": "#2f3d2a",
+        "accent_color": "#0b2605",
+        "content_max_width": 1280
+      }
+    },
+    "vitared_faq_3TiYiF": {
+      "type": "vitared-faq",
+      "blocks": {
+        "faq_item_JrDecC": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is Centum Vita?",
+            "answer": "<p>Centum Vita is a wellness company focused on thoughtfully formulated products designed to support different aspects of everyday life, including nutrition, brain and focus wellness, and hair and scalp care.</p>"
+          }
+        },
+        "faq_item_YrLpDt": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What products does Centum Vita offer?",
+            "answer": "<p>Centum Vita currently offers three products:</p><ul><li><strong>VitaRed</strong> — fruit and vegetable dietary supplement.</li><li><strong>VitaFocus</strong> — dietary supplement for brain and focus wellness.</li><li><strong>VitaHair</strong> — topical hair and scalp serum.</li></ul>"
+          }
+        },
+        "faq_item_RdNGrH": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are Centum Vita products suitable for everyday use?",
+            "answer": "<p>Our products are designed to fit into everyday wellness and personal-care routines. Always follow the directions and recommended usage provided on the individual product label.</p>"
+          }
+        },
+        "faq_item_ePdYzK": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are Centum Vita products dietary supplements?",
+            "answer": "<p>Some Centum Vita products are dietary supplements, while others are topical personal-care products. <strong>VitaRed and VitaFocus are dietary supplements, while VitaHair is a topical hair and scalp serum.</strong></p>"
+          }
+        },
+        "faq_item_MGfxa6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are Centum Vita products made with carefully selected ingredients?",
+            "answer": "<p>We focus on thoughtful ingredient selection, product quality, and clear product information. Please refer to each product page for its specific ingredients and formulation details.</p>"
+          }
+        },
+        "faq_item_BByzHA": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Where can I find the ingredients?",
+            "answer": "<p>You can find the ingredient list and other product information on the respective product page and product packaging.</p>"
+          }
+        },
+        "faq_item_briWDb": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I use more than one Centum Vita product?",
+            "answer": "<p>Different products serve different purposes, and suitability may vary from person to person. Follow the directions for each product and consult a qualified healthcare professional if you have questions about using dietary supplements together.</p>"
+          }
+        },
+        "faq_item_XfAcG9": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How should I store Centum Vita products?",
+            "answer": "<p>Follow the storage instructions provided on the individual product packaging. Keep products away from excessive heat, moisture, and direct sunlight and out of reach of children.</p>"
+          }
+        },
+        "faq_item_VnwfMJ": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if I am pregnant, nursing, taking medication, or have a medical condition?",
+            "answer": "<p>If you are pregnant, nursing, taking medication, or have an existing medical condition, consult a qualified healthcare professional before using dietary supplements.</p><p>For VitaHair, discontinue use if irritation occurs.</p>"
+          }
+        },
+        "faq_item_Fk8CPN": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are Centum Vita products clinically tested?",
+            "answer": "<p>Scientific research may be available for individual ingredients, but this does not necessarily mean that the finished Centum Vita product has been clinically tested. We aim to communicate product information and available evidence responsibly without making unsupported claims.</p>"
+          }
+        },
+        "faq_item_eAiHfN": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does order processing take?",
+            "answer": "<p>Orders are typically processed within <strong>1–2 business days</strong> after payment confirmation. Orders placed on weekends or public holidays are processed on the next business day.</p>"
+          }
+        },
+        "faq_item_BmwyHe": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Delivery times depend on your location and selected shipping method. Estimated delivery information is provided during checkout.</p>"
+          }
+        },
+        "faq_item_hYgGaE": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>Eligible products may be returned within <strong>30 days of delivery</strong>, subject to the conditions outlined in our Refund & Return Policy.</p>"
+          }
+        },
+        "faq_item_Y3Nhwq": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if my order arrives damaged or incorrect?",
+            "answer": "<p>Please contact our support team within <strong>48 hours of delivery</strong> with your order number and photos of the product and packaging. We'll review the issue and help with the next steps.</p>"
+          }
+        },
+        "faq_item_BEwTmH": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will I receive tracking information?",
+            "answer": "<p>Yes. Once your order has been shipped, tracking information will be provided by email where available.</p>"
+          }
+        },
+        "faq_item_adiJ4i": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are Centum Vita products a replacement for a healthy lifestyle?",
+            "answer": "<p>No. Our products are intended to complement healthy everyday habits. Dietary supplements should complement a balanced diet and should not replace nutritious foods, regular physical activity, adequate sleep, or other healthy lifestyle practices.</p>"
+          }
+        },
+        "faq_item_f8hgkK": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How can I contact Centum Vita?",
+            "answer": "<p>You can contact our Customer Support team at:<br/><strong>Email:</strong> <a href=\"mailto:support@centum-vita.com\">support@centum-vita.com</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_JrDecC",
+        "faq_item_YrLpDt",
+        "faq_item_RdNGrH",
+        "faq_item_ePdYzK",
+        "faq_item_MGfxa6",
+        "faq_item_BByzHA",
+        "faq_item_briWDb",
+        "faq_item_XfAcG9",
+        "faq_item_VnwfMJ",
+        "faq_item_Fk8CPN",
+        "faq_item_eAiHfN",
+        "faq_item_BmwyHe",
+        "faq_item_hYgGaE",
+        "faq_item_Y3Nhwq",
+        "faq_item_BEwTmH",
+        "faq_item_adiJ4i",
+        "faq_item_f8hgkK"
+      ],
+      "name": "VitaRed FAQ Accordion",
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "heading_alignment": "center",
+        "section_bg": "#f6f3ee",
+        "card_bg": "#ffffff",
+        "card_border": "#e5e2dd",
+        "heading_color": "#005131",
+        "text_color": "#414844",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "vitared_customer_reviews_DefzJ8": {
+      "type": "vitared-customer-reviews",
+      "blocks": {
+        "review_kjmU33": {
+          "type": "review",
+          "settings": {
+            "author": "Sarah M.",
+            "sub_label": "Verified Buyer",
+            "rating": 5,
+            "text": "\"VitaRed is so easy to add to my daily routine. Two capsules and I'm done—simple and convenient.\""
+          }
+        },
+        "review_BkjYQn": {
+          "type": "review",
+          "settings": {
+            "author": "Daniel R.",
+            "sub_label": "Verified Buyer",
+            "rating": 4,
+            "text": "\"I really like how straightforward the product is. The ingredients are clearly presented, and it fits easily into my everyday routine.\""
+          }
+        },
+        "review_cP3dhd": {
+          "type": "review",
+          "settings": {
+            "author": "Jessica L.",
+            "sub_label": "Verified Buyer",
+            "rating": 5,
+            "text": "\"The packaging feels premium, and VitaHair has been an easy addition to my regular hair-care routine.\""
+          }
+        }
+      },
+      "block_order": [
+        "review_kjmU33",
+        "review_BkjYQn",
+        "review_cP3dhd"
+      ],
+      "name": "VitaRed Customer Reviews",
+      "settings": {
+        "heading": "What Customers Are Saying",
+        "aggregate_text": "4.9/5 (3 Reviews)",
+        "bg_color": "#faf7f2",
+        "primary_color": "#ffd700",
+        "text_color": "#1c1c19",
+        "padding_top_desktop": 96,
+        "padding_bottom_desktop": 96,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "vitared_disclaimer_popup_H8XwBF": {
+      "type": "vitared-disclaimer-popup",
+      "name": "VitaRed Disclaimer Popup",
+      "settings": {
+        "enable_popup": true,
+        "heading": "Important Disclaimer",
+        "text": "<p>The information on this website is for educational purposes only and is not a substitute for professional medical advice.&nbsp;</p><p>If you are pregnant, nursing, taking medication, or have a medical condition, consult a healthcare professional before use. Discontinue topical use if irritation occurs.</p><p>These statements have not been evaluated by the FDA, where applicable. Our products are not intended to diagnose, treat, cure, or prevent any disease.</p>",
+        "btn_text": "I Understand",
+        "storage_mode": "session",
+        "delay": 2,
+        "card_bg": "#faf9f7",
+        "card_border": "#e5e2dd",
+        "heading_color": "#005131",
+        "text_color": "#414844",
+        "btn_bg": "#005131",
+        "btn_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "luxury_hero_rJDTxx",
+    "vitared_science_hero_NWpNBR",
+    "luxury_hero_AyBrry",
+    "vitared_health_benefits_NyHBED",
+    "vitared_organic_hero_7tFrDf",
+    "vitared_featured_products_t3Xwyn",
+    "vitared_ingredients_bento_pFmXY6",
+    "vitared_featured_product_1_BLU36a",
+    "vitared_ingredients_bento_grQHRV",
+    "vitared_story_pNEYRf",
+    "section_F9fMc4",
+    "why_vitared_m8FgFH",
+    "featured_product_information_9WAPkm",
+    "section_nNqFtK",
+    "featured_product_information_wKTWnd",
+    "section_4DwCrE",
+    "how_it_fits_into_your_day_DYYQp6",
+    "vitared_faq_3TiYiF",
+    "vitared_customer_reviews_DefzJ8",
+    "vitared_disclaimer_popup_H8XwBF"
+  ]
+}
